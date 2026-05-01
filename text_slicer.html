@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Acceptance Corporation Tripwire Text Slicer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+        }
+        textarea {
+            width: 100%;
+            height: 200px;
+            margin-bottom: 10px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            resize: vertical;
+        }
+        .controls {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .mode {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>World Acceptance Corporation Tripwire Text Slicer</h1>
+    <p>Enter your text below, choose a processing mode, and click "Process Text".</p>
+
+    <h2>How to Use</h2>
+    <p><strong>Keep last N characters:</strong> Enter a number (e.g., 5) to keep only the last N characters of each line. Useful for extracting endings like file extensions, codes, or suffixes from long lines.</p>
+    <p><strong>Keep everything after text match:</strong> Enter one or more text strings separated by commas (e.g., "error:,ID=,start"). For each line, it finds the earliest match among your strings and keeps that match plus everything after it. If no match is found in a line, the line remains unchanged. Great for trimming prefixes or extracting data after specific markers.</p>
+
+    <label for="inputText">Input Text:</label>
+    <textarea id="inputText" placeholder="Paste your text here..."></textarea>
+
+    <div class="controls">
+        <div class="mode">
+            <label><input type="radio" name="mode" value="characters" checked> Keep last N characters</label>
+            <label><input type="radio" name="mode" value="pattern"> Keep everything after text match</label>
+        </div>
+        <label for="param">Parameter:</label>
+        <input type="text" id="param" value="5" placeholder="e.g., 5 or text strings separated by commas">
+    </div>
+
+    <button onclick="processText()">Process Text</button>
+
+    <label for="outputText">Output Text:</label>
+    <textarea id="outputText" readonly></textarea>
+
+    <script>
+        function processText() {
+            const inputText = document.getElementById('inputText').value.trim();
+            if (!inputText) {
+                alert('Please enter some text to process.');
+                return;
+            }
+
+            const mode = document.querySelector('input[name="mode"]:checked').value;
+            const param = document.getElementById('param').value.trim();
+
+            let outputText = '';
+
+            if (mode === 'characters') {
+                const n = parseInt(param);
+                if (isNaN(n) || n <= 0) {
+                    alert('Please enter a positive integer for number of characters.');
+                    return;
+                }
+                const lines = inputText.split('\n');
+                const processedLines = lines.map(line => line.length >= n ? line.slice(-n) : line);
+                outputText = processedLines.join('\n');
+            } else if (mode === 'pattern') {
+                if (!param) {
+                    alert('Please enter text strings to match.');
+                    return;
+                }
+                const patterns = param.split(',').map(p => p.trim()).filter(p => p);
+                if (patterns.length === 0) {
+                    alert('Please enter at least one text string to match.');
+                    return;
+                }
+                const lines = inputText.split('\n');
+                const processedLines = lines.map(line => {
+                    let minIndex = -1;
+                    for (const pat of patterns) {
+                        const index = line.indexOf(pat);
+                        if (index !== -1 && (minIndex === -1 || index < minIndex)) {
+                            minIndex = index;
+                        }
+                    }
+                    return minIndex !== -1 ? line.slice(minIndex) : line;
+                });
+                outputText = processedLines.join('\n');
+            }
+
+            document.getElementById('outputText').value = outputText;
+        }
+    </script>
+</body>
+</html>

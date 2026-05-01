@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Information Security Program Tree (CSV-Derived)</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f6f8fa; margin: 0; padding: 0; }
+    .tree { margin: 40px auto; max-width: 1200px; background: #fff; border-radius: 14px; box-shadow: 0 4px 24px rgba(60,72,88,0.10); padding: 36px 28px; }
+    ul { list-style-type: none; padding-left: 24px; margin: 0; }
+    .tree-node { cursor: pointer; user-select: none; padding: 7px 0; display: flex; align-items: center; border-radius: 7px; transition: background 0.18s; }
+    .tree-node:hover, .tree-node:focus-within { background: #dbeafe; outline: 2px solid #264653; }
+    .tree-node span { font-weight: 600; letter-spacing: 0.01em; }
+    .collapsed > ul { display: none; }
+    .expand-icon {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      text-align: center;
+      color: #264653;
+      font-weight: bold;
+      font-size: 1.4em;
+      margin-right: 8px;
+      border-radius: 50%;
+      background: #eaf1fb;
+      transition: color 0.2s, background 0.2s;
+      line-height: 32px;
+      outline: none;
+    }
+    .expand-icon:focus, .expand-icon:active {
+      background: #bcdffb;
+      color: #23272f;
+      outline: 2px solid #264653;
+    }
+    .expand-icon:hover {
+      background: #bcdffb;
+      color: #23272f;
+    }
+    .tree-node span { color: #23272f; }
+    /* Modern, harmonious branch colors */
+    .tree-node.branch0 span { color: #3b6ea8; }
+    .tree-node.branch1 span { color: #e76f51; }
+    .tree-node.branch2 span { color: #2a9d8f; }
+    .tree-node.branch3 span { color: #f4a261; }
+    .tree-node.branch4 span { color: #264653; }
+    .tree-node.branch5 span { color: #b5838d; }
+    .tree-node.branch6 span { color: #a3a380; }
+    .tree-node.branch7 span { color: #457b9d; }
+    .tree-node.branch8 span { color: #ffb4a2; }
+    .tree-node.branch9 span { color: #6d6875; }
+    .tree-node.branch10 span { color: #43aa8b; }
+    .tree-node.branch11 span { color: #f9c74f; }
+    .tree-node.branch12 span { color: #577590; }
+    .tree-node.branch13 span { color: #f3722c; }
+    .tree-node.branch14 span { color: #90be6d; }
+    .tree-node.branch15 span { color: #277da1; }
+    .tree-node.branch16 span { color: #f94144; }
+    .tree-node.branch17 span { color: #577590; }
+    .tree-node.branch18 span { color: #b5ead7; }
+    /* Elegant font sizes by level */
+    .tree-node.level0 span { font-size: 2.2rem !important; }
+    .tree-node.level1 span { font-size: 1.7rem !important; }
+    .tree-node.level2 span { font-size: 1.3rem !important; }
+    .tree-node.level3 span { font-size: 1.08rem !important; }
+    .tree-node.level4 span { font-size: 0.98rem !important; }
+    .tree-node.level5 span { font-size: 0.9rem !important; }
+    .tree-node.level6 span { font-size: 0.82rem !important; }
+    .tree-node.level7 span { font-size: 0.75rem !important; }
+    .tree-node.level8 span { font-size: 0.7rem !important; }
+    .tree-node.level9 span { font-size: 0.65rem !important; }
+    .tree-node.level10 span { font-size: 0.6rem !important; }
+    input[type="text"] {
+      margin-left: 12px;
+      padding: 6px 10px;
+      border: 2px solid #3b6ea8;
+      border-radius: 4px;
+      font-size: 1.05em;
+      background: #fff;
+      color: #23272f;
+      transition: border 0.2s, box-shadow 0.2s;
+      width: 480px;
+      min-width: 320px;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    input[type="text"]:focus {
+      border: 2.5px solid #264653;
+      outline: 2px solid #264653;
+      background: #eaf1fb;
+      color: #23272f;
+    }
+    .field-box {
+      min-width: 480px;
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      flex-direction: column;
+      margin-left: 18px;
+      margin-bottom: 8px;
+    }
+    .field-box > div {
+      font-size: 1.01em;
+      border-radius: 4px;
+      padding: 2px 0 2px 0;
+      min-width: 480px;
+      width: 100%;
+      max-width: 900px;
+      box-sizing: border-box;
+    }
+    .field-box > div[style*='color: #4682b4'] { color: #3b6ea8 !important; background: #eaf1fb; }
+    .field-box > div[style*='color: #e15759'] { color: #e76f51 !important; background: #fbeee6; }
+    .field-box > div[style*='color: #76b7b2'] { color: #2a9d8f !important; background: #e6f7f3; }
+    .tree-controls {
+      margin: 24px 0 0 0;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .tree-controls button {
+      background: #3b6ea8;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      padding: 10px 22px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      outline: none;
+    }
+    .tree-controls button:focus, .tree-controls button:hover {
+      background: #264653;
+      color: #fff;
+      outline: 2px solid #264653;
+    }
+    .instructions {
+      background: #eaf1fb;
+      border-radius: 8px;
+      padding: 18px 22px;
+      margin: 32px auto 0 auto;
+      max-width: 900px;
+      font-size: 1.08em;
+      color: #234;
+    }
+  </style>
+</head>
+<body>
+  <div class="instructions">
+    <b>Instructions:</b> This tree is built directly from your two CSV files. You can expand/collapse, edit info fields, export/import notes, and save the tree as HTML.<br>
+    <b>Note:</b> The tree structure and info fields are derived from the unique domains/areas in both CSVs. You can further edit or add notes as needed.
+  </div>
+  <div class="tree" id="tree"></div>
+  <div class="tree-controls">
+    <button id="exportBtn">Export Data</button>
+    <input type="file" id="importInput" style="display:none" accept="application/json">
+    <button id="importBtn">Import Data</button>
+    <button id="saveHtmlBtn">Save Data Into File</button>
+  </div>
+  <script>
+    // --- CSV DATA (embedded as JS arrays) ---
+    const csv1 = [
+      ["Layer","Purpose","Example Tools / Controls","WAC Tool"],
+      ["1. Perimeter Security","Control traffic entering/exiting your network","Firewalls (Palo Alto, Fortinet), Web Proxies (Zscaler)","Cisco Firepower, Cisco Umbrella, Cisco Meraki"],
+      ["2. Network Security","Monitor and segment internal traffic","Cisco ISE, VLAN segmentation, IPS/IDS (Snort, Suricata)","Cisco ISE,  IPS, VLAN segmentation"],
+      ["3. Endpoint Security","Protect and monitor devices","CrowdStrike, SentinelOne, Defender for Endpoint","CrowdStrike XDR, Azure Defender for Servers"],
+      ["4. Email Security","Filter phishing, malware, and spoofing attempts","Proofpoint, Mimecast, Microsoft Defender for M365","Mimecast, whitelisting for .net, Microsoft Defender for M365"],
+      ["5. Identity & Access Management","Ensure secure access to systems","Okta, Azure AD, Ping Identity, MFA, SSO, Conditional Access","Duo MFA, SSO, Okta, Azure Conditional Access"],
+      ["6. Application Security","Protect internally and externally built apps","Snyk, Veracode, AppSec testing, WAF (Cloudflare, AWS WAF)","WAF, Azure Front Door"],
+      ["7. Data Security & Governance","Protect data at rest, in motion, and in use","Varonis, BigID, Microsoft Purview, DLP, EDR integration","Varonis - (Going away??), Forcepoint DLP"],
+      ["8. Cloud Security","Secure cloud environments (IaaS, SaaS)","Wiz, Prisma Cloud, CSPM tools, Defender for Cloud, Orca","Microsoft Defender for Cloud"],
+      ["9. Security Monitoring & SIEM","Aggregate logs and detect threats","Splunk, Microsoft Sentinel, Exabeam, QRadar","DEVO, CrowdStrike Next-Gen SIEM, AD Audit Plus"],
+      ["10. Threat Detection & Response","Actively detect/respond to intrusions","XDR tools (CrowdStrike Falcon Insight, Microsoft XDR)","CrowdStrike Falcon"],
+      ["11. Security Awareness & Training","Educate and simulate user threats","KnowBe4, Hoxhunt, phishing simulation, policy training","KnowBe4, phishing simulation, WWD Presentation, Annual Training"],
+      ["12. Patch & Vulnerability Management","Identify and remediate exposures","Qualys, Rapid7, Tenable, Patch Manager Plus","Patch Manager Plus, Rapid7 "],
+      ["13. Privileged Access Management (PAM)","Restrict high-risk access","CyberArk, BeyondTrust, Thycotic","LastPass (PAM Lite), Azure P2 PIM"],
+      ["14. Backup & Disaster Recovery","Ensure recovery from ransomware or outages","Veeam, Rubrik, Cohesity, Immutable storage, DR runbooks","Veeam, rsync, Azure Immutable storage for logs (S35)"],
+      ["15. Incident Response & Forensics","Rapid triage, containment, and recovery","IR Playbooks, Mandiant, Velociraptor, DFIR tools","CrowdStrike XDR & Next-Gen SIEM; Considering: Volatility3, Velociraptor."],
+      ["16. Governance, Risk & Compliance (GRC)","Track policies, audits, and risk","Archer, LogicGate, ServiceNow GRC, AuditBoard","ServiceNow ISP / AuditBoard"],
+      ["17. Zero Trust Architecture","Continuously verify trust, microsegment access","Zscaler ZPA, Illumio, BeyondCorp (Google), Twingate","N/A"],
+      ["18. Third-Party Risk Management","Assess vendor exposure","SecurityScorecard, Bitsight, Whistic, manual risk reviews","Security Scorecard, Manual Vendor Risk Management (VRM)"],
+      ["19. Endpoint Configuration Management","Maintain consistent security baselines","Microsoft Intune, JAMF, Tanium, SCCM","Microsoft Intune, PDQ Deploy"],
+      ["20. DevSecOps","Bake security into software pipelines","GitHub Advanced Security, Snyk, Checkov, CodeQL","Snyk"]
+    ];
+    const csv2 = [
+      ["Security Domain","Control Area","Current State","Target State","Gap Description","Action Plan","Owner","Due Date"],
+      ["Perimeter Security","Firewall / Web Proxy","Enabled, no alerting","Fully tuned + alerting","No visibility into blocked threat activity","Configure logging, integrate with SIEM","Network Eng.","MM/DD/YYYY"],
+      ["Network Security","Segmentation & IDS/IPS","Flat network","Microsegmented + IDS","VLANs not mapped to business units","Design network segments; deploy Suricata","NetSec",""],
+      ["Endpoint Security","AV/EDR Coverage","75% EDR coverage","100% with response","Remote users missing agents","Enforce EDR in baseline images","Endpoint Lead",""],
+      ["Email Security","Phishing Detection & DMARC","SPF only","SPF + DKIM + DMARC","Domain spoofing still possible","Implement DKIM/DMARC + email simulation","SecOps",""],
+      ["Identity & Access","MFA, RBAC, Identity Lifecycle","85% MFA coverage","100% + Just-in-Time","Local admin accounts unmanaged","Audit + move to PIM for all high-risk roles","IAM Team",""],
+      ["Application Security","AppSec Testing & Code Review","Ad hoc SAST","CI/CD-integrated SAST/DAST","No consistent secure coding checks","Roll out Snyk or Veracode; train devs","AppSec Lead",""],
+      ["Data Security","DLP, Encryption, Data Discovery","Basic DLP rules","Classification + DLP","No visibility into sensitive data movement","Implement Microsoft Purview or BigID","Data Security",""],
+      ["Cloud Security","CSPM & Cloud IAM Hygiene","Native tools only","CSPM + automated checks","Overprivileged cloud roles","Deploy Wiz or Defender for Cloud","Cloud Security",""],
+      ["SIEM / Monitoring","Log Collection + Threat Detection","Partial log coverage","Full log ingestion + use cases","Key apps not logging to SIEM","Add Azure, VPN, Firewall, etc. to Splunk","SecOps",""],
+      ["Threat Response","Playbooks, IR Tools, XDR","Manual response","Automated triage","Alerts require manual escalation","Develop SOAR playbooks (e.g., phishing triage)","IR Team",""],
+      ["Security Awareness","Training, Phishing Simulations","Annual training","Quarterly + phishing tests","Users fail phishing tests","Launch targeted training via KnowBe4","Awareness Lead",""],
+      ["Patch Management","OS/App Patching SLAs","30-day SLA avg.","<15-day SLA","Some legacy systems missed","Automate Patch Manager Plus jobs","IT Ops",""],
+      ["Privileged Access","PAM Tooling, Session Recording","Admins via AD","Vaulted + session logs","No just-in-time or audit trails","Deploy CyberArk or BeyondTrust","IAM / Infra",""],
+      ["Backups / DR","Immutable + Tested DR","Backups enabled","Immutable + tested quarterly","Ransomware test not done","Run DR tabletop; test restore process","IT/BCP",""],
+      ["GRC / Risk Management","Policy Management + Metrics","Manual reviews","Continuous updates","Policy exceptions not tracked","Migrate to ServiceNow GRC or AuditBoard","Compliance",""]
+    ];
+
+    // --- Optimized: Build tree structure with all fields as editable ---
+    function getUniqueDomains() {
+      const domains = new Map();
+      for (let i = 1; i < csv1.length; i++) {
+        const name = csv1[i][0].replace(/^\d+\.\s*/, '').trim();
+        if (!domains.has(name)) domains.set(name, {csv1: csv1[i], csv2: []});
+      }
+      for (let i = 1; i < csv2.length; i++) {
+        const domain = csv2[i][0].trim();
+        let match = null;
+        for (const key of domains.keys()) {
+          if (domain.toLowerCase().includes(key.toLowerCase()) || key.toLowerCase().includes(domain.toLowerCase())) {
+            match = key; break;
+          }
+        }
+        if (match) {
+          domains.get(match).csv2.push(csv2[i]);
+        } else {
+          domains.set(domain, {csv1: null, csv2: [csv2[i]]});
+        }
+      }
+      return domains;
+    }
+    function buildTreeData() {
+      const domains = getUniqueDomains();
+      const children = [];
+      let colorIdx = 0;
+      for (const [domain, data] of domains.entries()) {
+        const node = {name: domain, branchColor: colorIdx, children: []};
+        if (data.csv1) {
+          node.children.push({
+            name: data.csv1[0].replace(/^\d+\.\s*/, '').trim(),
+            layer: data.csv1[0],
+            csv1fields: {
+              'Purpose': data.csv1[1],
+              'Example Tools / Controls': data.csv1[2],
+              'WAC Tool': data.csv1[3]
+            },
+            children: []
+          });
+        }
+        for (const row of data.csv2) {
+          node.children.push({
+            name: row[1],
+            securityDomain: row[0],
+            controlArea: row[1],
+            csv2fields: {
+              'Current State': row[2],
+              'Target State': row[3],
+              'Gap Description': row[4],
+              'Action Plan': row[5],
+              'Owner': row[6],
+              'Due Date': row[7]
+            },
+            children: []
+          });
+        }
+        children.push(node);
+        colorIdx = (colorIdx + 1) % 19;
+      }
+      return {name: "WAC Information Security Program Defense in Depth", children};
+    }
+    const treeData = buildTreeData();
+
+    // --- Optimized Tree rendering and controls ---
+    const expanded = new Set([treeData.name]);
+    function getNodeKey(node, parentKey) {
+      return parentKey ? parentKey + '|' + node.name : node.name;
+    }
+    function createFieldBox(fields, key, prefix = '', extraLabels = []) {
+      if (!fields) return null;
+      const box = document.createElement('div');
+      box.className = 'field-box';
+      box.style.display = 'flex';
+      box.style.flexDirection = 'column';
+      box.style.marginLeft = '18px';
+      for (const lbl of extraLabels) box.appendChild(lbl);
+      for (const [fname, fval] of Object.entries(fields)) {
+        const infoKey = `leafinfo:${key}:${prefix}${fname}`;
+        const value = localStorage.getItem(infoKey) || fval || '';
+        const labelBox = document.createElement('label');
+        labelBox.textContent = fname + ':';
+        labelBox.style.fontWeight = '400';
+        labelBox.style.fontSize = '0.95em';
+        labelBox.style.margin = '2px 0 2px 0';
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.value = value;
+        input.placeholder = 'Enter ' + fname + '...';
+        input.style.marginLeft = '6px';
+        input.style.width = '480px';
+        input.style.maxWidth = '100%';
+        input.oninput = e => localStorage.setItem(infoKey, input.value);
+        labelBox.appendChild(input);
+        box.appendChild(labelBox);
+      }
+      return box;
+    }
+    function renderTree(container, node, parentKey, level = 0) {
+      const key = getNodeKey(node, parentKey);
+      const hasChildren = node.children && node.children.length > 0;
+      const isExpanded = expanded.has(key);
+      const li = document.createElement('li');
+      li.className = `tree-node level${level}` + (hasChildren ? ` branch${node.branchColor ?? 0}` : '');
+      if (hasChildren && !isExpanded) li.classList.add('collapsed');
+      // Expand/collapse icon
+      const icon = document.createElement('span');
+      icon.className = 'expand-icon';
+      icon.textContent = hasChildren ? (isExpanded ? '−' : '+') : '';
+      icon.onclick = e => {
+        e.stopPropagation();
+        if (hasChildren) {
+          if (expanded.has(key)) expanded.delete(key); else expanded.add(key);
+          updateTree();
+        }
+      };
+      // Node label
+      const label = document.createElement('span');
+      label.textContent = node.name;
+      li.appendChild(icon);
+      li.appendChild(label);
+      // CSV1 fields (if present)
+      if (level > 1 && node.csv1fields) {
+        const extra = [];
+        if (node.layer) {
+          const layerLabel = document.createElement('div');
+          layerLabel.textContent = 'Layer: ' + node.layer;
+          layerLabel.style.fontWeight = 'bold';
+          layerLabel.style.color = '#4682b4';
+          layerLabel.style.margin = '6px 0 2px 0';
+          extra.push(layerLabel);
+        }
+        const box = createFieldBox(node.csv1fields, key, 'csv1:', extra);
+        if (box) li.appendChild(box);
+      }
+      // CSV2 fields (if present)
+      if (level > 1 && node.csv2fields) {
+        const extra = [];
+        if (node.securityDomain) {
+          const domainLabel = document.createElement('div');
+          domainLabel.textContent = 'Security Domain: ' + node.securityDomain;
+          domainLabel.style.fontWeight = 'bold';
+          domainLabel.style.color = '#e15759';
+          domainLabel.style.margin = '6px 0 0 0';
+          extra.push(domainLabel);
+        }
+        if (node.controlArea) {
+          const areaLabel = document.createElement('div');
+          areaLabel.textContent = 'Control Area: ' + node.controlArea;
+          areaLabel.style.fontWeight = 'bold';
+          areaLabel.style.color = '#76b7b2';
+          areaLabel.style.margin = '0 0 2px 0';
+          extra.push(areaLabel);
+        }
+        const box = createFieldBox(node.csv2fields, key, 'csv2:', extra);
+        if (box) li.appendChild(box);
+      }
+      // Children
+      if (hasChildren) {
+        const ul = document.createElement('ul');
+        if (isExpanded) node.children.forEach(child => ul.appendChild(renderTree(container, child, key, level + 1)));
+        li.appendChild(ul);
+      }
+      return li;
+    }
+    function updateTree() {
+      const container = document.getElementById('tree');
+      container.innerHTML = '';
+      const ul = document.createElement('ul');
+      ul.appendChild(renderTree(container, treeData, null));
+      container.appendChild(ul);
+    }
+    function exportData() {
+      const data = {};
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key && key.startsWith('leafinfo:')) {
+          data[key] = localStorage.getItem(key);
+        }
+      }
+      const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'infosec_tree_notes.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+    function importDataFromFile(file) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          for (const key in data) {
+            if (key.startsWith('leafinfo:')) {
+              localStorage.setItem(key, data[key]);
+            }
+          }
+          updateTree();
+          alert('Notes imported!');
+        } catch (err) {
+          alert('Invalid file.');
+        }
+      };
+      reader.readAsText(file);
+    }
+    function getAllNotes() {
+      const data = {};
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key && key.startsWith('leafinfo:')) {
+          data[key] = localStorage.getItem(key);
+        }
+      }
+      return data;
+    }
+    function embedNotesInHtmlAndDownload() {
+      const doc = document.implementation.createHTMLDocument('InfoSecTree_with_notes');
+      doc.documentElement.innerHTML = document.documentElement.innerHTML;
+      const oldScript = doc.querySelector('script#embeddedNotes');
+      if (oldScript) oldScript.remove();
+      const notes = JSON.stringify(getAllNotes());
+      const embedScript = doc.createElement('script');
+      embedScript.id = 'embeddedNotes';
+      embedScript.textContent = 'window.EMBEDDED_NOTES = ' + notes + ';';
+      doc.querySelector('body').appendChild(embedScript);
+      const html = '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
+      const win = window.open();
+      if (win) {
+        win.document.write(html);
+        win.document.close();
+        alert('A new tab has opened with your file. Use Ctrl+S or right-click → Save As to save it.');
+      } else {
+        alert('Popup blocked! Please allow popups for this site to save your file.');
+      }
+    }
+    document.getElementById('exportBtn').onclick = exportData;
+    document.getElementById('importBtn').onclick = function() {
+      document.getElementById('importInput').click();
+    };
+    document.getElementById('importInput').onchange = function(e) {
+      if (e.target.files && e.target.files[0]) {
+        importDataFromFile(e.target.files[0]);
+      }
+    };
+    document.getElementById('saveHtmlBtn').onclick = embedNotesInHtmlAndDownload;
+    if (window.EMBEDDED_NOTES) {
+      for (const key in window.EMBEDDED_NOTES) {
+        if (key.startsWith('leafinfo:')) {
+          localStorage.setItem(key, window.EMBEDDED_NOTES[key]);
+        }
+      }
+      updateTree();
+    }
+    updateTree();
+  </script>
+</body>
+</html>

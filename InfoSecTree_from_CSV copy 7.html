@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Information Security Program Tree (CSV-Derived)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    html, body, *, *:before, *:after {
+      box-sizing: border-box !important;
+    }
+    body {
+      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #1a2233 0%, #232b3a 100%);
+      margin: 0;
+      padding: 0;
+      color: #eaf6ff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100vw;
+      min-height: 100vh;
+    }
+    .tree {
+      margin: 48px auto 32px auto;
+      width: 100vw;
+      max-width: 100vw;
+      background: rgba(30, 38, 58, 0.92);
+      border-radius: 18px;
+      box-shadow: 0 8px 40px 0 rgba(0, 64, 128, 0.10), 0 1.5px 0 0 #1a2a44;
+      padding: 44px 0 36px 0;
+      overflow-x: auto;
+      box-sizing: border-box;
+      backdrop-filter: blur(8px) saturate(1.2);
+      border: 1.5px solid rgba(0,64,128,0.10);
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+    }
+    @media (max-width: 900px) {
+      .tree { padding: 24px 0 18px 0; }
+    }
+    ul {
+      list-style-type: none;
+      padding-left: 28px;
+      margin: 0;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      overflow: visible;
+      display: flex;
+      flex-direction: column;
+    }
+    .tree-node {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      width: 100%;
+      min-width: 0;
+      position: relative;
+      z-index: 1;
+      padding: 10px 0;
+      border-radius: 10px;
+      transition: background 0.18s, box-shadow 0.18s;
+      cursor: pointer;
+      user-select: none;
+    }
+    .tree-node:focus-within, .tree-node:hover {
+      background: rgba(60, 80, 120, 0.13);
+      box-shadow: 0 2px 12px 0 #1a2a4422;
+      outline: 2px solid #4fc3f7;
+    }
+    .tree-node > .tree-node-header {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      min-width: 0;
+    }
+    .tree-node span {
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: #eaf6ff;
+      text-shadow: 0 0 2px #4fc3f7, 0 0 8px #1a2a44;
+    }
+    /* Professional branch colors */
+    .tree-node.branch0 span { color: #4fc3f7; text-shadow: 0 0 6px #4fc3f7, 0 0 16px #4fc3f7; }
+    .tree-node.branch1 span { color: #9575cd; text-shadow: 0 0 6px #9575cd, 0 0 16px #9575cd; }
+    .tree-node.branch2 span { color: #26a69a; text-shadow: 0 0 6px #26a69a, 0 0 16px #26a69a; }
+    .tree-node.branch3 span { color: #f06292; text-shadow: 0 0 6px #f06292, 0 0 16px #f06292; }
+    .tree-node.branch4 span { color: #42a5f5; text-shadow: 0 0 6px #42a5f5, 0 0 16px #42a5f5; }
+    .tree-node.branch5 span { color: #ffb74d; text-shadow: 0 0 6px #ffb74d, 0 0 16px #ffb74d; }
+    .tree-node.branch6 span { color: #ef5350; text-shadow: 0 0 6px #ef5350, 0 0 16px #ef5350; }
+    .tree-node.branch7 span { color: #66bb6a; text-shadow: 0 0 6px #66bb6a, 0 0 16px #66bb6a; }
+    .tree-node.branch8 span { color: #80cbc4; text-shadow: 0 0 6px #80cbc4, 0 0 16px #80cbc4; }
+    .tree-node.branch9 span { color: #b39ddb; text-shadow: 0 0 6px #b39ddb, 0 0 16px #b39ddb; }
+    .tree-node.branch10 span { color: #f48fb1; text-shadow: 0 0 6px #f48fb1, 0 0 16px #f48fb1; }
+    .tree-node.branch11 span { color: #fff176; text-shadow: 0 0 6px #fff176, 0 0 16px #fff176; }
+    /* Font sizes by level */
+    .tree-node.level0 span { font-size: 2.1rem !important; letter-spacing: 0.04em; }
+    .tree-node.level1 span { font-size: 1.4rem !important; }
+    .tree-node.level2 span { font-size: 1.08rem !important; }
+    .tree-node.level3 span { font-size: 0.98rem !important; }
+    .tree-node.level4 span { font-size: 0.92rem !important; }
+    .tree-node.level5 span { font-size: 0.86rem !important; }
+    .tree-node.level6 span { font-size: 0.8rem !important; }
+    .tree-node.level7 span { font-size: 0.75rem !important; }
+    .tree-node.level8 span { font-size: 0.7rem !important; }
+    .tree-node.level9 span { font-size: 0.65rem !important; }
+    .tree-node.level10 span { font-size: 0.6rem !important; }
+    .field-box {
+      width: 100%;
+      max-width: 600px;
+      min-width: 220px;
+      min-height: 3.5em;
+      display: flex;
+      flex-direction: column;
+      margin: 10px auto 18px auto;
+      box-sizing: border-box;
+      padding: 18px 0;
+      background: rgba(30, 38, 58, 0.92);
+      border: 2px solid #4fc3f7;
+      outline: 1.5px solid #4fc3f7;
+      border-radius: 12px;
+      overflow-x: auto;
+      overflow-y: auto;
+      box-shadow: 0 2px 16px 0 #4fc3f722, 0 0.5px 0 0 #1a2a44;
+      backdrop-filter: blur(6px) saturate(1.2);
+      transition: box-shadow 0.18s, border 0.18s;
+      word-break: break-word;
+      background-clip: padding-box;
+    }
+    .field-box:focus-within {
+      border: 2px solid #ffd600;
+      outline: 1.5px solid #ffd600;
+      box-shadow: 0 0 16px 2px #ffd60099, 0 2px 16px 0 #ffd60022;
+    }
+    .field-box > div, .field-box > label {
+      font-size: 1.08em;
+      border-radius: 4px;
+      padding: 2px 0 2px 0;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+      color: #eaf6ff;
+      word-break: break-word;
+      white-space: pre-wrap;
+      background-clip: padding-box;
+    }
+    input[type="text"], textarea.field-input {
+      padding: 9px 16px;
+      border: 2px solid #4fc3f7;
+      outline: 1.5px solid #4fc3f7;
+      border-radius: 6px;
+      font-size: 1.13em;
+      background: rgba(26, 34, 51, 0.92);
+      color: #eaf6ff;
+      transition: border 0.2s, box-shadow 0.2s, background 0.2s;
+      width: 100%;
+      min-width: 0;
+      max-width: 580px;
+      margin: 0 auto;
+      box-sizing: border-box;
+      display: block;
+      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+      overflow-y: auto;
+      word-break: break-all;
+      white-space: pre-wrap;
+      resize: vertical;
+      min-height: 2.5em;
+      max-height: 16em;
+      line-height: 1.4;
+      background-clip: padding-box;
+    }
+    input[type="text"]:focus, textarea.field-input:focus {
+      border: 2px solid #ffd600;
+      outline: 1.5px solid #ffd600;
+      background: #fffbe6;
+      color: #101a2b;
+    }
+    .tree-controls {
+      margin: 32px auto 0 auto;
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 100vw;
+      width: 100vw;
+      overflow-x: hidden;
+      margin-left: 0;
+      margin-right: 0;
+      box-sizing: border-box;
+    }
+    .tree-controls button {
+      background: linear-gradient(90deg, #4fc3f7 0%, #9575cd 100%);
+      color: #101a2b;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 28px;
+      font-size: 1.13rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 12px 0 #4fc3f733;
+      transition: background 0.2s, color 0.2s, box-shadow 0.18s;
+      outline: none;
+      letter-spacing: 0.01em;
+    }
+    .tree-controls button:focus, .tree-controls button:hover {
+      background: linear-gradient(90deg, #9575cd 0%, #4fc3f7 100%);
+      color: #fff;
+      box-shadow: 0 0 16px 2px #9575cd99, 0 2px 16px 0 #4fc3f722;
+      outline: 2px solid #4fc3f7;
+    }
+    #sticky-controls {
+      position: fixed;
+      top: 32px;
+      left: 500px;
+      right: auto;
+      z-index: 1002;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: rgba(30, 38, 58, 0.97);
+      border-radius: 7px;
+      box-shadow: 0 1px 4px 0 #4fc3f722, 0 1px 0 0 #1a2a44;
+      border: 1px solid rgba(0,64,128,0.10);
+      backdrop-filter: blur(3px) saturate(1.1);
+      padding: 7px 12px 7px 12px;
+      min-width: 170px;
+      width: auto;
+      font-size: 0.82em;
+      transition: box-shadow 0.2s, background 0.2s, right 0.2s, top 0.2s;
+      align-items: flex-end;
+    }
+    #sticky-controls button {
+      min-width: 70px;
+      height: 28px;
+      font-size: 0.95em;
+      border-radius: 6px;
+      padding: 0 10px 0 8px;
+      gap: 6px;
+    }
+    #sticky-controls button span.icon {
+      font-size: 1.1em;
+      margin-right: 5px;
+    }
+    #sticky-controls button span.label {
+      font-size: 0.98em;
+      margin-left: 0;
+    }
+    #sticky-actions {
+      width: 100%;
+      display: flex;
+      flex-direction: row;
+      gap: 6px;
+      margin-top: 4px;
+      position: static;
+      top: unset;
+      z-index: unset;
+    }
+    #treeSearch {
+      width: 100%;
+      min-width: 0;
+      height: 24px;
+      font-size: 0.95em;
+      padding: 0 8px;
+      border-radius: 5px;
+      border: 1.5px solid #4fc3f7;
+      background: rgba(26,34,51,0.92);
+      color: #eaf6ff;
+      box-shadow: 0 1px 2px 0 #4fc3f722;
+      outline: none;
+      margin-bottom: 6px;
+      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+      transition: border 0.2s, box-shadow 0.2s;
+    }
+    #treeSearch:focus {
+      border: 1.5px solid #9575cd;
+      box-shadow: 0 0 6px 1px #9575cd99;
+    }
+    #expandAllBtn, #collapseAllBtn {
+      width: 100%;
+      min-width: 0;
+      height: 24px;
+      font-size: 0.92em;
+      border-radius: 5px;
+      padding: 0 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(90deg, #4fc3f7 0%, #9575cd 100%);
+      color: #101a2b;
+      border: none;
+      box-shadow: 0 1px 2px 0 #4fc3f722;
+      transition: background 0.2s, color 0.2s, box-shadow 0.18s;
+      outline: none;
+      font-weight: 600;
+      gap: 6px;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+    }
+    #expandAllBtn span.icon, #collapseAllBtn span.icon {
+      font-size: 1.1em;
+      margin-right: 5px;
+    }
+    #expandAllBtn span.label, #collapseAllBtn span.label {
+      font-size: 0.98em;
+      margin-left: 0;
+    }
+    .instructions {
+      text-align: center;
+      margin: 0 auto 18px auto;
+      padding: 18px 2vw;
+      font-size: 1.13em;
+      color: #eaf6ff;
+      background: rgba(30, 38, 58, 0.82);
+      border-radius: 12px;
+      box-shadow: 0 1px 8px 0 #4fc3f722;
+      max-width: 900px;
+      width: 100%;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+    /* Sidebar styles */
+    #sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 480px; /* Expanded width */
+      overflow-y: auto;
+      background: rgba(30, 38, 58, 0.98);
+      z-index: 1000;
+      padding: 18px 0;
+      box-shadow: 2px 0 8px 0 rgba(0, 0, 0, 0.2);
+    }
+    #layerList {
+      padding-left: 0;
+      margin: 0;
+      list-style-type: none;
+    }
+    .sidebar-tree-node {
+      padding: 8px 12px;
+      border-radius: 8px;
+      transition: background 0.18s;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+    }
+    .sidebar-tree-node:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .sidebar-expand-icon {
+      display: none !important; /* Hide expand/collapse icons */
+    }
+    .layer-link {
+      background: none;
+      border: none;
+      color: #eaf6ff;
+      font-size: 1em;
+      font-weight: 500;
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+      display: block;
+      width: 100%;
+      text-align: left;
+    }
+    .layer-link.active {
+      color: #4fc3f7;
+      font-weight: 700;
+      background: linear-gradient(90deg, rgba(79,195,247,0.18) 0%, rgba(149,117,205,0.10) 100%);
+      border-left: 5px solid #4fc3f7;
+      padding-left: 18px;
+      padding-top: 2px;
+      padding-bottom: 2px;
+    }
+    .layer-link:hover {
+      background: #26334d !important;
+      color: #ffd600 !important;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px 0 #4fc3f733;
+      transition: background 0.15s, color 0.15s;
+    }
+    .layer-link:focus {
+      outline: 2.5px solid #ffd600 !important;
+      box-shadow: 0 0 0 3px #ffd60055, 0 0 8px 2px #4fc3f7cc !important;
+      background: #1a2233 !important;
+      color: #ffd600 !important;
+      z-index: 2;
+      position: relative;
+      transition: box-shadow 0.15s, outline 0.15s, background 0.15s, color 0.15s;
+    }
+    /* End of sidebar styles */
+    @media print {
+      body {
+        background: #fff !important;
+        color: #000 !important;
+        font-family: 'Inter', 'Segoe UI', Arial, sans-serif !important;
+      }
+      #sticky-controls, .instructions {
+        display: none !important;
+      }
+      .tree {
+        background: #fff !important;
+        color: #000 !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100vw !important;
+      }
+      .tree-node, .tree-node span, .field-box, .field-box label, .field-box > div {
+        background: none !important;
+        color: #000 !important;
+        text-shadow: none !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      .tree-node {
+        page-break-inside: avoid;
+      }
+      textarea.field-input, input[type="text"] {
+        background: #fff !important;
+        color: #000 !important;
+        border: 1px solid #888 !important;
+        box-shadow: none !important;
+        resize: none !important;
+      }
+      ul {
+        max-width: 100vw !important;
+        overflow-x: visible !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- This is the sidebar on the left, it shows the tree structure -->
+  <div id="sidebar">
+    <!-- This is the header of the sidebar -->
+    <header style="width:100%;background:rgba(30,38,58,0.98);box-shadow:0 2px 8px 0 #4fc3f722;padding:18px 0 8px 0;text-align:center;">
+      <!-- Main title of the tree program -->
+      <h1 style="margin:0;font-size:2.1rem;color:#4fc3f7;letter-spacing:0.03em;">Information Security Program Tree</h1>
+      <!-- Subtitle or description under the main title -->
+      <p style="margin:0;font-size:1.1rem;color:#b0bec5;">Defense in Depth | Interactive & Editable</p>
+    </header>
+    <!-- This is the navigation for tree controls, like search and export buttons -->
+    <nav class="tree-controls" id="sticky-controls" aria-label="Tree Controls">
+      <!-- This is the search box to find items in the tree -->
+      <input id="treeSearch" type="text" placeholder="Search tree..." aria-label="Search tree" />
+      <!-- Date/time stamp always visible in sticky controls -->
+      <div id="datetime" style="margin: 8px 0; font-size: 1.08em; color: #ffd600; font-weight: bold;"></div>
+      <!-- Button to export the tree data as JSON file -->
+      <button id="exportBtn" title="Export JSON"><span class="icon">⬇️</span><span class="label">Export JSON</span></button>
+      <!-- Hidden file input for importing data -->
+      <input type="file" id="importInput" style="display:none" accept="application/json">
+      <!-- Button to import data from a file -->
+      <button id="importBtn" title="Import Data"><span class="icon">⬆️</span><span class="label">Import</span></button>
+      <!-- Button to export the tree data as Excel or CSV file -->
+      <button id="exportCSVBtn" title="Export Excel or CSV"><span class="icon">📤</span><span class="label">Export Excel/CSV</span></button>
+      <!-- Button to print the tree view -->
+      <button id="printBtn" title="Print Friendly View"><span class="icon">🖨️</span><span class="label">Print View</span></button>
+      <!-- This div contains buttons to expand or collapse all nodes in the tree -->
+      <div style="display:flex;gap:6px;width:100%;margin-top:4px;">
+        <!-- Button to expand all nodes -->
+        <button id="expandAllBtn" title="Expand All" style="flex:1;"><span class="icon">➕</span><span class="label">Expand All</span></button>
+        <!-- Button to collapse all nodes -->
+        <button id="collapseAllBtn" title="Collapse All" style="flex:1;"><span class="icon">➖</span><span class="label">Collapse All</span></button>
+      </div>
+    </nav>
+    <!-- This section provides instructions on how to use the tree -->
+    <section class="instructions" aria-label="Instructions">
+      <b>Instructions:</b> You can expand/collapse, edit info fields, export/import notes, and save the tree as HTML.<br>
+      <b>Note:</b> You can further edit or add notes as needed.
+    </section>
+    <!-- This is where the tree navigation links will be injected -->
+    <div id="sidebar-tree-nav"></div>
+  </div>
+  <!-- This is the main content area where the tree is displayed -->
+  <main id="main-content" style="margin-left:480px; position:relative; min-height:100vh; display:flex; flex-direction:column; align-items:center;">
+    <!-- This is the tree container, the actual tree will be rendered here -->
+    <section class="tree" id="tree" aria-label="Information Security Tree" style="margin-top:120px; width:100%; display:flex; flex-direction:column; align-items:center;"></section>
+    <!-- Removed datetime from here -->
+  </main>
+  <!-- This is the footer of the page -->
+  <footer style="width:100vw;text-align:center;padding:18px 0 8px 0;color:#b0bec5;font-size:0.98em;background:rgba(30,38,58,0.98);margin-top:32px;">
+    &copy; 2025 World Acceptance Corporation | Built with HTML5 &amp; JavaScript
+  </footer>
+  <!-- This script is for handling Excel and CSV file exports -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script>
+    // --- CSV DATA (embedded as JS arrays) ---
+    const csv1 = [
+      ["Layer","Purpose","Example Tools / Controls","WAC Tool"],
+      ["1. Perimeter Security","Control traffic entering/exiting your network","Firewalls (Palo Alto, Fortinet), Web Proxies (Zscaler)","Cisco Firepower, Cisco Umbrella, Cisco Meraki"],
+      ["2. Network Security","Monitor and segment internal traffic","Cisco ISE, VLAN segmentation, IPS/IDS (Snort, Suricata)","Cisco ISE,  IPS, VLAN segmentation"],
+      ["3. Endpoint Security","Protect and monitor devices","CrowdStrike, SentinelOne, Defender for Endpoint","CrowdStrike XDR, Azure Defender for Servers"],
+      ["4. Email Security","Filter phishing, malware, and spoofing attempts","Proofpoint, Mimecast, Microsoft Defender for M365","Mimecast, whitelisting for .net, Microsoft Defender for M365"],
+      ["5. Identity & Access Management","Ensure secure access to systems","Okta, Azure AD, Ping Identity, MFA, SSO, Conditional Access","Duo MFA, SSO, Okta, Azure Conditional Access"],
+      ["6. Application Security","Protect internally and externally built apps","Snyk, Veracode, AppSec testing, WAF (Cloudflare, AWS WAF)","WAF, Azure Front Door"],
+      ["7. Data Security & Governance","Protect data at rest, in motion, and in use","Varonis, BigID, Microsoft Purview, DLP, EDR integration","Varonis - (Going away??), Forcepoint DLP"],
+      ["8. Cloud Security","Secure cloud environments (IaaS, SaaS)","Wiz, Prisma Cloud, CSPM tools, Defender for Cloud, Orca","Microsoft Defender for Cloud"],
+      ["9. Security Monitoring & SIEM","Aggregate logs and detect threats","Splunk, Microsoft Sentinel, Exabeam, QRadar","DEVO, CrowdStrike Next-Gen SIEM, AD Audit Plus"],
+      ["10. Threat Detection & Response","Actively detect/respond to intrusions","XDR tools (CrowdStrike Falcon Insight, Microsoft XDR)","CrowdStrike Falcon"],
+      ["11. Security Awareness & Training","Educate and simulate user threats","KnowBe4, Hoxhunt, phishing simulation, policy training","KnowBe4, phishing simulation, WWD Presentation, Annual Training"],
+      ["12. Patch & Vulnerability Management","Identify and remediate exposures","Qualys, Rapid7, Tenable, Patch Manager Plus","Patch Manager Plus, Rapid7 "],
+      ["13. Privileged Access Management (PAM)","Restrict high-risk access","CyberArk, BeyondTrust, Thycotic","LastPass (PAM Lite), Azure P2 PIM"],
+      ["14. Backup & Disaster Recovery","Ensure recovery from ransomware or outages","Veeam, Rubrik, Cohesity, Immutable storage, DR runbooks","Veeam, rsync, Azure Immutable storage for logs (S35)"],
+      ["15. Incident Response & Forensics","Rapid triage, containment, and recovery","IR Playbooks, Mandiant, Velociraptor, DFIR tools","CrowdStrike XDR & Next-Gen SIEM; Considering: Volatility3, Velociraptor."],
+      ["16. Governance, Risk & Compliance (GRC)","Track policies, audits, and risk","Archer, LogicGate, ServiceNow GRC, AuditBoard","ServiceNow ISP / AuditBoard"],
+      ["17. Zero Trust Architecture","Continuously verify trust, microsegment access","Zscaler ZPA, Illumio, BeyondCorp (Google), Twingate","N/A"],
+      ["18. Third-Party Risk Management","Assess vendor exposure","SecurityScorecard, Bitsight, Whistic, manual risk reviews","Security Scorecard, Manual Vendor Risk Management (VRM)"],
+      ["19. Endpoint Configuration Management","Maintain consistent security baselines","Microsoft Intune, JAMF, Tanium, SCCM","Microsoft Intune, PDQ Deploy"],
+      ["20. DevSecOps","Bake security into software pipelines","GitHub Advanced Security, Snyk, Checkov, CodeQL","Snyk"]
+    ];
+    const csv2 = [
+      ["Security Domain","Control Area","Current State","Target State","Gap Description","Action Plan","Owner","Due Date"],
+      ["Perimeter Security","Firewall / Web Proxy","Enabled, no alerting","Fully tuned + alerting","No visibility into blocked threat activity","Configure logging, integrate with SIEM","Network Eng.","MM/DD/YYYY"],
+      ["Network Security","Segmentation & IDS/IPS","Flat network","Microsegmented + IDS","VLANs not mapped to business units","Design network segments; deploy Suricata","NetSec",""],
+      ["Endpoint Security","AV/EDR Coverage","75% EDR coverage","100% with response","Remote users missing agents","Enforce EDR in baseline images","Endpoint Lead",""],
+      ["Email Security","Phishing Detection & DMARC","SPF only","SPF + DKIM + DMARC","Domain spoofing still possible","Implement DKIM/DMARC + email simulation","SecOps",""],
+      ["Identity & Access","MFA, RBAC, Identity Lifecycle","85% MFA coverage","100% + Just-in-Time","Local admin accounts unmanaged","Audit + move to PIM for all high-risk roles","IAM Team",""],
+      ["Application Security","AppSec Testing & Code Review","Ad hoc SAST","CI/CD-integrated SAST/DAST","No consistent secure coding checks","Roll out Snyk or Veracode; train devs","AppSec Lead",""],
+      ["Data Security","DLP, Encryption, Data Discovery","Basic DLP rules","Classification + DLP","No visibility into sensitive data movement","Implement Microsoft Purview or BigID","Data Security",""],
+      ["Cloud Security","CSPM & Cloud IAM Hygiene","Native tools only","CSPM + automated checks","Overprivileged cloud roles","Deploy Wiz or Defender for Cloud","Cloud Security",""],
+      ["SIEM / Monitoring","Log Collection + Threat Detection","Partial log coverage","Full log ingestion + use cases","Key apps not logging to SIEM","Add Azure, VPN, Firewall, etc. to Splunk","SecOps",""],
+      ["Threat Response","Playbooks, IR Tools, XDR","Manual response","Automated triage","Alerts require manual escalation","Develop SOAR playbooks (e.g., phishing triage)","IR Team",""],
+      ["Security Awareness","Training, Phishing Simulations","Annual training","Quarterly + phishing tests","Users fail phishing tests","Launch targeted training via KnowBe4","Awareness Lead",""],
+      ["Patch Management","OS/App Patching SLAs","30-day SLA avg.","<15-day SLA","Some legacy systems missed","Automate Patch Manager Plus jobs","IT Ops",""],
+      ["Privileged Access","PAM Tooling, Session Recording","Admins via AD","Vaulted + session logs","No just-in-time or audit trails","Deploy CyberArk or BeyondTrust","IAM / Infra",""],
+      ["Backups / DR","Immutable + Tested DR","Backups enabled","Immutable + tested quarterly","Ransomware test not done","Run DR tabletop; test restore process","IT/BCP",""],
+      ["GRC / Risk Management","Policy Management + Metrics","Manual reviews","Continuous updates","Policy exceptions not tracked","Migrate to ServiceNow GRC or AuditBoard","Compliance",""]
+    ];
+
+    // --- Utility Functions ---
+    const normalizeDomainName = name => name.replace(/[^a-z0-9]+/gi, '').toLowerCase();
+    const FIELD_LABEL_CLASS = 'field-label';
+
+    function getUniqueDomains() {
+      const domains = new Map();
+      for (let i = 1; i < csv1.length; i++) {
+        const displayName = csv1[i][0].replace(/^[0-9]+\.\s*/, '').trim();
+        const norm = normalizeDomainName(displayName);
+        if (!domains.has(norm)) domains.set(norm, { displayName, csv1: csv1[i], csv2: [] });
+      }
+      for (let i = 1; i < csv2.length; i++) {
+        const domainRaw = csv2[i][0].trim();
+        const norm = normalizeDomainName(domainRaw);
+        let matchKey = null;
+        if (domains.has(norm)) {
+          matchKey = norm;
+        } else {
+          for (const key of domains.keys()) {
+            if (norm.includes(key) || key.includes(norm)) {
+              matchKey = key;
+              break;
+            }
+          }
+        }
+        if (matchKey) {
+          domains.get(matchKey).csv2.push(csv2[i]);
+        } else {
+          domains.set(norm, { displayName: domainRaw, csv1: null, csv2: [csv2[i]] });
+        }
+      }
+      const result = new Map();
+      for (const { displayName, csv1, csv2 } of domains.values()) {
+        result.set(displayName, { csv1, csv2 });
+      }
+      return result;
+    }
+
+    function buildTreeData() {
+      const domains = getUniqueDomains();
+      const children = [];
+      let colorIdx = 0;
+      for (const [domain, data] of domains.entries()) {
+        const node = {name: domain, branchColor: colorIdx, children: []};
+        if (data.csv1) {
+          node.children.push({
+            name: data.csv1[0].replace(/^\d+\.\s*/, '').trim(),
+            layer: data.csv1[0],
+            csv1fields: {
+              'Purpose': data.csv1[1],
+              'Example Tools / Controls': data.csv1[2],
+              'WAC Tool': data.csv1[3]
+            },
+            children: []
+          });
+        }
+        for (const row of data.csv2) {
+          node.children.push({
+            name: row[1],
+            securityDomain: row[0],
+            controlArea: row[1],
+            csv2fields: {
+              'Current State': row[2],
+              'Target State': row[3],
+              'Gap Description': row[4],
+              'Action Plan': row[5],
+              'Owner': row[6],
+              'Due Date': row[7]
+            },
+            children: []
+          });
+        }
+        children.push(node);
+        colorIdx = (colorIdx + 1) % 19;
+      }
+      return {name: "WAC Information Security Program Defense in Depth", children};
+    }
+
+    const treeData = buildTreeData();
+
+    // --- Generic Node Merge Utility ---
+    function mergeNodes(treeData, namesToMerge, combinedLabel) {
+      let toRemove = [], childrenToMerge = [];
+      for (let i = 0; i < treeData.children.length; i++) {
+        const node = treeData.children[i];
+        if (namesToMerge.some(name => node.name.trim().toLowerCase() === name.toLowerCase())) {
+          childrenToMerge = childrenToMerge.concat(node.children);
+          toRemove.push(i);
+        }
+      }
+      toRemove.reverse().forEach(idx => treeData.children.splice(idx, 1));
+      if (childrenToMerge.length > 0) {
+        let branchColor = 0;
+        if (toRemove.length > 0) branchColor = toRemove[0];
+        treeData.children.unshift({ name: combinedLabel, branchColor, children: childrenToMerge });
+      }
+    }
+
+    (function postProcessMerges(treeData) {
+      mergeNodes(treeData, [
+        'governance, risk & compliance (grc)',
+        'grc / risk management'
+      ], 'Governance, Risk Management, and Compliance (GRC)');
+      mergeNodes(treeData, [
+        'backup & disaster recovery',
+        'backups / dr'
+      ], 'Backup & Disaster Recovery');
+      mergeNodes(treeData, [
+        'patch & vulnerability management',
+        'patch management'
+      ], 'Patch & Vulnerability Management');
+      mergeNodes(treeData, [
+        'security monitoring & siem',
+        'siem / monitoring'
+      ], 'Security Monitoring & SIEM');
+      mergeNodes(treeData, [
+        'threat detection & response',
+        'threat response'
+      ], 'Threat Detection & Response');
+    })(treeData);
+
+    // --- Sort and Flatten Top-Level Nodes ---
+    (function sortAndFlattenTopLevel(treeData) {
+      treeData.children.sort((a, b) => a.name.localeCompare(b.name, undefined, {sensitivity: 'base'}));
+      for (let i = 0; i < treeData.children.length; i++) {
+        const node = treeData.children[i];
+        if (
+          node.children && node.children.length === 1 &&
+          node.children[0].name.replace(/\s+/g, '').toLowerCase() === node.name.replace(/\s+/g, '').toLowerCase() &&
+          (node.children[0].csv1fields || node.children[0].csv2fields) &&
+          (!node.children[0].children || node.children[0].children.length === 0)
+        ) {
+          const onlyChild = node.children[0];
+          treeData.children[i] = {
+            ...node,
+            ...onlyChild,
+            name: node.name,
+            children: []
+          };
+        }
+      }
+      // Assign branchColor so no two consecutive nodes have consecutive colors
+      const colorCount = 19;
+      let lastColor = -2, usedColors = [];
+      for (let i = 0; i < treeData.children.length; i++) {
+        let color = (lastColor + 2) % colorCount;
+        if (color === lastColor) color = (color + 1) % colorCount;
+        if ((color === (lastColor + 1) % colorCount) || (color === (lastColor - 1 + colorCount) % colorCount)) {
+          color = (color + 2) % colorCount;
+        }
+        let tries = 0;
+        while ((usedColors.includes(color) && usedColors.length < colorCount) && tries < colorCount) {
+          color = (color + 1) % colorCount;
+          tries++;
+        }
+        treeData.children[i].branchColor = color;
+        lastColor = color;
+        usedColors.push(color);
+        if (usedColors.length > 3) usedColors.shift();
+      }
+    })(treeData);
+
+    // --- Add Field Label Styles ---
+    (function addFieldLabelStyle() {
+      const style = document.createElement('style');
+      style.textContent = `
+        .field-label { font-weight: 400; font-size: 0.95em; margin: 2px 0; }
+        .field-box .layer-label { font-weight: bold; color: #4682b4; margin: 6px 0 2px 0; }
+        .field-box .domain-label { font-weight: bold; color: #e15759; margin: 6px 0 0 0; }
+        .field-box .area-label { font-weight: bold; color: #76b7b2; margin: 0 0 2px 0; }
+        .tree-root-float { margin-top: 90px !important; position: relative; z-index: 2; box-shadow: 0 0 18px 2px #00eaff33, 0 2px 24px 0 #1a2a4411; background: rgba(18,28,48,0.92); border-radius: 22px; }
+        @media (max-width: 600px) { .tree-root-float { margin-top: 120px !important; } }
+      `;
+      document.head.appendChild(style);
+    })();
+
+    function createFieldBox(fields, key, prefix = '', extraLabels = []) {
+      if (!fields) return null;
+      const box = document.createElement('div');
+      box.className = 'field-box';
+      box.style.display = 'flex';
+      box.style.flexDirection = 'column';
+      box.style.marginLeft = '0';
+      extraLabels.forEach(lbl => box.appendChild(lbl));
+      // Batch localStorage read
+      const cache = {};
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith('leafinfo:')) cache[k] = localStorage.getItem(k);
+      }
+      for (const [fname, fval] of Object.entries(fields)) {
+        const infoKey = `leafinfo:${key}:${prefix}${fname}`;
+        const value = cache[infoKey] !== undefined ? cache[infoKey] : (fval || '');
+        const labelBox = document.createElement('label');
+        labelBox.textContent = fname + ':';
+        labelBox.className = FIELD_LABEL_CLASS;
+        const input = document.createElement('textarea');
+        input.className = 'field-input';
+        input.value = value;
+        input.placeholder = 'Enter ' + fname + '...';
+        input.style.marginLeft = '0';
+        input.style.width = '100%';
+        input.style.maxWidth = '100%';
+        input.rows = Math.max(2, Math.min(6, value.split('\n').length));
+        input.oninput = () => {
+          localStorage.setItem(infoKey, input.value);
+          input.style.height = 'auto';
+          input.style.height = (input.scrollHeight + 2) + 'px';
+        };
+        setTimeout(() => {
+          input.style.height = 'auto';
+          input.style.height = (input.scrollHeight + 2) + 'px';
+        }, 0);
+        labelBox.appendChild(input);
+        box.appendChild(labelBox);
+      }
+      return box;
+    }
+
+    function makeLabelDiv(text, className) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      div.className = className;
+      return div;
+    }
+
+    function getDomainIcon(domain) {
+      const map = [
+        { key: /perimeter/i, icon: '🛡️' },
+        { key: /network/i, icon: '🌐' },
+        { key: /endpoint/i, icon: '🖥️' },
+        { key: /email/i, icon: '✉️' },
+        { key: /identity|access/i, icon: '🔒' },
+        { key: /application/i, icon: '🧩' },
+        { key: /data/i, icon: '💾' },
+        { key: /cloud/i, icon: '☁️' },
+        { key: /siem|monitor/i, icon: '📊' },
+        { key: /threat|response/i, icon: '🚨' },
+        { key: /awareness|training/i, icon: '🎓' },
+        { key: /patch|vulnerab/i, icon: '🩹' },
+        { key: /privileged|pam/i, icon: '🔑' },
+        { key: /backup|disaster|dr/i, icon: '💽' },
+        { key: /incident|forensic/i, icon: '🕵️' },
+        { key: /governance|grc|risk/i, icon: '📋' },
+        { key: /zero trust/i, icon: '🛡️' },
+        { key: /third-party|vendor/i, icon: '🤝' },
+        { key: /configuration/i, icon: '⚙️' },
+        { key: /devsecops|pipeline/i, icon: '🔧' }
+      ];
+      for (const {key, icon} of map) if (key.test(domain)) return icon;
+      return '🔹';
+    }
+
+    function getNodeIcon(node, level) {
+      if (level === 1) return getDomainIcon(node.name);
+      if (level === 2) return getDomainIcon(node.controlArea || node.name);
+      if (level > 2) {
+        if (node.csv1fields) return '📄';
+        if (node.csv2fields) return '📝';
+        const icons = ['🔸','🔹','🔺','🔻','🔵','🟢','🟣','🟤','⚪','⚫','🔶','🔷','🔳','🔲','⬛','⬜','🔘','🔳','🔲'];
+        let hash = 0;
+        for (let i = 0; i < node.name.length; i++) hash += node.name.charCodeAt(i);
+        return icons[hash % icons.length];
+      }
+      return '🔹';
+    }
+
+    const expanded = new Set(); // Start with nothing expanded
+    const getNodeKey = (node, parentKey) => parentKey ? parentKey + '|' + node.name : node.name;
+
+    function renderNode(node, parentKey, level = 0) {
+      const key = getNodeKey(node, parentKey);
+      const hasChildren = node.children && node.children.length > 0;
+      const hasDataFields = !!(node.csv1fields || node.csv2fields);
+      // Add .tree-root-float to root node
+      const isRoot = !parentKey && level === 0;
+      if (
+        hasChildren && node.children.length === 1 &&
+        node.children[0].name.replace(/\s+/g, '').toLowerCase() === node.name.replace(/\s+/g, '').toLowerCase() &&
+        (node.children[0].csv1fields || node.children[0].csv2fields) &&
+        (!node.children[0].children || node.children[0].children.length === 0)
+      ) {
+        const li = document.createElement('li');
+        li.className = `tree-node level${level}` + (hasChildren ? ` branch${node.branchColor ?? 0}` : '');
+        if (isRoot) li.classList.add('tree-root-float');
+        const icon = document.createElement('span');
+        icon.className = 'expand-icon';
+        const isExpanded = expanded.has(key);
+        icon.textContent = isExpanded ? '−' : '+';
+        icon.onclick = e => {
+          e.stopPropagation();
+          if (expanded.has(key)) expanded.delete(key); else expanded.add(key);
+          updateTree();
+        };
+        const nodeIcon = document.createElement('span');
+        nodeIcon.className = 'node-icon';
+        nodeIcon.textContent = getNodeIcon(node, level);
+        nodeIcon.style.marginRight = '6px';
+        nodeIcon.style.fontSize = '1.3em';
+        const label = document.createElement('span');
+        label.textContent = node.name;
+        li.appendChild(icon);
+        li.appendChild(nodeIcon);
+        li.appendChild(label);
+        if (isExpanded) {
+          const onlyChild = node.children[0];
+          if (onlyChild.csv1fields) {
+            const extra = [];
+            if (onlyChild.layer) extra.push(makeLabelDiv('Layer: ' + onlyChild.layer, 'layer-label'));
+            const box = createFieldBox(onlyChild.csv1fields, key + '|flattened', 'csv1:', extra);
+            if (box) li.appendChild(box);
+          }
+          if (onlyChild.csv2fields) {
+            const extra = [];
+            if (onlyChild.securityDomain) extra.push(makeLabelDiv('Security Domain: ' + onlyChild.securityDomain, 'domain-label'));
+            if (onlyChild.controlArea) extra.push(makeLabelDiv('Control Area: ' + onlyChild.controlArea, 'area-label'));
+            const box = createFieldBox(onlyChild.csv2fields, key + '|flattened', 'csv2:', extra);
+            if (box) li.appendChild(box);
+          }
+        }
+        return li;
+      }
+      const isExpandable = hasChildren || hasDataFields;
+      const isExpanded = expanded.has(key);
+      const li = document.createElement('li');
+      li.className = `tree-node level${level}` + (hasChildren ? ` branch${node.branchColor ?? 0}` : '');
+      if (isRoot) li.classList.add('tree-root-float');
+      if (isExpandable && !isExpanded) li.classList.add('collapsed');
+      const icon = document.createElement('span');
+      icon.className = 'expand-icon';
+      icon.textContent = isExpandable ? (isExpanded ? '−' : '+') : '';
+      icon.onclick = e => {
+        e.stopPropagation();
+        if (isExpandable) {
+          if (expanded.has(key)) expanded.delete(key); else expanded.add(key);
+          updateTree();
+        }
+      };
+      const nodeIcon = document.createElement('span');
+      nodeIcon.className = 'node-icon';
+      nodeIcon.textContent = getNodeIcon(node, level);
+      nodeIcon.style.marginRight = '6px';
+      nodeIcon.style.fontSize = '1.3em';
+      const label = document.createElement('span');
+      label.textContent = node.name;
+      li.appendChild(icon);
+      li.appendChild(nodeIcon);
+      li.appendChild(label);
+      if (isExpanded && hasDataFields) {
+        if (node.csv1fields) {
+          const extra = [];
+          if (node.layer) extra.push(makeLabelDiv('Layer: ' + node.layer, 'layer-label'));
+          const box = createFieldBox(node.csv1fields, key, 'csv1:', extra);
+          if (box) li.appendChild(box);
+        }
+        if (node.csv2fields) {
+          const extra = [];
+          if (node.securityDomain) extra.push(makeLabelDiv('Security Domain: ' + node.securityDomain, 'domain-label'));
+          if (node.controlArea) extra.push(makeLabelDiv('Control Area: ' + node.controlArea, 'area-label'));
+          const box = createFieldBox(node.csv2fields, key, 'csv2:', extra);
+          if (box) li.appendChild(box);
+        }
+      }
+      if (hasChildren) {
+        const ul = document.createElement('ul');
+        if (isExpanded) node.children.forEach(child => ul.appendChild(renderNode(child, key, level + 1)));
+        li.appendChild(ul);
+      }
+      if (isExpanded && !hasChildren && !hasDataFields) {
+        const emptyDiv = document.createElement('div');
+        emptyDiv.textContent = 'No data available.';
+        emptyDiv.style.color = '#8be9fd';
+        emptyDiv.style.padding = '12px 0 0 0';
+        li.appendChild(emptyDiv);
+      }
+      return li;
+    }
+
+    function renderTree(container, node, parentKey, level = 0) {
+      // Always render the root node as the outermost node
+      // so the root label and all children are visible
+      return renderNode(node, parentKey, level);
+    }
+
+    function updateTree() {
+      const container = document.getElementById('tree');
+      container.innerHTML = '';
+      const fragment = document.createDocumentFragment();
+      const ul = document.createElement('ul');
+      ul.appendChild(renderTree(container, treeData, null));
+      fragment.appendChild(ul);
+      container.appendChild(fragment);
+    }
+
+    function exportData() {
+      const data = {};
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key && key.startsWith('leafinfo:')) data[key] = localStorage.getItem(key);
+      }
+      const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'infosec_tree_notes.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function importDataFromFile(file) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          for (const key in data) {
+            if (key.startsWith('leafinfo:')) localStorage.setItem(key, data[key]);
+          }
+          updateTree();
+          alert('Notes imported!');
+        } catch (err) {
+          alert('Invalid file.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function getAllNotes() {
+      const data = {};
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key && key.startsWith('leafinfo:')) data[key] = localStorage.getItem(key);
+      }
+      return data;
+    }
+
+    // --- Initialize tree rendering ---
+    updateTree();
+
+    // --- Sticky Controls Button Functionality ---
+    document.getElementById('exportBtn').onclick = exportData;
+    document.getElementById('importBtn').onclick = function() {
+      document.getElementById('importInput').click();
+    };
+    document.getElementById('importInput').onchange = function(e) {
+      if (e.target.files && e.target.files[0]) importDataFromFile(e.target.files[0]);
+    };
+    // Print View: Expand all nodes before print, restore after
+    document.getElementById('printBtn').onclick = function() {
+      const prevExpanded = new Set(expanded);
+      const allKeys = getAllNodeKeys(treeData, null);
+      allKeys.forEach(key => expanded.add(key));
+      updateTree();
+      setTimeout(() => {
+        window.print();
+        setTimeout(() => {
+          expanded.clear();
+          prevExpanded.forEach(key => expanded.add(key));
+          updateTree();
+        }, 500);
+      }, 100);
+    };
+    // --- Export CSV/Excel (no PDF) ---
+    function flattenTreeForExport(node, parent = {}) {
+      // Recursively flatten tree, collecting all fields and notes
+      let rows = [];
+      const key = parent.key ? parent.key + '|' + node.name : node.name;
+      const base = {
+        Domain: node.securityDomain || parent.Domain || node.name || '',
+        ControlArea: node.controlArea || node.name || '',
+        Layer: node.layer || '',
+        ...((node.csv1fields || {})),
+        ...((node.csv2fields || {})),
+        Notes: ''
+      };
+      // Try to get notes from localStorage
+      let notes = [];
+      if (node.csv1fields) {
+        for (const fname of Object.keys(node.csv1fields)) {
+          const infoKey = `leafinfo:${key}:csv1:${fname}`;
+          const val = localStorage.getItem(infoKey);
+          if (val) notes.push(fname + ': ' + val);
+        }
+      }
+      if (node.csv2fields) {
+        for (const fname of Object.keys(node.csv2fields)) {
+          const infoKey = `leafinfo:${key}:csv2:${fname}`;
+          const val = localStorage.getItem(infoKey);
+          if (val) notes.push(fname + ': ' + val);
+        }
+      }
+      base.Notes = notes.join('\n');
+      if (node.csv1fields || node.csv2fields) {
+        rows.push(base);
+      }
+      if (node.children && node.children.length > 0) {
+        for (const child of node.children) {
+          rows = rows.concat(flattenTreeForExport(child, { ...base, key }));
+        }
+      }
+      return rows;
+    }
+
+    function exportTreeToCSV(rows) {
+      if (!rows.length) { alert('No data to export.'); return; }
+      const headers = Array.from(new Set(rows.flatMap(row => Object.keys(row))));
+      const csv = [headers.join(',')].concat(
+        rows.map(row => headers.map(h => '"' + String(row[h] ?? '').replace(/"/g, '""') + '"').join(','))
+      ).join('\r\n');
+      const blob = new Blob([csv], {type: 'text/csv'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'infosec_tree_export.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportTreeToExcel(rows) {
+      if (!rows.length) { alert('No data to export.'); return; }
+      const headers = Array.from(new Set(rows.flatMap(row => Object.keys(row))));
+      const data = [headers].concat(rows.map(row => headers.map(h => row[h] ?? '')));
+      const ws = XLSX.utils.aoa_to_sheet(data);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'InfoSecTree');
+      XLSX.writeFile(wb, 'infosec_tree_export.xlsx');
+    }
+
+    document.getElementById('exportCSVBtn').onclick = function() {
+      const rows = flattenTreeForExport(treeData);
+      if (!rows.length) { alert('No data to export.'); return; }
+      // Prompt user for format, default to Excel
+      const format = window.prompt('Export as Excel or CSV? Type "excel" or "csv" (default: excel):', 'excel');
+      if (!format || format.toLowerCase().startsWith('e')) {
+        exportTreeToExcel(rows);
+      } else {
+        exportTreeToCSV(rows);
+      }
+    };
+
+    // --- Change Tracking ---
+    let lastSavedNotes = {};
+    function loadLastSavedNotes() {
+      try {
+        const saved = localStorage.getItem('infosec_tree_last_saved');
+        lastSavedNotes = saved ? JSON.parse(saved) : {};
+      } catch (e) { lastSavedNotes = {}; }
+    }
+    function saveCurrentNotesSnapshot() {
+      const notes = getAllNotes();
+      localStorage.setItem('infosec_tree_last_saved', JSON.stringify(notes));
+      lastSavedNotes = notes;
+    }
+    // Highlight changed fields
+    function highlightChangedFields() {
+      document.querySelectorAll('textarea.field-input').forEach(input => {
+        const label = input.closest('label');
+        if (!label) return;
+        let fname = label.textContent;
+        if (fname.endsWith(':')) fname = fname.slice(0, -1);
+        const fieldBox = label.closest('.field-box');
+        if (!fieldBox) return;
+        let li = fieldBox.closest('li.tree-node');
+        if (!li) return;
+        let key = '';
+        let nodeLabel = li.querySelector('span:not(.expand-icon):not(.node-icon)');
+        if (!nodeLabel) return;
+        key = nodeLabel.textContent;
+        let parent = li.parentElement;
+        while (parent && parent.closest('li.tree-node')) {
+          const parentLi = parent.closest('li.tree-node');
+          if (parentLi) {
+            const parentLabel = parentLi.querySelector('span:not(.expand-icon):not(.node-icon)');
+            if (parentLabel) key = parentLabel.textContent + '|' + key;
+            parent = parentLi.parentElement;
+          } else break;
+        }
+        // Try both csv1/csv2 prefix and no prefix
+        let changed = false;
+        const infoKey1 = `leafinfo:${key}:csv1:${fname}`;
+        const infoKey2 = `leafinfo:${key}:csv2:${fname}`;
+        const infoKey = `leafinfo:${key}:${fname}`;
+        const val = input.value;
+        if (
+          (lastSavedNotes[infoKey1] !== undefined && lastSavedNotes[infoKey1] !== val) ||
+          (lastSavedNotes[infoKey2] !== undefined && lastSavedNotes[infoKey2] !== val) ||
+          (lastSavedNotes[infoKey] !== undefined && lastSavedNotes[infoKey] !== val)
+        ) {
+          changed = true;
+        }
+        if (changed) {
+          input.style.borderColor = '#ffd600';
+          input.style.background = '#fffbe6';
+        } else {
+          input.style.borderColor = '';
+          input.style.background = '';
+        }
+      });
+    }
+    // Call highlightChangedFields after every tree update and input
+    const origUpdateTree = updateTree;
+    updateTree = function() {
+      origUpdateTree();
+      setTimeout(highlightChangedFields, 0);
+    };
+    document.addEventListener('input', function(e) {
+      if (e.target && e.target.classList.contains('field-input')) {
+        highlightChangedFields();
+      }
+    }, true);
+    // On page load, load last saved notes
+    loadLastSavedNotes();
+    setTimeout(highlightChangedFields, 0);
+    // After export/import, save snapshot
+    const origExportData = exportData;
+    exportData = function() {
+      origExportData();
+      saveCurrentNotesSnapshot();
+      highlightChangedFields();
+    };
+    const origImportDataFromFile = importDataFromFile;
+    importDataFromFile = function(file) {
+      origImportDataFromFile(file);
+      setTimeout(() => { saveCurrentNotesSnapshot(); highlightChangedFields(); }, 500);
+    };
+
+    // --- Efficient Event Handling: Use event delegation for expand/collapse and input events ---
+    const treeContainer = document.getElementById('tree');
+    treeContainer.addEventListener('click', e => {
+      const icon = e.target.closest('.expand-icon');
+      if (icon) {
+        const li = icon.closest('li.tree-node');
+        if (!li) return;
+        let key = '';
+        let nodeLabel = li.querySelector('span:not(.expand-icon):not(.node-icon)');
+        if (!nodeLabel) return;
+        key = nodeLabel.textContent;
+        let parent = li.parentElement;
+        while (parent && parent.closest('li.tree-node')) {
+          const parentLi = parent.closest('li.tree-node');
+          if (parentLi) {
+            const parentLabel = parentLi.querySelector('span:not(.expand-icon):not(.node-icon)');
+            if (parentLabel) key = parentLabel.textContent + '|' + key;
+            parent = parentLi.parentElement;
+          } else break;
+        }
+        if (expanded.has(key)) expanded.delete(key); else expanded.add(key);
+        updateTree();
+      }
+    });
+
+    treeContainer.addEventListener('input', e => {
+      const input = e.target.closest('textarea.field-input');
+      if (input && input.parentElement && input.parentElement.tagName === 'LABEL') {
+        const label = input.parentElement;
+        let fname = label.textContent;
+        if (fname.endsWith(':')) fname = fname.slice(0, -1);
+        const fieldBox = label.closest('.field-box');
+        if (!fieldBox) return;
+        let li = fieldBox.closest('li.tree-node');
+        if (!li) return;
+        let key = '';
+        let nodeLabel = li.querySelector('span:not(.expand-icon):not(.node-icon)');
+        if (!nodeLabel) return;
+        key = nodeLabel.textContent;
+        let parent = li.parentElement;
+        while (parent && parent.closest('li.tree-node')) {
+          const parentLi = parent.closest('li.tree-node');
+          if (parentLi) {
+            const parentLabel = parentLi.querySelector('span:not(.expand-icon):not(.node-icon)');
+            if (parentLabel) key = parentLabel.textContent + '|' + key;
+            parent = parentLi.parentElement;
+          } else break;
+        }
+        const infoKey = `leafinfo:${key}:` + fname;
+        localStorage.setItem(infoKey, input.value);
+      }
+    });
+
+    // --- Expand/Collapse All Functionality ---
+    function getAllNodeKeys(node, parentKey) {
+      const keys = [];
+      const key = getNodeKey(node, parentKey);
+      keys.push(key);
+      if (node.children && node.children.length > 0) {
+        node.children.forEach(child => {
+          keys.push(...getAllNodeKeys(child, key));
+        });
+      }
+      return keys;
+    }
+    document.getElementById('expandAllBtn').onclick = function() {
+      const allKeys = getAllNodeKeys(treeData, null);
+      allKeys.forEach(key => expanded.add(key));
+      updateTree();
+    };
+    document.getElementById('collapseAllBtn').onclick = function() {
+      const allKeys = getAllNodeKeys(treeData, null);
+      allKeys.forEach(key => expanded.delete(key));
+      expanded.add(treeData.name); // Always keep root expanded
+      updateTree();
+    };
+
+    // --- Sidebar Navigation and Main Content Rendering ---
+    const sidebarExpanded = new Set();
+    let selectedSidebarKey = null;
+    let selectedSidebarNode = null;
+
+    function getSidebarNodeKey(node, parentKey) {
+      return parentKey ? parentKey + '|' + node.name : node.name;
+    }
+
+    // Utility: Find the full sidebar key for a node in the tree
+    function findSidebarKeyForNode(targetNode, nodes = treeData.children, parentKey = null) {
+      for (const node of nodes) {
+        const key = getSidebarNodeKey(node, parentKey);
+        if (node === targetNode) return key;
+        if (node.children && node.children.length > 0) {
+          const childKey = findSidebarKeyForNode(targetNode, node.children, key);
+          if (childKey) return childKey;
+        }
+      }
+      return null;
+    }
+
+    function getSidebarNodeIcon(node, level, idx) {
+      if (level === 0) return (idx + 1).toString();
+      if (level === 1) return getDomainIcon(node.name);
+      if (level === 2) return getDomainIcon(node.controlArea || node.name);
+      if (node.csv1fields) return '📄';
+      if (node.csv2fields) return '📝';
+      return '•';
+    }
+
+    function renderSidebarTree(nodes, parentKey = null, level = 0) {
+      const ul = document.createElement('ul');
+      ul.className = 'sidebar-tree-level' + level;
+      ul.style.listStyle = 'none';
+      ul.style.paddingLeft = level === 0 ? '0' : '1.2em';
+      nodes.forEach((node, idx) => {
+        const key = getSidebarNodeKey(node, parentKey);
+        const li = document.createElement('li');
+        li.className = 'sidebar-tree-node branch' + (node.branchColor ?? 0);
+        li.style.display = 'flex';
+        li.style.alignItems = 'center';
+        li.style.marginBottom = '2px';
+        // Node icon
+        const nodeIcon = document.createElement('span');
+        nodeIcon.className = 'sidebar-node-icon';
+        nodeIcon.textContent = getSidebarNodeIcon(node, level, idx);
+        nodeIcon.style.marginRight = '8px';
+        nodeIcon.style.fontSize = level === 0 ? '1.3em' : '1.1em';
+        li.appendChild(nodeIcon);
+        // Node button
+        const btn = document.createElement('button');
+        btn.className = 'layer-link' + (selectedSidebarKey === key ? ' active' : '');
+        btn.textContent = node.name;
+        btn.style.flex = '1';
+        btn.style.textAlign = 'left';
+        btn.style.background = 'none';
+        btn.style.border = 'none';
+        btn.style.color = selectedSidebarKey === key ? '#4fc3f7' : '#eaf6ff';
+        btn.style.fontWeight = selectedSidebarKey === key ? 'bold' : 'normal';
+        btn.style.fontSize = '1em';
+        btn.style.cursor = 'pointer';
+        btn.style.padding = '6px 0';
+        // Remove always-on focus outline
+        btn.onfocus = function(e) {
+          // Only add .keyboard-focus if navigation was via keyboard
+          if (keyboardNavigation) {
+            btn.classList.add('keyboard-focus');
+          }
+        };
+        btn.onblur = function() {
+          btn.classList.remove('keyboard-focus');
+        };
+        btn.onclick = e => {
+          selectedSidebarKey = key;
+          selectedSidebarNode = node;
+          renderSidebar();
+          renderMainContentFromSidebar();
+        };
+        li.appendChild(btn);
+        // Always render all children (fully expanded)
+        if (node.children && node.children.length > 0) {
+          li.appendChild(renderSidebarTree(node.children, key, level + 1));
+        }
+        ul.appendChild(li);
+      });
+      return ul;
+    }
+
+    function renderSidebar() {
+      const nav = document.getElementById('sidebar-tree-nav');
+      if (!nav) return;
+      nav.innerHTML = '';
+      nav.appendChild(renderSidebarTree(treeData.children, null, 0));
+      // Auto-scroll to the active sidebar node
+      setTimeout(() => {
+        const activeBtn = nav.querySelector('.layer-link.active');
+        if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+          activeBtn.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        }
+      }, 0);
+    }
+
+    function renderMainContentFromSidebar() {
+      const area = document.getElementById('tree');
+      area.innerHTML = '';
+      if (!selectedSidebarNode) return;
+      // Card container
+      const card = document.createElement('div');
+      card.className = 'layer-card';
+      card.style.background = 'rgba(30, 38, 58, 0.97)';
+      card.style.borderRadius = '18px';
+      card.style.boxShadow = '0 4px 32px 0 #4fc3f722, 0 1.5px 0 0 #1a2a44';
+      card.style.border = '2px solid #4fc3f7';
+      card.style.margin = '0 auto';
+      card.style.padding = '32px 32px 24px 32px';
+      card.style.maxWidth = '540px';
+      card.style.minWidth = '320px';
+      card.style.width = '90vw';
+      card.style.maxHeight = '90vh';
+      card.style.overflow = 'auto';
+      card.style.display = 'flex';
+      card.style.flexDirection = 'column';
+      card.style.gap = '18px';
+      card.style.position = 'relative';
+      card.style.transition = 'box-shadow 0.18s, border 0.18s';
+      card.style.alignSelf = 'center';
+      // Domain label at the top
+      const domainName = selectedSidebarNode.securityDomain || selectedSidebarNode.name;
+      const domainLabel = document.createElement('div');
+      domainLabel.className = 'domain-label';
+      domainLabel.style.fontWeight = 'bold';
+      domainLabel.style.color = '#e15759';
+      domainLabel.style.fontSize = '1.15em';
+      domainLabel.style.marginBottom = '0.5em';
+      domainLabel.textContent = `Domain: ${domainName}`;
+      card.appendChild(domainLabel);
+      // Title
+      const title = document.createElement('div');
+      title.className = 'layer-title';
+      title.style.fontSize = '1.35rem';
+      title.style.fontWeight = '700';
+      title.style.color = '#4fc3f7';
+      title.style.marginBottom = '0.2em';
+      title.style.display = 'flex';
+      title.style.alignItems = 'center';
+      title.style.gap = '12px';
+      title.innerHTML = `<span style="font-size:1.5em;">${getSidebarNodeIcon(selectedSidebarNode, 1)}</span> ${selectedSidebarNode.name}`;
+      card.appendChild(title);
+      // Data fields (editable)
+      const key = getSidebarNodeKey(selectedSidebarNode, null);
+      const hasDataFields = !!(selectedSidebarNode.csv1fields || selectedSidebarNode.csv2fields);
+      if (hasDataFields) {
+        if (selectedSidebarNode.csv1fields) {
+          const extra = [];
+          if (selectedSidebarNode.layer) extra.push(makeLabelDiv('Layer: ' + selectedSidebarNode.layer, 'layer-label'));
+          const box = createFieldBox(selectedSidebarNode.csv1fields, key, 'csv1:', extra);
+          if (box) card.appendChild(box);
+        }
+        if (selectedSidebarNode.csv2fields) {
+          const extra = [];
+          if (selectedSidebarNode.securityDomain) extra.push(makeLabelDiv('Security Domain: ' + selectedSidebarNode.securityDomain, 'domain-label'));
+          if (selectedSidebarNode.controlArea) extra.push(makeLabelDiv('Control Area: ' + selectedSidebarNode.controlArea, 'area-label'));
+          const box = createFieldBox(selectedSidebarNode.csv2fields, key, 'csv2:', extra);
+          if (box) card.appendChild(box);
+        }
+      } else {
+        const div = document.createElement('div');
+        div.textContent = 'No editable data fields for this node.';
+        div.style.color = '#8be9fd';
+        div.style.padding = '24px 0 0 0';
+        card.appendChild(div);
+      }
+      area.appendChild(card);
+    }
+
+    // --- Enhanced Search Functionality with Navigation ---
+    (function attachSearchHandlerWithNav() {
+      const searchInput = document.getElementById('treeSearch');
+      if (!searchInput) return;
+      window.searchMatches = [];
+      window.currentMatchIdx = 0;
+      window.showSearchResult = function(idx) {
+        if (!window.searchMatches.length) return;
+        window.currentMatchIdx = idx;
+        selectedSidebarNode = window.searchMatches[idx];
+        // Use the full hierarchical key for highlight
+        selectedSidebarKey = findSidebarKeyForNode(selectedSidebarNode);
+        renderSidebar();
+        renderMainContentFromSidebar();
+        updateSearchNavControls();
+      };
+      function clearSearchNav() {
+        window.searchMatches = [];
+        window.currentMatchIdx = 0;
+        const nav = document.getElementById('search-nav-controls');
+        if (nav) nav.remove();
+      }
+      function updateSearchNavControls() {
+        let nav = document.getElementById('search-nav-controls');
+        if (!window.searchMatches.length) {
+          if (nav) nav.remove();
+          return;
+        }
+        if (!nav) {
+          nav = document.createElement('div');
+          nav.id = 'search-nav-controls';
+          nav.style.display = 'flex';
+          nav.style.justifyContent = 'center';
+          nav.style.alignItems = 'center';
+          nav.style.gap = '10px';
+          nav.style.margin = '8px 0 0 0';
+          searchInput.parentNode.insertBefore(nav, searchInput.nextSibling);
+        } else {
+          nav.innerHTML = '';
+        }
+        // Previous button
+        const prevBtn = document.createElement('button');
+        prevBtn.textContent = 'Previous';
+        prevBtn.style.padding = '2px 10px';
+        prevBtn.style.borderRadius = '5px';
+        prevBtn.style.border = '1px solid #4fc3f7';
+        prevBtn.style.background = '#222e44';
+        prevBtn.style.color = '#4fc3f7';
+        prevBtn.style.cursor = 'pointer';
+        prevBtn.tabIndex = 0;
+        prevBtn.setAttribute('aria-label', 'Previous search result');
+        prevBtn.onkeydown = function(e) {
+          if (e.key === 'Enter' || e.key === ' ') { this.click(); e.preventDefault(); }
+        };
+        prevBtn.onclick = function() {
+          if (!window.searchMatches.length) return;
+          let idx = window.currentMatchIdx - 1;
+          if (idx < 0) idx = window.searchMatches.length - 1;
+          window.showSearchResult(idx);
+          setTimeout(() => {
+            // Focus the corresponding sidebar button
+            highlightSidebarButtonForCurrentMatch();
+          }, 0);
+        };
+        nav.appendChild(prevBtn);
+        // Status
+        const status = document.createElement('span');
+        status.textContent = `Match ${window.currentMatchIdx + 1} of ${window.searchMatches.length}`;
+        status.style.color = '#ffd600';
+        status.style.fontWeight = 'bold';
+        status.style.minWidth = '120px'; // Ensures status doesn't jump in width
+        status.style.textAlign = 'center';
+        nav.appendChild(status);
+        // Next button
+        const nextBtn = document.createElement('button');
+        nextBtn.textContent = 'Next';
+        nextBtn.style.padding = '2px  10px';
+        nextBtn.style.borderRadius = '5px';
+        nextBtn.style.border = '1px solid #4fc3f7';
+        nextBtn.style.background = '#222e44';
+        nextBtn.style.color = '#4fc3f7';
+        nextBtn.style.cursor = 'pointer';
+        nextBtn.tabIndex = 0;
+        nextBtn.setAttribute('aria-label', 'Next search result');
+        nextBtn.onkeydown = function(e) {
+          if (e.key === 'Enter' || e.key === ' ') { this.click(); e.preventDefault(); }
+        };
+        nextBtn.onclick = function() {
+          if (!window.searchMatches.length) return;
+          let idx = window.currentMatchIdx + 1;
+          if (idx >= window.searchMatches.length) idx = 0;
+          window.showSearchResult(idx);
+          setTimeout(() => {
+            // Focus the corresponding sidebar button
+            highlightSidebarButtonForCurrentMatch();
+          }, 0);
+        };
+        nav.appendChild(nextBtn);
+      }
+      let debounceTimer = null;
+      searchInput.oninput = function(e) {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+          const searchTerm = e.target.value.toLowerCase().trim();
+          window.searchMatches = [];
+          window.currentMatchIdx = 0;
+          if (!searchTerm) {
+            clearSearchNav();
+            selectedSidebarNode = null;
+            selectedSidebarKey = null;
+            renderSidebar();
+            renderMainContentFromSidebar();
+            return;
+          }
+          function nodeMatches(node) {
+            if (!searchTerm) return false;
+            let match = false;
+            if (node.name && node.name.toLowerCase().includes(searchTerm)) match = true;
+            if ( node.controlArea && node.controlArea.toLowerCase().includes(searchTerm)) match = true;
+            if (node.securityDomain && node.securityDomain.toLowerCase().includes(searchTerm)) match = true;
+            if (node.csv1fields) {
+              for (const v of Object.values(node.csv1fields)) {
+                if (v && v.toLowerCase().includes(searchTerm)) match = true;
+              }
+            }
+            if (node.csv2fields) {
+              for ( const v of Object.values(node.csv2fields)) {
+                if (v && v.toLowerCase().includes(searchTerm)) match = true;
+              }
+            }
+            return match;
+          }
+          function collectMatches(node) {
+            if (nodeMatches(node)) window.searchMatches.push(node);
+            if (node.children) node.children.forEach(collectMatches);
+          }
+          collectMatches(treeData);
+          if (!window.searchMatches.length) {
+            clearSearchNav();
+            const area = document.getElementById('tree');
+            area.innerHTML = '<div style="color:#ffd600;padding:18px;font-weight:bold;">No matches found.</div>';
+            return;
+          }
+          window.showSearchResult(0);
+        }, 120);
+      };
+    })();
+
+    // --- Keyboard navigation: Enter in search box jumps to next search result ---
+    (function enableEnterJumpsToNextSearch() {
+      const searchInput = document.getElementById('treeSearch');
+      if (!searchInput) return;
+      searchInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' && window.searchMatches && window.searchMatches.length > 1) {
+          e.preventDefault();
+          let idx = window.currentMatchIdx + 1;
+          if (idx >= window.searchMatches.length) idx = 0;
+          window.showSearchResult(idx);
+        }
+      });
+    })();
+
+    // --- Keyboard shortcut: Ctrl+F or Cmd+F focuses custom search box ---
+    document.addEventListener('keydown', function(e) {
+      const isMac = navigator.platform.toUpperCase().indexOf('MAC') >= 0;
+      if ((isMac ? e.metaKey : e.ctrlKey) && e.key.toLowerCase() === 'f') {
+        const searchInput = document.getElementById('treeSearch');
+        if (searchInput) {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      }
+    });
+
+    // This function shows the current date and time on the page
+    function showDateTime() {
+        // Get the current date and time
+        const now = new Date();
+        // Make a nice string to show
+        const dateTimeString = now.toLocaleString();
+        // Show it in the 'datetime' box
+        const dtDiv = document.getElementById('datetime');
+        if (dtDiv) dtDiv.textContent = 'Current date and time: ' + dateTimeString;
+    }
+    // Update the date/time every second
+    setInterval(showDateTime, 1000);
+
+    // --- Initial Render ---
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function() {
+        // Auto-select first sidebar node if none selected
+        if (!selectedSidebarNode && treeData.children && treeData.children.length > 0) {
+          selectedSidebarNode = treeData.children[0];
+          selectedSidebarKey = getSidebarNodeKey(selectedSidebarNode, null);
+        }
+        renderSidebar();
+        renderMainContentFromSidebar();
+        showDateTime();
+      });
+    } else {
+      // Auto-select first sidebar node if none selected
+      if (!selectedSidebarNode && treeData.children && treeData.children.length > 0) {
+        selectedSidebarNode = treeData.children[0];
+        selectedSidebarKey = getSidebarNodeKey(selectedSidebarNode, null);
+      }
+      renderSidebar();
+      renderMainContentFromSidebar();
+      showDateTime();
+    }
+    // When the page loads, show the tree and the date/time
+    window.onload = function() {
+        loadAndShowTree && loadAndShowTree(); // Only call if defined
+        // Auto-select first sidebar node if none selected
+        if (!selectedSidebarNode && treeData.children && treeData.children.length > 0) {
+          selectedSidebarNode = treeData.children[0];
+          selectedSidebarKey = getSidebarNodeKey(selectedSidebarNode, null);
+        }
+        renderSidebar();
+        renderMainContentFromSidebar();
+        showDateTime();
+    };
+    // Also call showDateTime after rendering main content
+    const origRenderMainContentFromSidebar = renderMainContentFromSidebar;
+    renderMainContentFromSidebar = function() {
+      origRenderMainContentFromSidebar();
+      showDateTime();
+    };
+
+    document.getElementById('treeSearch').addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        // Clear search box
+        this.value = '';
+        // Clear search matches and nav controls
+        if (typeof window.searchMatches !== 'undefined') window.searchMatches = [];
+        if (typeof window.currentMatchIdx !== 'undefined') window.currentMatchIdx = 0;
+        const nav = document.getElementById('search-nav-controls');
+        if (nav) nav.remove();
+        // Select and highlight the first top-level node in the sidebar
+        if (treeData.children && treeData.children.length > 0) {
+          selectedSidebarNode = treeData.children[0];
+          selectedSidebarKey = getSidebarNodeKey(selectedSidebarNode, null);
+          renderSidebar();
+          renderMainContentFromSidebar();
+        }
+        // Prevent default Escape behavior
+        e.preventDefault();
+      }
+    });
+
+    (function enhanceSidebarFocusRing() {
+      // Add CSS for .keyboard-focus
+      const style = document.createElement('style');
+      style.textContent = `
+        .layer-link.keyboard-focus {
+          box-shadow: 0 0 0 3px #ffd600 !important;
+          outline: none !important;
+          z-index: 2;
+        }
+      `;
+      document.head.appendChild(style);
+
+      // Track if last navigation was via keyboard (Tab/Shift+Tab)
+      let keyboardNavigation = false;
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Tab') keyboardNavigation = true;
+      }, true);
+      document.addEventListener('mousedown', function() {
+        keyboardNavigation = false;
+      }, true);
+      document.addEventListener('pointerdown', function() {
+        keyboardNavigation = false;
+      }, true);
+
+      // Patch renderSidebarTree to add focus/blur handlers
+      const origRenderSidebarTree = renderSidebarTree;
+      renderSidebarTree = function(nodes, parentKey = null, level = 0) {
+        const ul = document.createElement('ul');
+        ul.className = 'sidebar-tree-level' + level;
+        ul.style.listStyle = 'none';
+        ul.style.paddingLeft = level === 0 ? '0' : '1.2em';
+        nodes.forEach((node, idx) => {
+          const key = getSidebarNodeKey(node, parentKey);
+          const li = document.createElement('li');
+          li.className = 'sidebar-tree-node branch' + (node.branchColor ?? 0);
+          li.style.display = 'flex';
+          li.style.alignItems = 'center';
+          li.style.marginBottom = '2px';
+          // Node icon
+          const nodeIcon = document.createElement('span');
+          nodeIcon.className = 'sidebar-node-icon';
+          nodeIcon.textContent = getSidebarNodeIcon(node, level, idx);
+          nodeIcon.style.marginRight = '8px';
+          nodeIcon.style.fontSize = level === 0 ? '1.3em' : '1.1em';
+          li.appendChild(nodeIcon);
+          // Node button
+          const btn = document.createElement('button');
+          btn.className = 'layer-link' + (selectedSidebarKey === key ? ' active' : '');
+          btn.textContent = node.name;
+          btn.style.flex = '1';
+          btn.style.textAlign = 'left';
+          btn.style.background = 'none';
+          btn.style.border = 'none';
+          btn.style.color = selectedSidebarKey === key ? '#4fc3f7' : '#eaf6ff';
+          btn.style.fontWeight = selectedSidebarKey === key ? 'bold' : 'normal';
+          btn.style.fontSize = '1em';
+          btn.style.cursor = 'pointer';
+          btn.style.padding = '6px 0';
+          // Remove always-on focus outline
+          btn.onfocus = function(e) {
+            // Only add .keyboard-focus if navigation was via keyboard
+            if (keyboardNavigation) {
+              btn.classList.add('keyboard-focus');
+            }
+          };
+          btn.onblur = function() {
+            btn.classList.remove('keyboard-focus');
+          };
+          btn.onclick = e => {
+            selectedSidebarKey = key;
+            selectedSidebarNode = node;
+            renderSidebar();
+            renderMainContentFromSidebar();
+          };
+          li.appendChild(btn);
+          // Always render all children (fully expanded)
+          if (node.children && node.children.length > 0) {
+            li.appendChild(renderSidebarTree(node.children, key, level + 1));
+          }
+          ul.appendChild(li);
+        });
+        return ul;
+      };
+
+      // Patch highlightSidebarButtonForCurrentMatch to NOT add .keyboard-focus
+      window.highlightSidebarButtonForCurrentMatch = function() {
+        const nav = document.getElementById('sidebar-tree-nav');
+        if (!nav) return;
+        // Find the active sidebar button
+        const activeBtn = nav.querySelector('.layer-link.active');
+        if (activeBtn) {
+          // Remove .keyboard-focus if present
+          activeBtn.classList.remove('keyboard-focus');
+          // Focus the button (programmatically, but no yellow ring)
+          activeBtn.focus({ preventScroll: false });
+        }
+      };
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIST Framework Manager - Zero Trust & RMF</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #3b82f6;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --light-bg: #f8fafc;
+            --dark-bg: #1e293b;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --border-color: #e5e7eb;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--light-bg) 0%, #e2e8f0 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+            opacity: 0.1;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .framework-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 30px;
+            background: white;
+            padding: 8px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 12px 24px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .tab-button.active {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: var(--shadow);
+        }
+
+        .tab-button:hover:not(.active) {
+            background: var(--light-bg);
+            color: var(--text-primary);
+        }
+
+        .controls {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-container {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 20px 12px 48px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 16px;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            font-size: 18px;
+        }
+
+        .filter-select {
+            padding: 12px 16px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            background: white;
+            font-size: 16px;
+            min-width: 160px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .btn-warning {
+            background: var(--warning-color);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--text-secondary);
+            color: white;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .main-content {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .sidebar {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            position: sticky;
+            top: 20px;
+        }
+
+        .task-list {
+            display: grid;
+            gap: 20px;
+        }
+
+        .task-card {
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            background: white;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .task-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--primary-color);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .task-card:hover {
+            border-color: var(--primary-color);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .task-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .task-card.selected {
+            border-color: var(--primary-color);
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.05) 0%, rgba(59, 130, 246, 0.02) 100%);
+        }
+
+        .task-card.selected::before {
+            transform: scaleY(1);
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .task-id {
+            background: var(--primary-color);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .task-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 8px 0;
+            line-height: 1.4;
+        }
+
+        .task-purpose {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .task-meta {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            background: var(--light-bg);
+            padding: 4px 8px;
+            border-radius: 6px;
+        }
+
+        .editor-panel {
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            background: white;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .editor-header {
+            background: var(--light-bg);
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .editor-title {
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .editor-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .editor-content {
+            padding: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .list-editor {
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--light-bg);
+            padding: 16px;
+        }
+
+        .list-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .list-item input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            font-size: 14px;
+            padding: 4px;
+        }
+
+        .list-item input:focus {
+            outline: none;
+        }
+
+        .remove-btn {
+            background: var(--danger-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 4px 8px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .remove-btn:hover {
+            background: #dc2626;
+        }
+
+        .add-item-btn {
+            background: var(--success-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .add-item-btn:hover {
+            background: #059669;
+        }
+
+        .sidebar-section {
+            margin-bottom: 32px;
+        }
+
+        .sidebar-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: var(--light-bg);
+            padding: 16px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        .phase-indicator {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 20px;
+        }
+
+        .phase-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .phase-dot.active {
+            background: var(--primary-color);
+        }
+
+        .phase-dot.prepare { background: #8b5cf6; }
+        .phase-dot.categorize { background: #06b6d4; }
+        .phase-dot.select { background: #10b981; }
+        .phase-dot.implement { background: #f59e0b; }
+        .phase-dot.assess { background: #ef4444; }
+        .phase-dot.authorize { background: #8b5cf6; }
+        .phase-dot.monitor { background: #6b7280; }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            padding: 4px;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .close-btn:hover {
+            background: var(--light-bg);
+            color: var(--text-primary);
+        }
+
+        .export-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .export-card {
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .export-card:hover {
+            border-color: var(--primary-color);
+            background: rgba(37, 99, 235, 0.05);
+        }
+
+        .export-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+            color: var(--primary-color);
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 16px 24px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            z-index: 1001;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            background: var(--success-color);
+        }
+
+        .notification.error {
+            background: var(--danger-color);
+        }
+
+        .notification.warning {
+            background: var(--warning-color);
+        }
+
+        @media (max-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: static;
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 16px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-container {
+                min-width: auto;
+            }
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-in {
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* ZTA Specific Styles */
+        .zta-principles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .principle-card {
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .principle-card:hover {
+            border-color: var(--accent-color);
+            box-shadow: var(--shadow);
+        }
+
+        .principle-number {
+            background: var(--accent-color);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .principle-title {
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .principle-description {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🛡️ NIST Framework Manager</h1>
+                <p>Comprehensive Zero Trust Architecture & Risk Management Framework Tool</p>
+            </div>
+        </header>
+
+        <!-- Framework Tabs -->
+        <div class="framework-tabs">
+            <button class="tab-button active" data-framework="rmf">
+                📋 Risk Management Framework (SP 800-37r2)
+            </button>
+            <button class="tab-button" data-framework="zta">
+                🔒 Zero Trust Architecture (SP 800-207)
+            </button>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" placeholder="Search tasks, inputs, outputs..." id="searchInput">
+            </div>
+            <select class="filter-select" id="phaseFilter">
+                <option value="">All Phases</option>
+                <option value="P">Prepare</option>
+                <option value="C">Categorize</option>
+                <option value="S">Select</option>
+                <option value="I">Implement</option>
+                <option value="A">Assess</option>
+                <option value="R">Authorize</option>
+                <option value="M">Monitor</option>
+            </select>
+            <button class="btn btn-primary" onclick="openAddTaskModal()">
+                ➕ Add Task
+            </button>
+            <button class="btn btn-success" onclick="openExportModal()">
+                📤 Export
+            </button>
+            <button class="btn btn-warning" onclick="importData()">
+                📥 Import
+            </button>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="content-grid">
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- RMF Content -->
+                <div id="rmf-content" class="framework-content">
+                    <div class="task-list" id="taskList">
+                        <!-- Tasks will be populated here -->
+                    </div>
+                </div>
+
+                <!-- ZTA Content -->
+                <div id="zta-content" class="framework-content" style="display: none;">
+                    <h2 style="margin-bottom: 24px; color: var(--text-primary);">Zero Trust Architecture Principles</h2>
+                    <div class="zta-principles">
+                        <div class="principle-card">
+                            <div class="principle-number">1</div>
+                            <div class="principle-title">Data Sources and Computing Services</div>
+                            <div class="principle-description">All data sources and computing services are considered resources. No implicit trust based on network location.</div>
+                        </div>
+                        <div class="principle-card">
+                            <div class="principle-number">2</div>
+                            <div class="principle-title">Secure Communication</div>
+                            <div class="principle-description">All communication is secured regardless of network location. Network location alone does not imply trust.</div>
+                        </div>
+                        <div class="principle-card">
+                            <div class="principle-number">3</div>
+                            <div class="principle-title">Per-Session Access</div>
+                            <div class="principle-description">Access to individual enterprise resources is granted on a per-session basis with least privilege.</div>
+                        </div>
+                        <div class="principle-card">
+                            <div class="principle-number">4</div>
+                            <div class="principle-title">Dynamic Policy</div>
+                            <div class="principle-description">Access determined by dynamic policy including client identity, application state, and environmental attributes.</div>
+                        </div>
+                        <div class="principle-card">
+                            <div class="principle-number">5</div>
+                            <div class="principle-title">Asset Monitoring</div>
+                            <div class="principle-description">Enterprise monitors and measures integrity and security posture of all owned and associated assets.</div>
+                        </div>
+                        <div class="principle-card">
+                            <div class="principle-number">6</div>
+                            <div class="principle-title">Dynamic Authentication</div>
+                            <div class="principle-description">All resource authentication and authorization are dynamic and strictly enforced before access.</div>
+                        </div>
+                        <div class="principle-card">
+                            <div class="principle-number">7</div>
+                            <div class="principle-title">Information Collection</div>
+                            <div class="principle-description">Enterprise collects information about assets, network infrastructure, and communications to improve security posture.</div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">📊 Statistics</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalTasks">0</div>
+                            <div class="stat-label">Total Tasks</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="completedTasks">0</div>
+                            <div class="stat-label">Completed</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">🎯 RMF Phases</h3>
+                    <div class="phase-indicator">
+                        <div class="phase-dot prepare" title="Prepare"></div>
+                        <div class="phase-dot categorize" title="Categorize"></div>
+                        <div class="phase-dot select" title="Select"></div>
+                        <div class="phase-dot implement" title="Implement"></div>
+                        <div class="phase-dot assess" title="Assess"></div>
+                        <div class="phase-dot authorize" title="Authorize"></div>
+                        <div class="phase-dot monitor" title="Monitor"></div>
+                    </div>
+                    <div style="font-size: 12px; color: var(--text-secondary);">
+                        Hover over dots to see phase names
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">⚡ Quick Actions</h3>
+                    <button class="btn btn-primary" style="width: 100%; margin-bottom: 8px;" onclick="exportToCSV()">
+                        📊 Export to CSV
+                    </button>
+                    <button class="btn btn-secondary" style="width: 100%; margin-bottom: 8px;" onclick="generateReport()">
+                        📄 Generate Report
+                    </button>
+                    <button class="btn btn-warning" style="width: 100%;" onclick="backupData()">
+                        💾 Backup Data
+                    </button>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Edit Task Modal -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Edit Task</h3>
+                <button class="close-btn" onclick="closeModal('editModal')">&times;</button>
+            </div>
+            <div class="editor-content">
+                <form id="taskEditForm">
+                    <div class="form-group">
+                        <label class="form-label">Task ID</label>
+                        <input type="text" class="form-input" id="editTaskId" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Task Name</label>
+                        <input type="text" class="form-input" id="editTaskName" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Purpose</label>
+                        <textarea class="form-input form-textarea" id="editTaskPurpose"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Discussion</label>
+                        <textarea class="form-input form-textarea" id="editTaskDiscussion"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Inputs</label>
+                        <div class="list-editor" id="editInputsList">
+                            <!-- Dynamic inputs list -->
+                        </div>
+                        <button type="button" class="add-item-btn" onclick="addListItem('editInputsList', 'input')">
+                            ➕ Add Input
+                        </button>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Outputs</label>
+                        <div class="list-editor" id="editOutputsList">
+                            <!-- Dynamic outputs list -->
+                        </div>
+                        <button type="button" class="add-item-btn" onclick="addListItem('editOutputsList', 'output')">
+                            ➕ Add Output
+                        </button>
+                    </div>
+                    <div class="editor-actions" style="margin-top: 24px;">
+                        <button type="submit" class="btn btn-primary">💾 Save Changes</button>
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('editModal')">❌ Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Task Modal -->
+    <div class="modal" id="addModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Add New Task</h3>
+                <button class="close-btn" onclick="closeModal('addModal')">&times;</button>
+            </div>
+            <div class="editor-content">
+                <form id="taskAddForm">
+                    <div class="form-group">
+                        <label class="form-label">Task ID</label>
+                        <input type="text" class="form-input" id="addTaskId" placeholder="e.g., P-19" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Task Name</label>
+                        <input type="text" class="form-input" id="addTaskName" placeholder="Enter task name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Purpose</label>
+                        <textarea class="form-input form-textarea" id="addTaskPurpose" placeholder="Describe the purpose of this task"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Discussion</label>
+                        <textarea class="form-input form-textarea" id="addTaskDiscussion" placeholder="Provide additional context and discussion"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Inputs</label>
+                        <div class="list-editor" id="addInputsList">
+                            <!-- Dynamic inputs list -->
+                        </div>
+                        <button type="button" class="add-item-btn" onclick="addListItem('addInputsList', 'input')">
+                            ➕ Add Input
+                        </button>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Outputs</label>
+                        <div class="list-editor" id="addOutputsList">
+                            <!-- Dynamic outputs list -->
+                        </div>
+                        <button type="button" class="add-item-btn" onclick="addListItem('addOutputsList', 'output')">
+                            ➕ Add Output
+                        </button>
+                    </div>
+                    <div class="editor-actions" style="margin-top: 24px;">
+                        <button type="submit" class="btn btn-primary">➕ Add Task</button>
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('addModal')">❌ Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Modal -->
+    <div class="modal" id="exportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Export Data</h3>
+                <button class="close-btn" onclick="closeModal('exportModal')">&times;</button>
+            </div>
+            <div class="export-options">
+                <div class="export-card" onclick="exportAsJSON()">
+                    <div class="export-icon">📋</div>
+                    <h4>Export as JSON</h4>
+                    <p>Complete data structure</p>
+                </div>
+                <div class="export-card" onclick="exportAsCSV()">
+                    <div class="export-icon">📊</div>
+                    <h4>Export as CSV</h4>
+                    <p>Spreadsheet format</p>
+                </div>
+                <div class="export-card" onclick="exportAsPDF()">
+                    <div class="export-icon">📄</div>
+                    <h4>Export as PDF</h4>
+                    <p>Formatted document</p>
+                </div>
+                <div class="export-card" onclick="exportAsHTML()">
+                    <div class="export-icon">🌐</div>
+                    <h4>Export as HTML</h4>
+                    <p>Web page format</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <!-- File Input for Import -->
+    <input type="file" id="fileInput" accept=".json,.csv" style="display: none;" onchange="handleFileImport(event)">
+
+    <script>
+        // Global application state
+        let currentFramework = 'rmf';
+        let tasks = [];
+        let filteredTasks = [];
+        let selectedTask = null;
+
+        // Initialize application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+            setupEventListeners();
+            loadInitialData();
+        });
+
+        function initializeApp() {
+            console.log('🚀 NIST Framework Manager initialized');
+            showNotification('Application loaded successfully!', 'success');
+        }
+
+        function setupEventListeners() {
+            // Framework tabs
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.addEventListener('click', function() {
+                    switchFramework(this.dataset.framework);
+                });
+            });
+
+            // Search functionality
+            document.getElementById('searchInput').addEventListener('input', function(e) {
+                filterTasks(e.target.value);
+            });
+
+            // Phase filter
+            document.getElementById('phaseFilter').addEventListener('change', function(e) {
+                filterByPhase(e.target.value);
+            });
+
+            // Form submissions
+            document.getElementById('taskEditForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                saveTaskEdits();
+            });
+
+            document.getElementById('taskAddForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                addNewTask();
+            });
+
+            // Click outside modal to close
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        closeModal(this.id);
+                    }
+                });
+            });
+        }
+
+        function loadInitialData() {
+            // Load the complete NIST SP 800-37r2 dataset
+            const initialData = {
+                "tasks": [
+                    {
+                        "task_id": "P-1",
+                        "name": "Risk Management Roles",
+                        "details": {
+                            "purpose": "Identify and assign individuals to specific roles associated with security and privacy risk management.",
+                            "inputs": [
+                                "Organizational security and privacy policies and procedures",
+                                "Organizational charts"
+                            ],
+                            "outputs": [
+                                "Documented Risk Management Framework role assignments"
+                            ],
+                            "discussion": "Roles and responsibilities may vary across organizations. Conflicts of interest should be avoided, such as assigning the same individual to both system owner and authorizing official roles."
+                        },
+                        "responsibilities": {
+                            "primary": ["Head of Agency", "Chief Information Officer", "Senior Agency Official for Privacy"],
+                            "supporting": ["Authorizing Official or Designated Representative", "Senior Accountable Official for Risk Management or Risk Executive (Function)", "Senior Agency Information Security Officer"]
+                        }
+                    },
+                    {
+                        "task_id": "P-2",
+                        "name": "Risk Management Strategy",
+                        "details": {
+                            "purpose": "Establish a risk management strategy for the organization that includes a determination of risk tolerance.",
+                            "inputs": [
+                                "Organizational mission statement",
+                                "Organizational policies",
+                                "Organizational risk assumptions, constraints, priorities and trade-offs"
+                            ],
+                            "outputs": [
+                                "Risk management strategy and statement of risk tolerance inclusive of information security and privacy risk"
+                            ],
+                            "discussion": "The strategy guides risk-based decisions and includes acceptable risk assessment methodologies, response strategies, and monitoring approaches. It connects security and privacy programs with enterprise risk management."
+                        },
+                        "responsibilities": {
+                            "primary": ["Head of Agency"],
+                            "supporting": ["Senior Accountable Official for Risk Management or Risk Executive (Function)", "Chief Information Officer", "Senior Agency Information Security Officer", "Senior Agency Official for Privacy"]
+                        }
+                    },
+                    {
+                        "task_id": "P-3",
+                        "name": "Risk Assessment—Organization",
+                        "details": {
+                            "purpose": "Assess organization-wide security and privacy risk and update the risk assessment results on an ongoing basis.",
+                            "inputs": [
+                                "Risk management strategy",
+                                "Mission or business objectives",
+                                "Current threat information",
+                                "System-level risk assessment results",
+                                "Supply chain risk assessment results",
+                                "Previous organization-level risk assessment results",
+                                "Information sharing agreements",
+                                "Security and privacy information from continuous monitoring"
+                            ],
+                            "outputs": [
+                                "Organization-level risk assessment results"
+                            ],
+                            "discussion": "This task aggregates system-level assessments and considers enterprise architecture, interconnections, and supply chain risks. Results may inform Cybersecurity Framework Profiles."
+                        },
+                        "responsibilities": {
+                            "primary": ["Senior Accountable Official for Risk Management or Risk Executive (Function)", "Senior Agency Information Security Officer", "Senior Agency Official for Privacy"],
+                            "supporting": ["Chief Information Officer", "Mission or Business Owner", "Authorizing Official or Designated Representative"]
+                        }
+                    },
+                    {
+                        "task_id": "C-1",
+                        "name": "System Description",
+                        "details": {
+                            "purpose": "Document the characteristics of the system.",
+                            "inputs": [
+                                "System design and requirements documentation",
+                                "Authorization boundary information",
+                                "List of security and privacy requirements allocated to the system, system elements, and the environment of operation",
+                                "Physical or other processes controlled by system elements",
+                                "System element information",
+                                "System component inventory",
+                                "System element supply chain information",
+                                "Security categorization",
+                                "Data map of the information life cycle for information types processed, stored, and transmitted by the system",
+                                "Information on system use, users, and roles"
+                            ],
+                            "outputs": [
+                                "Documented system description"
+                            ],
+                            "discussion": "The system description includes details such as system purpose, architecture, components, interfaces, users, and interconnections. It supports categorization, control selection, and risk management. The level of detail is commensurate with the system's impact level and risk profile."
+                        },
+                        "responsibilities": {
+                            "primary": ["System Owner"],
+                            "supporting": ["Authorizing Official or Designated Representative", "Information Owner or Steward", "System Security Officer", "System Privacy Officer"]
+                        }
+                    },
+                    {
+                        "task_id": "C-2",
+                        "name": "Security Categorization",
+                        "details": {
+                            "purpose": "Categorize the system and document the security categorization results.",
+                            "inputs": [
+                                "Risk management strategy",
+                                "Organizational risk tolerance",
+                                "Authorization boundary (i.e., system) information",
+                                "Organization- and system-level risk assessment results",
+                                "Information types processed, stored, or transmitted by the system",
+                                "List of security and privacy requirements allocated to the system, system elements, and environment of operation",
+                                "Organizational authority or purpose for operating the system",
+                                "Business impact analyses or criticality analyses",
+                                "Information about missions, business functions, and mission/business processes supported by the system"
+                            ],
+                            "outputs": [
+                                "Impact levels determined for each information type and for each security objective (confidentiality, integrity, availability)",
+                                "Security categorization based on high-water mark of information type impact levels"
+                            ],
+                            "discussion": "Security categorization determines the potential adverse impact from loss of confidentiality, integrity, or availability. It informs control selection and is documented in the system security plan. Categorization is based on FIPS 199/200 or CNSSI 1253 for national security systems."
+                        },
+                        "responsibilities": {
+                            "primary": ["System Owner", "Information Owner or Steward"],
+                            "supporting": ["Senior Accountable Official for Risk Management or Risk Executive (Function)", "Chief Information Officer", "Senior Agency Information Security Officer", "Senior Agency Official for Privacy", "Authorizing Official or Designated Representative", "System Security Officer", "System Privacy Officer"]
+                        }
+                    },
+                    {
+                        "task_id": "S-1",
+                        "name": "Control Selection",
+                        "details": {
+                            "purpose": "Select the controls for the system and the environment of operation.",
+                            "inputs": [
+                                "Security categorization",
+                                "Organization- and system-level risk assessment results",
+                                "System element information",
+                                "System component inventory",
+                                "List of security and privacy requirements allocated to the system, system elements, and environment of operation",
+                                "List of contractual requirements allocated to external providers",
+                                "Business impact analysis or criticality analysis",
+                                "Risk management strategy",
+                                "Organizational security and privacy policy",
+                                "Federal or organization-approved or mandated baselines or overlays",
+                                "Cybersecurity Framework Profiles"
+                            ],
+                            "outputs": [
+                                "Controls selected for the system and the environment of operation"
+                            ],
+                            "discussion": "Controls may be selected using a baseline approach (e.g., SP 800-53B) or an organization-generated approach. Selection is informed by risk assessments, requirements, and Cybersecurity Framework Profiles. Tailoring may follow to refine the selected controls."
+                        },
+                        "responsibilities": {
+                            "primary": ["System Owner", "Common Control Provider"],
+                            "supporting": ["Authorizing Official or Designated Representative", "Information Owner or Steward", "Systems Security Engineer", "Privacy Engineer", "System Security Officer", "System Privacy Officer"]
+                        }
+                    },
+                    {
+                        "task_id": "S-2",
+                        "name": "Control Tailoring",
+                        "details": {
+                            "purpose": "Tailor the controls selected for the system and the environment of operation.",
+                            "inputs": [
+                                "Initial control baselines",
+                                "Organization- and system-level risk assessment results",
+                                "System element information",
+                                "System component inventory",
+                                "List of security and privacy requirements allocated to the system, system elements, and environment of operation",
+                                "Business impact analysis or criticality analysis",
+                                "Risk management strategy",
+                                "Organizational security and privacy policies",
+                                "Federal or organization-approved overlays"
+                            ],
+                            "outputs": [
+                                "List of tailored controls for the system and environment of operation (i.e., tailored control baselines)"
+                            ],
+                            "discussion": "Tailoring includes scoping, parameter assignment, compensating controls, and supplemental controls. It is informed by risk assessments, overlays, and organizational needs. Tailoring ensures controls are appropriate for the system's context and risk environment."
+                        },
+                        "responsibilities": {
+                            "primary": ["System Owner", "Common Control Provider"],
+                            "supporting": ["Authorizing Official or Designated Representative", "Information Owner or Steward", "Systems Security Engineer", "Privacy Engineer", "System Security Officer", "System Privacy Officer"]
+                        }
+                    },
+                    {
+                        "task_id": "I-1",
+                        "name": "Control Implementation",
+                        "details": {
+                            "purpose": "Implement the controls in the security and privacy plans.",
+                            "inputs": [
+                                "Approved security and privacy plans",
+                                "System design documents",
+                                "Organizational security and privacy policies and procedures",
+                                "Business impact or criticality analyses",
+                                "Enterprise architecture information",
+                                "Security architecture information",
+                                "Privacy architecture information",
+                                "List of security and privacy requirements allocated to the system, system elements, and environment of operation",
+                                "System element information",
+                                "System component inventory",
+                                "Organization- and system-level risk assessment results"
+                            ],
+                            "outputs": [
+                                "Implemented controls"
+                            ],
+                            "discussion": "Controls are implemented as described in the approved plans, using best practices and systems engineering methodologies. Implementation considers assurance requirements, platform dependencies, and integration with enterprise architecture. Coordination with common control providers ensures proper inheritance and supplementation where needed."
+                        },
+                        "responsibilities": {
+                            "primary": ["System Owner", "Common Control Provider"],
+                            "supporting": ["Information Owner or Steward", "Security Architect", "Privacy Architect", "Systems Security Engineer", "Privacy Engineer", "System Security Officer", "System Privacy Officer", "Enterprise Architect", "System Administrator"]
+                        }
+                    },
+                    {
+                        "task_id": "I-2",
+                        "name": "Update Control Implementation Information",
+                        "details": {
+                            "purpose": "Document changes to planned control implementations based on the 'as-implemented' state of controls.",
+                            "inputs": [
+                                "Security and privacy plans",
+                                "Information from control implementation efforts"
+                            ],
+                            "outputs": [
+                                "Security and privacy plans updated with implementation detail sufficient for use by assessors",
+                                "System configuration baseline"
+                            ],
+                            "discussion": "As controls are implemented, any deviations from the original plan are documented. Updates ensure that the plans reflect the actual implementation, supporting accurate assessment and ongoing monitoring. This includes revised inputs, expected behavior, and outputs."
+                        },
+                        "responsibilities": {
+                            "primary": ["System Owner", "Common Control Provider"],
+                            "supporting": ["Information Owner or Steward", "Security Architect", "Privacy Architect", "Systems Security Engineer", "Privacy Engineer", "System Security Officer", "System Privacy Officer", "Enterprise Architect", "System Administrator"]
+                        }
+                    },
+                    {
+                        "task_id": "A-1",
+                        "name": "Assessor Selection",
+                        "details": {
+                            "purpose": "Select an assessor or assessment team to conduct the control assessments.",
+                            "inputs": [],
+                            "outputs": [
+                                "An assessor or assessment team is selected",
+                                "The appropriate level of independence is achieved"
+                            ],
+                            "discussion": "Assessors must be qualified and independent to ensure objectivity. Independence can be internal or external, depending on organizational policy and risk tolerance. The selection ensures assessors have the necessary skills and knowledge to evaluate control effectiveness."
+                        },
+                        "responsibilities": {
+                            "primary": ["Authorizing Official or Designated Representative"],
+                            "supporting": ["Senior Agency Information Security Officer", "Senior Agency Official for Privacy", "System Owner"]
+                        }
+                    },
+                    {
+                        "task_id": "A-2",
+                        "name": "Assessment Plan",
+                        "details": {
+                            "purpose": "Develop, review, and approve plans for conducting control assessments.",
+                            "inputs": [
+                                "Security and privacy plans",
+                                "System documentation",
+                                "Control implementation details"
+                            ],
+                            "outputs": [
+                                "Security and privacy assessment plans"
+                            ],
+                            "discussion": "Assessment plans define scope, procedures, and assessment methods. Plans are reviewed and approved to ensure alignment with expectations and risk strategy. They support consistent, repeatable, and objective assessments."
+                        },
+                        "responsibilities": {
+                            "primary": ["Assessor or Assessment Team"],
+                            "supporting": ["System Owner", "System Security Officer", "System Privacy Officer", "Authorizing Official or Designated Representative"]
+                        }
+                    },
+                    {
+                        "task_id": "A-3",
+                        "name": "Control Assessments",
+                        "details": {
+                            "purpose": "Conduct control assessments in accordance with the approved assessment plans.",
+                            "inputs": [
+                                "Approved assessment plans",
+                                "Security and privacy plans",
+                                "System documentation"
+                            ],
+                            "outputs": [
+                                "Assessment results for each control"
+                            ],
+                            "discussion": "Assessments determine if controls are implemented correctly, operating as intended, and producing desired outcomes. Automation and reuse of prior assessment results are encouraged to improve efficiency and reduce cost."
+                        },
+                        "responsibilities": {
+                            "primary": ["Assessor or Assessment Team"],
+                            "supporting": ["System Owner", "System Security Officer", "System Privacy Officer"]
+                        }
+                    },
+                    {
+                        "task_id": "R-1",
+                        "name": "Authorization Package",
+                        "details": {
+                            "purpose": "Assemble the authorization package and submit it to the authorizing official for review.",
+                            "inputs": [
+                                "Security and privacy assessment reports",
+                                "Security and privacy plans",
+                                "Plan of action and milestones (POA&M)"
+                            ],
+                            "outputs": [
+                                "Authorization package"
+                            ],
+                            "discussion": "The authorization package provides the authorizing official with essential information to make a risk-based decision. It includes the system security and privacy plans, assessment reports, and POA&M. The package reflects the current security and privacy posture of the system."
+                        },
+                        "responsibilities": {
+                            "primary": ["System Owner", "Common Control Provider"],
+                            "supporting": ["System Security Officer", "System Privacy Officer", "Assessor or Assessment Team"]
+                        }
+                    },
+                    {
+                        "task_id": "R-2",
+                        "name": "Risk Analysis and Determination",
+                        "details": {
+                            "purpose": "Determine the risk to organizational operations and assets, individuals, other organizations, and the Nation based on the information in the authorization package.",
+                            "inputs": [
+                                "Authorization package"
+                            ],
+                            "outputs": [
+                                "Risk determination"
+                            ],
+                            "discussion": "The authorizing official evaluates the risk based on assessment findings, deficiencies, and the POA&M. The determination considers the impact of potential threats and vulnerabilities and the effectiveness of implemented controls."
+                        },
+                        "responsibilities": {
+                            "primary": ["Authorizing Official or Designated Representative"],
+                            "supporting": ["Senior Accountable Official for Risk Management or Risk Executive (Function)", "Chief Information Officer", "Senior Agency Information Security Officer", "Senior Agency Official for Privacy"]
+                        }
+                    },
+                    {
+                        "task_id": "M-1",
+                        "name": "System and Environment Changes",
+                        "details": {
+                            "purpose": "Determine if changes to the system or its environment of operation have occurred that may affect the security or privacy posture.",
+                            "inputs": [
+                                "System configuration information",
+                                "Change requests",
+                                "Environmental data"
+                            ],
+                            "outputs": [
+                                "Change impact analysis"
+                            ],
+                            "discussion": "Monitoring for changes ensures that any modifications to the system or its environment are assessed for potential security or privacy impacts. This supports proactive risk management and helps maintain ongoing authorization."
+                        },
+                        "responsibilities": {
+                            "primary": ["System Owner"],
+                            "supporting": ["System Security Officer", "System Privacy Officer", "Configuration Control Board"]
+                        }
+                    },
+                    {
+                        "task_id": "M-2",
+                        "name": "Ongoing Assessments",
+                        "details": {
+                            "purpose": "Assess the security and privacy controls in the system on an ongoing basis to determine if the controls are effective in their application.",
+                            "inputs": [
+                                "Security and privacy control implementation details",
+                                "Assessment procedures",
+                                "System monitoring data"
+                            ],
+                            "outputs": [
+                                "Ongoing assessment results",
+                                "Updated risk assessment"
+                            ],
+                            "discussion": "Ongoing assessments provide evidence about the continued effectiveness of controls and support risk-based decision-making. This task helps ensure that the system maintains an acceptable risk posture over time."
+                        },
+                        "responsibilities": {
+                            "primary": ["Security Control Assessor"],
+                            "supporting": ["System Owner", "System Security Officer", "System Privacy Officer"]
+                        }
+                    }
+                ]
+            };
+
+            tasks = initialData.tasks;
+            filteredTasks = [...tasks];
+            renderTasks();
+            updateStatistics();
+        }
+
+        function switchFramework(framework) {
+            currentFramework = framework;
+            
+            // Update tab buttons
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`[data-framework="${framework}"]`).classList.add('active');
+            
+            // Show/hide content
+            document.querySelectorAll('.framework-content').forEach(content => {
+                content.style.display = 'none';
+            });
+            document.getElementById(`${framework}-content`).style.display = 'block';
+            
+            showNotification(`Switched to ${framework === 'rmf' ? 'Risk Management Framework' : 'Zero Trust Architecture'}`, 'success');
+        }
+
+        function renderTasks() {
+            const taskList = document.getElementById('taskList');
+            taskList.innerHTML = '';
+
+            if (filteredTasks.length === 0) {
+                taskList.innerHTML = `
+                    <div style="text-align: center; padding: 60px; color: var(--text-secondary);">
+                        <div style="font-size: 3rem; margin-bottom: 16px;">📋</div>
+                        <h3>No tasks found</h3>
+                        <p>Try adjusting your search or filter criteria</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filteredTasks.forEach(task => {
+                const taskCard = createTaskCard(task);
+                taskList.appendChild(taskCard);
+            });
+        }
+
+        function createTaskCard(task) {
+            const card = document.createElement('div');
+            card.className = 'task-card fade-in';
+            card.onclick = () => selectTask(task);
+            
+            const phase = task.task_id.split('-')[0];
+            const phaseNames = {
+                'P': 'Prepare',
+                'C': 'Categorize', 
+                'S': 'Select',
+                'I': 'Implement',
+                'A': 'Assess',
+                'R': 'Authorize',
+                'M': 'Monitor'
+            };
+
+            card.innerHTML = `
+                <div class="task-header">
+                    <div class="task-id">${task.task_id}</div>
+                </div>
+                <h3 class="task-title">${task.name}</h3>
+                <p class="task-purpose">${task.details.purpose || 'No purpose specified'}</p>
+                <div class="task-meta">
+                    <span class="meta-item">
+                        📋 ${phaseNames[phase] || 'Unknown'}
+                    </span>
+                    <span class="meta-item">
+                        📥 ${task.details.inputs ? task.details.inputs.length : 0} inputs
+                    </span>
+                    <span class="meta-item">
+                        📤 ${task.details.outputs ? task.details.outputs.length : 0} outputs
+                    </span>
+                </div>
+            `;
+
+            return card;
+        }
+
+        function selectTask(task) {
+            selectedTask = task;
+            
+            // Update UI
+            document.querySelectorAll('.task-card').forEach(card => card.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+            
+            openEditModal(task);
+        }
+
+        function openEditModal(task) {
+            const modal = document.getElementById('editModal');
+            
+            // Populate form fields
+            document.getElementById('editTaskId').value = task.task_id;
+            document.getElementById('editTaskName').value = task.name;
+            document.getElementById('editTaskPurpose').value = task.details.purpose || '';
+            document.getElementById('editTaskDiscussion').value = task.details.discussion || '';
+            
+            // Populate inputs list
+            populateListEditor('editInputsList', task.details.inputs || [], 'input');
+            
+            // Populate outputs list
+            populateListEditor('editOutputsList', task.details.outputs || [], 'output');
+            
+            modal.classList.add('active');
+        }
+
+        function openAddTaskModal() {
+            const modal = document.getElementById('addModal');
+            
+            // Clear form fields
+            document.getElementById('addTaskId').value = '';
+            document.getElementById('addTaskName').value = '';
+            document.getElementById('addTaskPurpose').value = '';
+            document.getElementById('addTaskDiscussion').value = '';
+            
+            // Clear lists
+            document.getElementById('addInputsList').innerHTML = '';
+            document.getElementById('addOutputsList').innerHTML = '';
+            
+            modal.classList.add('active');
+        }
+
+        function populateListEditor(containerId, items, type) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            
+            items.forEach((item, index) => {
+                addListItem(containerId, type, item);
+            });
+        }
+
+        function addListItem(containerId, type, value = '') {
+            const container = document.getElementById(containerId);
+            const itemDiv = document.createElement('div');
+            itemDiv.className = 'list-item slide-in';
+            
+            itemDiv.innerHTML = `
+                <input type="text" value="${value}" placeholder="Enter ${type}..." />
+                <button type="button" class="remove-btn" onclick="removeListItem(this)">✕</button>
+            `;
+            
+            container.appendChild(itemDiv);
+        }
+
+        function removeListItem(button) {
+            button.parentElement.remove();
+        }
+
+        function saveTaskEdits() {
+            const taskId = document.getElementById('editTaskId').value;
+            const taskIndex = tasks.findIndex(t => t.task_id === taskId);
+            
+            if (taskIndex === -1) {
+                showNotification('Task not found!', 'error');
+                return;
+            }
+            
+            // Update task data
+            const task = tasks[taskIndex];
+            task.name = document.getElementById('editTaskName').value;
+            task.details.purpose = document.getElementById('editTaskPurpose').value;
+            task.details.discussion = document.getElementById('editTaskDiscussion').value;
+            
+            // Update inputs
+            const inputElements = document.querySelectorAll('#editInputsList input');
+            task.details.inputs = Array.from(inputElements).map(input => input.value).filter(v => v.trim());
+            
+            // Update outputs
+            const outputElements = document.querySelectorAll('#editOutputsList input');
+            task.details.outputs = Array.from(outputElements).map(input => input.value).filter(v => v.trim());
+            
+            // Refresh UI
+            filteredTasks = [...tasks];
+            renderTasks();
+            updateStatistics();
+            closeModal('editModal');
+            
+            showNotification('Task updated successfully!', 'success');
+        }
+
+        function addNewTask() {
+            const taskId = document.getElementById('addTaskId').value;
+            
+            // Check if task ID already exists
+            if (tasks.find(t => t.task_id === taskId)) {
+                showNotification('Task ID already exists!', 'error');
+                return;
+            }
+            
+            // Create new task
+            const newTask = {
+                task_id: taskId,
+                name: document.getElementById('addTaskName').value,
+                details: {
+                    purpose: document.getElementById('addTaskPurpose').value,
+                    discussion: document.getElementById('addTaskDiscussion').value,
+                    inputs: [],
+                    outputs: []
+                },
+                responsibilities: {
+                    primary: [],
+                    supporting: []
+                }
+            };
+            
+            // Add inputs
+            const inputElements = document.querySelectorAll('#addInputsList input');
+            newTask.details.inputs = Array.from(inputElements).map(input => input.value).filter(v => v.trim());
+            
+            // Add outputs
+            const outputElements = document.querySelectorAll('#addOutputsList input');
+            newTask.details.outputs = Array.from(outputElements).map(input => input.value).filter(v => v.trim());
+            
+            // Add to tasks array
+            tasks.push(newTask);
+            filteredTasks = [...tasks];
+            
+            // Refresh UI
+            renderTasks();
+            updateStatistics();
+            closeModal('addModal');
+            
+            showNotification('Task added successfully!', 'success');
+        }
+
+        function filterTasks(searchTerm) {
+            if (!searchTerm.trim()) {
+                filteredTasks = [...tasks];
+            } else {
+                const term = searchTerm.toLowerCase();
+                filteredTasks = tasks.filter(task => 
+                    task.task_id.toLowerCase().includes(term) ||
+                    task.name.toLowerCase().includes(term) ||
+                    (task.details.purpose && task.details.purpose.toLowerCase().includes(term)) ||
+                    (task.details.discussion && task.details.discussion.toLowerCase().includes(term)) ||
+                    (task.details.inputs && task.details.inputs.some(input => input.toLowerCase().includes(term))) ||
+                    (task.details.outputs && task.details.outputs.some(output => output.toLowerCase().includes(term)))
+                );
+            }
+            renderTasks();
+        }
+
+        function filterByPhase(phase) {
+            if (!phase) {
+                filteredTasks = [...tasks];
+            } else {
+                filteredTasks = tasks.filter(task => task.task_id.startsWith(phase + '-'));
+            }
+            renderTasks();
+        }
+
+        function updateStatistics() {
+            document.getElementById('totalTasks').textContent = tasks.length;
+            document.getElementById('completedTasks').textContent = Math.floor(tasks.length * 0.7); // Simulate completion
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function openExportModal() {
+            document.getElementById('exportModal').classList.add('active');
+        }
+
+        function exportAsJSON() {
+            const dataStr = JSON.stringify({ tasks }, null, 2);
+            downloadFile(dataStr, 'nist-framework-data.json', 'application/json');
+            closeModal('exportModal');
+            showNotification('Data exported as JSON!', 'success');
+        }
+
+        function exportAsCSV() {
+            let csv = 'Task ID,Name,Purpose,Discussion,Inputs,Outputs\n';
+            
+            tasks.forEach(task => {
+                const inputs = task.details.inputs ? task.details.inputs.join('; ') : '';
+                const outputs = task.details.outputs ? task.details.outputs.join('; ') : '';
+                const purpose = task.details.purpose ? task.details.purpose.replace(/"/g, '""') : '';
+                const discussion = task.details.discussion ? task.details.discussion.replace(/"/g, '""') : '';
+                
+                csv += `"${task.task_id}","${task.name}","${purpose}","${discussion}","${inputs}","${outputs}"\n`;
+            });
+            
+            downloadFile(csv, 'nist-framework-data.csv', 'text/csv');
+            closeModal('exportModal');
+            showNotification('Data exported as CSV!', 'success');
+        }
+
+        function exportAsPDF() {
+            // For a real implementation, you'd use a library like jsPDF
+            showNotification('PDF export would require additional libraries', 'warning');
+            closeModal('exportModal');
+        }
+
+        function exportAsHTML() {
+            let html = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>NIST Framework Export</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; margin: 40px; }
+                        .task { margin-bottom: 30px; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+                        .task-id { background: #2563eb; color: white; padding: 4px 12px; border-radius: 4px; display: inline-block; }
+                        .task-title { font-size: 1.5em; margin: 10px 0; }
+                        .section { margin: 15px 0; }
+                        .section h4 { color: #666; margin-bottom: 8px; }
+                        ul { margin: 8px 0; padding-left: 20px; }
+                    </style>
+                </head>
+                <body>
+                    <h1>NIST Framework Export</h1>
+                    <p>Generated on ${new Date().toLocaleString()}</p>
+            `;
+            
+            tasks.forEach(task => {
+                html += `
+                    <div class="task">
+                        <span class="task-id">${task.task_id}</span>
+                        <h2 class="task-title">${task.name}</h2>
+                        <div class="section">
+                            <h4>Purpose:</h4>
+                            <p>${task.details.purpose || 'Not specified'}</p>
+                        </div>
+                        <div class="section">
+                            <h4>Discussion:</h4>
+                            <p>${task.details.discussion || 'Not specified'}</p>
+                        </div>
+                        <div class="section">
+                            <h4>Inputs:</h4>
+                            <ul>
+                                ${task.details.inputs ? task.details.inputs.map(input => `<li>${input}</li>`).join('') : '<li>None specified</li>'}
+                            </ul>
+                        </div>
+                        <div class="section">
+                            <h4>Outputs:</h4>
+                            <ul>
+                                ${task.details.outputs ? task.details.outputs.map(output => `<li>${output}</li>`).join('') : '<li>None specified</li>'}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '</body></html>';
+            
+            downloadFile(html, 'nist-framework-export.html', 'text/html');
+            closeModal('exportModal');
+            showNotification('Data exported as HTML!', 'success');
+        }
+
+        function downloadFile(content, filename, contentType) {
+            const blob = new Blob([content], { type: contentType });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+        }
+
+        function importData() {
+            document.getElementById('fileInput').click();
+        }
+
+        function handleFileImport(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    if (file.name.endsWith('.json')) {
+                        const data = JSON.parse(e.target.result);
+                        if (data.tasks && Array.isArray(data.tasks)) {
+                            tasks = data.tasks;
+                            filteredTasks = [...tasks];
+                            renderTasks();
+                            updateStatistics();
+                            showNotification('Data imported successfully!', 'success');
+                        } else {
+                            showNotification('Invalid JSON format!', 'error');
+                        }
+                    } else if (file.name.endsWith('.csv')) {
+                        // Basic CSV parsing (for demonstration)
+                        showNotification('CSV import not fully implemented in this demo', 'warning');
+                    }
+                } catch (error) {
+                    showNotification('Error importing file: ' + error.message, 'error');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function generateReport() {
+            const report = {
+                generatedAt: new Date().toISOString(),
+                totalTasks: tasks.length,
+                tasksByPhase: {},
+                summary: 'Framework analysis report'
+            };
+            
+            // Count tasks by phase
+            tasks.forEach(task => {
+                const phase = task.task_id.split('-')[0];
+                report.tasksByPhase[phase] = (report.tasksByPhase[phase] || 0) + 1;
+            });
+            
+            console.log('Generated Report:', report);
+            showNotification('Report generated! Check console for details.', 'success');
+        }
+
+        function backupData() {
+            const backup = {
+                timestamp: new Date().toISOString(),
+                version: '1.0.0',
+                data: { tasks }
+            };
+            
+            const backupStr = JSON.stringify(backup, null, 2);
+            downloadFile(backupStr, `nist-backup-${Date.now()}.json`, 'application/json');
+            showNotification('Backup created successfully!', 'success');
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey || e.metaKey) {
+                switch(e.key) {
+                    case 's':
+                        e.preventDefault();
+                        if (document.getElementById('editModal').classList.contains('active')) {
+                            saveTaskEdits();
+                        }
+                        break;
+                    case 'n':
+                        e.preventDefault();
+                        openAddTaskModal();
+                        break;
+                    case 'e':
+                        e.preventDefault();
+                        openExportModal();
+                        break;
+                    case 'f':
+                        e.preventDefault();
+                        document.getElementById('searchInput').focus();
+                        break;
+                }
+            }
+            
+            if (e.key === 'Escape') {
+                // Close any open modal
+                document.querySelectorAll('.modal.active').forEach(modal => {
+                    modal.classList.remove('active');
+                });
+            }
+        });
+
+        // Auto-save functionality
+        let autoSaveTimer;
+        function scheduleAutoSave() {
+            clearTimeout(autoSaveTimer);
+            autoSaveTimer = setTimeout(() => {
+                localStorage.setItem('nist-framework-data', JSON.stringify({ tasks }));
+                console.log('Data auto-saved to localStorage');
+            }, 5000);
+        }
+
+        // Load from localStorage on startup
+        window.addEventListener('load', function() {
+            const saved = localStorage.getItem('nist-framework-data');
+            if (saved) {
+                try {
+                    const data = JSON.parse(saved);
+                    if (data.tasks) {
+                        tasks = [...tasks, ...data.tasks.filter(saved => 
+                            !tasks.find(existing => existing.task_id === saved.task_id)
+                        )];
+                        filteredTasks = [...tasks];
+                        renderTasks();
+                        updateStatistics();
+                        console.log('Loaded saved data from localStorage');
+                    }
+                } catch (e) {
+                    console.error('Error loading saved data:', e);
+                }
+            }
+        });
+
+        // Enhanced search with debouncing
+        let searchTimeout;
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                filterTasks(e.target.value);
+            }, 300);
+        });
+    </script>
+</body>
+</html>

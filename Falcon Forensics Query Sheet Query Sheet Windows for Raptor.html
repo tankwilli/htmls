@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<!-- saved from url=(0229)file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+            
+            <title>Falcon Forensics Query Sheet Query Sheet Windows for Raptor</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+</style>
+            
+        <link rel="stylesheet" href="./Falcon Forensics Query Sheet Query Sheet Windows for Raptor_files/markdown.css">
+<link rel="stylesheet" href="./Falcon Forensics Query Sheet Query Sheet Windows for Raptor_files/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <!-- omit in toc -->
+<h1 id="falcon-forensics-query-sheet-query-sheet-windows-for-raptor">Falcon Forensics Query Sheet Query Sheet Windows for Raptor</h1>
+<p>Note on Raptor searching: by default is case sensitive, to do a case insensitive search you must encapsulate the search term with //i example at bottom of page.</p>
+<hr>
+<h1 id="table-of-contents">Table Of Contents</h1>
+<hr>
+<ul>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#table-of-contents">Table Of Contents</a>
+<ul>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#system">System</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#amcache">Amcache</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#bam">BAM</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#browser">Browser</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#datastore">DataStore</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#defender">Defender</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#dirlist">Dirlist</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#drives">Drives</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#drivers">Drivers</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#env">Env</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#events">Events</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#files">Files</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#groups">Groups</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#handles">Handles</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#jobs">Jobs</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#link">Link</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#magic">Magic</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#mal">Mal</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#mft">MFT</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#network">Network</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#pca">PCA</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#peinfo">PEInfo</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#pipes">Pipes</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#prefetch">Prefetch</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#pslist">PSList</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#recentfiles">Recentfiles</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#recycle">Recycle</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#regdump">Regdump</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#regfile">Regfile</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#sdb">SDB</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#services">Services</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#shares">Shares</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#shellbag">Shellbag</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#shim">Shim</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#startupinfo">StartupInfo</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#srum">SRUM</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#superfetch">Superfetch</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#syscache">SysCache</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#tasks">Tasks</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#ual">UAL</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#userassist">UserAssist</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#usb">USB</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#usnjournal">USNJournal</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#users">Users</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#webshell">Webshell</a></li>
+<li><a href="file:///C:/Users/khoa.tran/AppData/Local/Temp/603b0f8f-3095-4c0b-9bb3-470bdbb9574d_Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.zip.74d/CrowdStrike%20Falcon%20Forensics%20Query%20Sheet%20Windows%20for%20Raptor.html#wmi">WMI</a></li>
+</ul>
+</li>
+</ul>
+<h2 id="system">System</h2>
+<hr>
+<h3 id="forensicscollectoronline">ForensicsCollectorOnline</h3>
+<h4 id="show-all-fields-for-forensicscollectoronline">Show All Fields for ForensicsCollectorOnline</h4>
+<p><code>#event_simpleName = ForensicsCollectorOnline ForensicsCollectionIdentifier = * FfcPlatform = FFC_PLATFORM_WINDOWS | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, ComputerName, FfcPlatform, aid, cid, FfcCollectionId, FfcCollectionTag, FfcExecutableName, FfcExecutablePath, FfcVersion, PhysicalAddress, LocalAddressIP4, LocalAddressIP6, DomainName, UserIsAdmin, IsVirtualMachine], limit=20000)</code></p>
+<p>Note: This can be queried to see if a collection started on a Windows Host</p>
+<h3 id="forensicscollectoroffline">ForensicsCollectorOffline</h3>
+<h4 id="show-all-fields-for-forensicscollectoroffline">Show all fields for ForensicsCollectorOffline</h4>
+<p><code>#event_simpleName = ForensicsCollectorOffline ForensicsCollectionIdentifier = * FfcPlatform = FFC_PLATFORM_WINDOWS | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, ComputerName, FfcPlatform, aid, cid, FfcCollectionId, FfcExecutableName, FfcExecutablePath], limit=20000)</code></p>
+<h3 id="forensicscollectorlog">ForensicsCollectorLog</h3>
+<h4 id="show-all-fields-for-forensicscollector-log">Show all fields for ForensicsCollector Log</h4>
+<p><code>#event_simpleName = ForensicsCollectorLog ForensicsCollectionIdentifier = * | "Log Text" := rename(FfcCollectorLogText) | Module := rename(FfcModule) | "Log Level" := rename(FfcLogLevel) | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, cid, id, "Log Level", Module, "Log Text", #event_simpleName, name], limit=20000)</code></p>
+<h3 id="osversioniinfo">OsVersionIinfo</h3>
+<h4 id="show-all-fields-for-osversioninfo">Show all fields for OsVersionInfo</h4>
+<p><code>#event_simpleName=OsVersionInfo ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | default(field=[AgentVersion], value="No Sensor Installed", replaceEmpty=true) | table([time, MajorVersion, MinorVersion, OSVersionString, OSVersionFileName, OSVersionFileData, PlatformId, ProductName, AgentVersion, aid, cid, ForensicsCollectionIdentifier], limit=20000)</code></p>
+<hr>
+<h2 id="amcache">Amcache</h2>
+<hr>
+<h4 id="show-all-fields-for-amcacheentry">Show All Fields for AmCacheEntry</h4>
+<p><code>#event_simpleName=AmcacheEntry ForensicsCollectionIdentifier = * | LastVolumeRegWrite := parseTimestamp(field="LastVolumeRegWrite", format=seconds) | LastVolumeRegWrite := formatTime(format="%F %T", field="LastVolumeRegWrite") | LastFileRegWrite :=formatTime("%Y-%m-%d %H:%M:%S") | LastFileRegWrite := parseTimestamp(field="LastFileRegWrite", format=seconds) | LastFileRegWrite := formatTime(format="%F %T", field="LastFileRegWrite") | table([ContextTimeStamp, ForensicsCollectionIdentifier, aid, ProgramUUID, VolumeName, LastVolumeRegWrite, AmFileId, LastFileRegWrite, ProductName, CompanyName, AmFileVersionNumber, FileVersion, PeHashData, FileDescription, SHA1HashData, ModifyTime, CreateTime, ProductVersion, FileVersion, LanguageId, Size, ImageCheckSum, ImageComilationDate, LinkerVersion, AmSwitchBackContext, AmIsLocal, AmGuessProgramId, TargetFileName, AppArchitecture], limit=20000)</code></p>
+<h4 id="one-or-two-character-file-names">One or two character file names</h4>
+<p><code>#event_simpleName=AmcacheEntry ForensicsCollectionIdentifier = * | length(AmFileId)  | _length &lt;= 2 | groupBy([AmFileId], function=collect([TargetFileName,SHA1HashData]))</code></p>
+<hr>
+<h2 id="bam">BAM</h2>
+<hr>
+<h4 id="show-all-fields-for-bamregappruntime">Show all fields for BamRegAppRunTime</h4>
+<p><code>#event_simpleName=BamRegAppRunTime ForensicsCollectionIdentifier = * | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, ForensicsCollectionIdentifier, TargetFileName, RegKeyName, AppName, FfcFileIdentifier, UserSecurityDomain, UserSid, UserName], limit=20000)</code></p>
+<hr>
+<h2 id="browser">Browser</h2>
+<hr>
+<h4 id="show-all-fields-for-browsercookieinfo">Show all Fields for BrowserCookieInfo</h4>
+<p><code>#event_simpleName = BrowserCookieInfo ForensicsCollectionIdentifier = * | BrowserCookieLastAccessed := parseTimestamp(field="BrowserCookieLastAccessed", format=seconds) | BrowserCookieLastAccessed := formatTime(format="%F %T", field="BrowserCookieLastAccessed") | BrowserCookieExpiration := parseTimestamp(field="BrowserCookieExpiration", format=seconds) | BrowserCookieExpiration := formatTime(format="%F %T", field="BrowserCookieExpiration") | table([BrowserCookieLastAccessed, aid, cid, ForensicsCollectionIdentifier, BrowserName, BrowserArtifactType, BrowserCookieHost, BrowserCookiePath, BrowserCookieExpiration, BrowserCookieIsHttpOnly, BrowserCookieIsSecure, SourceFileName, UserName], limit=20000)</code></p>
+<h4 id="show-cookies-from-a-specific-site">Show cookies from a specific site</h4>
+<p><code>#event_simpleName = BrowserCookieInfo ForensicsCollectionIdentifier = * | BrowserCookieLastAccessed := parseTimestamp(field="BrowserCookieLastAccessed", format=seconds) | BrowserCookieLastAccessed := formatTime(format="%F %T", field="BrowserCookieLastAccessed") | BrowserCookieExpiration := parseTimestamp(field="BrowserCookieExpiration", format=seconds) | BrowserCookieExpiration := formatTime(format="%F %T", field="BrowserCookieExpiration") | BrowserCookieHost = &lt;site of interest&gt; | table([BrowserCookieLastAccessed, aid, cid, ForensicsCollectionIdentifier, BrowserName, BrowserArtifactType, BrowserCookieHost, BrowserCookiePath, BrowserCookieExpiration, BrowserCookieIsHttpOnly, BrowserCookieIsSecure, SourceFileName, UserName], limit=20000)</code></p>
+<h5 id="note">Note</h5>
+<p>Replace <site of="" interest=""> with site name, You can use wildcards e.g “*<a href="http://google.com/">google.com</a>”</site></p>
+<h4 id="show-all-fields-for-browserextensioninfo">Show all Fields for BrowserExtensionInfo</h4>
+<p><code>#event_simpleName = BrowserExtensionInfo ForensicsCollectionIdentifier = * | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, cid, ForensicsCollectionIdentifier, BrowserName, BrowserArtifactType, BrowserExtensionId, BrowserExtensionName, InstallDate, BrowserExtensionVersion, UpdateSupportUrl, SourceAccountDomain, SourceFileName, UserName], limit=20000)</code></p>
+<h4 id="show-browserextensioninfo-with-matching-browser">Show BrowserExtensionInfo with Matching Browser</h4>
+<p><code>#event_simpleName = BrowserExtensionInfo ForensicsCollectionIdentifier = * | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | BrowserName = BROWSERNAME | table([time, aid, cid, ForensicsCollectionIdentifier, BrowserName, BrowserArtifactType, BrowserExtensionId, BrowserExtensionName, InstallDate, BrowserExtensionVersion, UpdateSupportUrl, SourceAccountDomain, SourceFileName, UserName], limit=20000)</code></p>
+<h5 id="note-1">Note</h5>
+<p>Replace BROWSERNAME with browser name, Edge/Firefox/Chrome</p>
+<h4 id="show-all-fields-for-browserhistoryvisit">Show all fields for BrowserHistoryVisit</h4>
+<p>Note: ContextTimeStamp (time) is collection time</p>
+<p><code>#event_simpleName=BrowserHistoryVisit  | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, ForensicsCollectionIdentifier, UserName, BrowserName, BrowserArtifactType, Url, Title, BrowserVisitCount, BrowserUrlTypedCount, BrowserVisitType, Id, BrowserRedirectSourceTableEntry, BrowserRedirectDesitnationTableEntry, BrowserVisitTableId, SourceAccountDomain, UrlLastModifiedTimeStamp], limit=20000)</code></p>
+<h4 id="show-all-fields-for-browserdownloadstarted">Show all fields for BrowserDownloadStarted</h4>
+<p><code>#event_simpleName=BrowserDownloadStarted | ContextTimeStamp := parseTimestamp(field="ContextTimeStamp", format=seconds) | time := formatTime(format="%F %T", field="ContextTimeStamp") | table([time, aid, ForensicsCollectionIdentifier, UserName, BrowserName, BrowserArtifactType, Url, Size, TargetFileName, SourceFileName, BrowserDownloadLastAccessed, BrowserDownloadFileDangerType, BrowserDownloadFileInterruptReason, MimeType, BrowserDownloadFileState, BrowserDownloadFileOpened, BrowserDownloadSiteUrl, BrowserTabDownLoadLinkUrl, BrowserTabDownLoadOriginalReferrerUrl, ReferrerUrl, SourceAccountDomain], limit=20000)</code></p>
+<h4 id="show-abnormally-large-files">Show abnormally large files</h4>
+<p><code>#event_simpleName=BrowserDownloadStarted   | ContextTimeStamp := parseTimestamp(field="ContextTimeStamp", format=seconds) | time := formatTime(format="%F %T", field="ContextTimeStamp") | Size &gt; &lt;fill in bytes here&gt; | table([time, aid, cid, ForensiceCollectionIdentifier, BrowserName, BrowserArtifactType, BrowserDownloadFileState, BrowserDownloadLastAccessed, Id, TargetFileName, Size, BrowserDownloadFileDangerType, BrowserDownloadFileInterruptReason, BrowserDownloadSiteUrl, BrowserDownloadFileOpened, BrowserTabDownLoadLinkUrl, BrowserTabDownLoadOriginalReferrerUrl, ReferrerUrl, SourceAccountDomain, SourceFileName, UserName], limit=20000)</code></p>
+<h5 id="note-2">Note:</h5>
+<p>Change <fill in="" bytes="" here=""> with the amount of bites you are looking for.</fill></p>
+<h4 id="show-all-fields-for-browserdownloadended">Show all fields for BrowserDownloadEnded</h4>
+<p><code>#event_simpleName=BrowserDownloadEnded  | ContextTimeStamp := parseTimestamp(field="ContextTimeStamp", format=seconds) | time := formatTime(format="%F %T", field="ContextTimeStamp") | table([time, aid, ForensicsCollectionIdentifier, UserName, BrowserName, BrowserArtifactType, Url, Size, TargetFileName, SourceFileName, BrowserDownloadLastAccessed, BrowserDownloadFileDangerType, BrowserDownloadFileInterruptReason, MimeType, BrowserDownloadFileState, BrowserDownloadFileOpened, BrowserDownloadSiteUrl, BrowserTabDownLoadLinkUrl, BrowserTabDownLoadOriginalReferrerUrl, ReferrerUrl, SourceAccountDomain], limit=20000)</code></p>
+<h4 id="show-downloaded-files-from-a-specific-site">Show downloaded files from a specific site</h4>
+<p><code>#event_simpleName=BrowserDownloadEnded  | ContextTimeStamp := parseTimestamp(field="ContextTimeStamp", format=seconds) | time := formatTime(format="%F %T", field="ContextTimeStamp") | BrowserDownloadSiteUrl = * | table([time, aid, cid, ForensiceCollectionIdentifier, BrowserName, BrowserArtifactType, BrowserDownloadFileState, BrowserDownloadLastAccessed, Id, TargetFileName, Size, BrowserDownloadFileDangerType, BrowserDownloadFileInterruptReason, BrowserDownloadSiteUrl, BrowserDownloadFileOpened, BrowserTabDownLoadLinkUrl, BrowserTabDownLoadOriginalReferrerUrl, ReferrerUrl, SourceAccountDomain, SourceFileName, UserName], limit=20000)</code></p>
+<h4 id="show-abnormally-large-files-1">Show abnormally large files</h4>
+<p><code>#event_simpleName=BrowserDownloadEnded  | ContextTimeStamp := parseTimestamp(field="ContextTimeStamp", format=seconds) | time := formatTime(format="%F %T", field="ContextTimeStamp") | Size &gt; &lt;fill in bytes here&gt; | table([time, aid, cid, ForensiceCollectionIdentifier, BrowserName, BrowserArtifactType, BrowserDownloadFileState, BrowserDownloadLastAccessed, Id, TargetFileName, Size, BrowserDownloadFileDangerType, BrowserDownloadFileInterruptReason, BrowserDownloadSiteUrl, BrowserDownloadFileOpened, BrowserTabDownLoadLinkUrl, BrowserTabDownLoadOriginalReferrerUrl, ReferrerUrl, SourceAccountDomain, SourceFileName, UserName], limit=20000)</code></p>
+<h5 id="note-3">Note:</h5>
+<p>Change <fill in="" bytes="" here=""> with the amount of bites you are looking for.</fill></p>
+<hr>
+<h2 id="datastore">DataStore</h2>
+<hr>
+<h4 id="show-all-fields-for-osupdatetimestamp-this-will-need-to-be-fixed-found-potential-typo">Show all fields for OsUpdateTimestamp (This will need to be fixed found potential Typo)</h4>
+<p><code>#event_simpleName=OsUpdateTimestamp ForensicsCollectionIdentifier = * | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, ForensicsCollectionIdentifier, UpdateGuid, UpdateClassificationGuid, UpdateServerGuid, UpdateClientId, UpdateServerSelection, UpdateStatus, Description, UpdateTitle, UpdateCategory, UpdateMoreInfoUrl, UpdateSupportUrl], limit=20000)</code></p>
+<hr>
+<h2 id="defender">Defender</h2>
+<hr>
+<h4 id="show-all-fields-for-mpthreat">Show all fields for MpThreat</h4>
+<p><code>#event_simpleName=MpThreat ForensicsCollectionIdentifier = * | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | MpThreatTrackingStartTime := parseTimeStamp(field=MpThreatTrackingStartTime, format=seconds) | MpThreatTrackingStartTime := formatTime("%F %T", field=MpThreatTrackingStartTime) | table([time, aid, ForensicsCollectionIdentifier, TargetFileName, FfcFileIdentifier, MpThreatTrackingId, MpThreatTrackingStartTime, MpThreatTrackingSize, MpThreatTrackingSha1, MpThreatTrackingMD5, MpThreatTrackingSha256, MpThreatTrackingScanType, MpThreatTrackingScanFlags, MpThreatTrackingScanSource, MpThreatID, MpThreatName, MpThreatTrackingSigSeq, MpThreatTrackingSigSha, MpThreatTrackingIsEsuSig], limit=20000)</code></p>
+<h4 id="show-all-fields-for-mpthreatdetection">Show all fields for MpThreatDetection</h4>
+<p><code>#event_simpleName=MpThreatDetection ForensicsCollectionIdentifier = * | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | MpInitialDetectionTime := parseTimeStamp(field=MpInitialDetectionTime, format=seconds) | MpInitialDetectionTime := formatTime("%F %T", field=MpInitialDetectionTime) | MpLastThreatStatusChangeTime := parseTimeStamp(field=MpLastThreatStatusChangeTime, format=seconds) | MpLastThreatStatusChangeTime := formatTime("%F %T", field=MpLastThreatStatusChangeTime) | table([time, aid, ForensicsCollectionIdentifier, TargetFileName, FfcFileIdentifier, MpMagicVersion, MpResource, MpResourceType, MpCategoryID, MpDetectionID, MpDomainUser1, MpDomainUser2, MpInitialDetectionTime, MpLastThreatStatusChangeTime, MpSeverityID, MpThreatID, MpThreatName, MpThreatStatusID, MpThreatStatusErrorCode], limit=20000)</code></p>
+<hr>
+<h2 id="dirlist">Dirlist</h2>
+<hr>
+<h4 id="show-all-fields-for-fileinfo">Show All Fields for FileInfo</h4>
+<p><code>#event_simpleName=FileInfo ForensicsCollectionIdentifier = * | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, ForensicsCollectionIdentifier, FfcFileIdentifier, TargetFileName, Size, UserName, MD5HashData, SHA1HashData, SHA256HashData, FileHeader, FileAttributes, UserSecurityDomain, TargetFileExtension, CompanyName, ImageInternalName, FileOwnerSid, UserSid, FileDescription, FileVersion, FileLegalCopyRight, CertificateExists, OriginalFileName, ProductName, ProductVersion], limit=20000)</code></p>
+<h4 id="find-hidden-files">Find hidden files</h4>
+<p><code>#event_simpleName=FileInfo ForensicsCollectionIdentifier = * | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | FileAttributes=*FILE_ATTRIBUTE_HIDDEN* | table([time, ForensicsCollectionIdentifier, FfcFileIdentifier, FileName, TargetFileName, FileAttributes, SHA256HashData, UserName], limit=20000)</code></p>
+<h4 id="find-less-common-extensions">Find less common extensions</h4>
+<p><code>#event_simpleName=FileInfo ForensicsCollectionIdentifier = * | NOT TargetFileName= *.jar NOT TargetFileName=*.sys NOT TargetFileName=zip NOT TargetFileName=*.exe NOT TargetFileName=*.dll NOT TargetFileName=*.ocx NOT TargetFileName=*.cpl | table([ForensicsCollectionIdentifier, FfcFileIdentifier, TargetFileName, UserName], limit=20000)</code></p>
+<h4 id="known-threat-actor-tactic-is-to-name-dll-files-as-d1l-instead---quick-win-search-for-potentially-bad-dll-files-in-environment">Known threat actor tactic is to name dll files as "d1l" instead - quick win search for potentially bad dll files in environment</h4>
+<p><code>#event_simpleName=FileInfo ForensicsCollectionIdentifier = * | FileName= *.d1l OR FileName= *.dl1 | table([ForensicsCollectionIdentifier, FfcFileIdentifier, FileName, TargetFileName, UserName], limit=20000)</code></p>
+<h4 id="find-filenames-with-less-than-6-characters-checking-for-files-that-go-under-the-radar-with-extensions-bat-cmd-ps1-vbs-and-vbe">Find Filenames with less than 6 characters checking for files that go under the radar with extensions bat, cmd, ps1, vbs, and vbe</h4>
+<p><code>#event_simpleName=FileInfo ForensicsCollectionIdentifier = * | FileName=*.bat OR FileName=*.cmd OR FileName=*.ps1 OR FileName=*.vbs OR FileName=*.vbe | length("FileName")  | _length &lt; 6 | table([ForensicsCollectionIdentifier, FfcFileIdentifier, FileName, TargetFileName, UserName], limit=20000)</code></p>
+<h4 id="show-all-fields-for-filetimestampmetadata">Show All Fields for FileTimestampMetadata</h4>
+<p><code>#event_simpleName=FileTimestampMetadata ForensicsCollectionIdentifier = * | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, ForensicsCollectionIdentifier, TargetFileName, FfcFileChangeType, FileAttributes, FfcFileIdentifier], limit=20000)</code></p>
+<h4 id="show-all-fields-for-signinfo">Show All Fields for SignInfo</h4>
+<p><code>#event_simpleName=SignInfo ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, ForensicsCollectionIdentifier, TargetFileName, FfcFileIdentifier, MD5HashData, SHA1HashData, SHA256HashData, SignInfoFlags, SignerInfoCount, SignerInfo1, SignerInfo2, SignerInfo3, SignerInfo4, CertificateType, CertificateComment, CertificateSigner, CertificateVerified, CertificateCheckResult], limit=20000)</code></p>
+<hr>
+<h2 id="drives">Drives</h2>
+<hr>
+<h4 id="show-all-fields-for-fsvolumemounted">Show all fields for FsVolumeMounted</h4>
+<p><code>#event_simpleName=FsVolumeMounted ForensicsCollectionIdentifier = * | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, ForensicsCollectionIdentifier, Flags, VolumeIsNetwork, VolumeMountPoint, VolumeDriveLetter, VolumeFileSystemFlagString, VolumeOptions, VolumeAppearanceTime, VolumeBusName, VolumeBusPath, VolumeDeviceInternal, VolumeDeviceModel, VolumeDevicePath, VolumeDeviceProtocol, VolumeDeviceRevision, VolumeDeviceVendor, VolumeMediaBSDMajor, VolumeMediaBSDMinor, VolumeMediaBSDName, VolumeMediaBSDUnit, VolumeMediaContent, VolumeMediaEjectable, VolumeMediaName, VolumeMediaPath, VolumeMediaRemovable, VolumeMediaSize, VolumeMediaSizeString, VolumeMediaUUID, VolumeMediaWhole, VolumeMediaWritable, VolumeName, VolumeType, VolumeUUID, VolumeSectorSize, VolumeFreeBytes, VolumeFreeBytesString, FileNameMaxLength, FfcVolumeDeviceType, VolumeRealDeviceName, VolumeSerialNumber], limit=20000)</code></p>
+<hr>
+<h2 id="drivers">Drivers</h2>
+<hr>
+<h4 id="show-all-fields-for-driverload-events">Show all fields for DriverLoad events</h4>
+<p><code>#event_simpleName=DriverLoad ForensicsCollectionIdentifier = * | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, ForensicsCollectionIdentifier, TargetFileName, ImageFileName, ImageBaseAddress], limit=20000)</code></p>
+<hr>
+<h2 id="env">Env</h2>
+<hr>
+<h4 id="show-all-fields-for-runtimeenvironmentvariable">Show all fields for RuntimeEnvironmentVariable</h4>
+<p><code>#event_simpleName=RuntimeEnvironmentVariable ForensicsCollectionIdentifier = * | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, ForensicsCollectionIdentifier, EnvironmentVariableName, EnvironmentVariableValue], limit=20000)</code></p>
+<hr>
+<h2 id="events">Events</h2>
+<hr>
+<h4 id="show-all-fields-for-logentry">Show all fields for LogEntry</h4>
+<p><code>#event_simpleName=LogEntry ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, ForensicsCollectionIdentifier, FfcLogSourceType, FfcLogOrigin, FfcLogConfidenceInterval, ForensicsText, FfcStructuredLogEntry, ComputerName, FfcLogName, FfcLogEventId, FfcWindowsLogEventCategory, FfcWindowsLogEventType, FfcLogFilterTag, FfcLogKeyword, FfcLogRecordNumber], limit=20000)</code></p>
+<h4 id="show-only-login-events">Show only login events</h4>
+<p><code>#event_simpleName=LogEntry ForensicsCollectionIdentifier=* | FfcLogEventId=528 OR FfcLogEventId=4624  | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, ForensicsCollectionIdentifier, FfcLogSourceType, FfcLogOrigin, FfcLogConfidenceInterval, ComputerName, FfcLogName, FfcLogEventId, FfcWindowsLogEventCategory, FfcWindowsLogEventType, FfcLogFilterTag, FfcLogKeyword, FfcLogRecordNumber, FfcStructuredLogEntry, ForensicsText], limit=20000)</code></p>
+<h4 id="show-service-control-manager-events">Show Service Control Manager Events</h4>
+<p><code>#event_simpleName=LogEntry ForensicsCollectionIdentifier=* | FfcLogName=System FfcLogOrigin = "Service Control Manager" | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, ForensicsCollectionIdentifier, FfcLogSourceType, FfcLogOrigin, FfcLogConfidenceInterval, ComputerName, FfcLogName, FfcLogEventId, FfcWindowsLogEventCategory, FfcWindowsLogEventType, FfcLogFilterTag, FfcLogKeyword, FfcLogRecordNumber, FfcStructuredLogEntry, ForensicsText], limit=20000)</code></p>
+<h4 id="show-audit-logs-cleared">Show Audit Logs Cleared</h4>
+<p><code>#event_simpleName=LogEntry ForensicsCollectionIdentifier=* | (FfcLogOrigin="Microsoft-Windows-Eventlog" FfcLogEventId=1102) OR (FfcLogOrigin=Security FfcLogEventId=517) | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, ForensicsCollectionIdentifier, FfcLogSourceType, FfcLogOrigin, FfcLogConfidenceInterval, ComputerName, FfcLogName, FfcLogEventId, FfcWindowsLogEventCategory, FfcWindowsLogEventType, FfcLogFilterTag, FfcLogKeyword, FfcLogRecordNumber, FfcStructuredLogEntry, ForensicsText], limit=20000)</code></p>
+<hr>
+<h2 id="files">Files</h2>
+<hr>
+<h4 id="show-all-fields-for-filesstatisticinfo">Show all fields for FilesStatisticInfo</h4>
+<p><code>#event_simpleName=FilesStatisticInfo ForensicsCollectionIdentifier = * | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, ForensicsCollectionIdentifier, FilesStatisticPath, FilesStatisticName, FilesStatisticType, FilesStatisticCount, FilesStatisticPercentageOfType], limit=20000)</code></p>
+<h4 id="show-created-modified-accessed-file-statistics">Show Created, Modified, Accessed file statistics</h4>
+<p><code>#event_simpleName=FilesStatisticInfo ForensicsCollectionIdentifier = * | FilesStatisticType = "RAW_CREATED" OR FilesStatisticType = "RAW_MODIFIED" OR FilesStatisticType = "RAW_ACCESSED" | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, ForensicsCollectionIdentifier, FilesStatisticPath, FilesStatisticName, FilesStatisticType, FilesStatisticCount, FilesStatisticPercentageOfType], limit=20000) | sort(field=FilesStatisticType, limit=20000)</code></p>
+<h4 id="show-fields-where-stat-is-extensions">Show fields where stat is extensions</h4>
+<p><code>#event_simpleName=FilesStatisticInfo ForensicsCollectionIdentifier = * | FilesStatisticType = "RAW_EXTENSIONS" | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, ForensicsCollectionIdentifier, FilesStatisticPath, FilesStatisticName, FilesStatisticType, FilesStatisticCount, FilesStatisticPercentageOfType], limit=20000)</code></p>
+<h4 id="show-fields-where-stat-is-sizes">Show fields where stat is sizes</h4>
+<p><code>#event_simpleName=FilesStatisticInfo ForensicsCollectionIdentifier = * | FilesStatisticType = "RAW_SIZES" | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, ForensicsCollectionIdentifier, FilesStatisticPath, FilesStatisticName, FilesStatisticType, FilesStatisticCount, FilesStatisticPercentageOfType], limit=20000)</code></p>
+<h4 id="show-high-number-of-ransomware-file-extension">Show high number of ransomware file extension</h4>
+<p><code>#event_simpleName=FilesStatisticInfo ForensicsCollectionIdentifier = * | FilesStatisticType = "RAW_EXTENSIONS" | (FilesStatisticName=".locky" OR FilesStatisticName=".crypt" OR FilesStatisticName=".locked" OR FilesStatisticName=".dharma" OR FilesStatisticName=".zzzzzz") | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, ForensicsCollectionIdentifier, FilesStatisticPath, FilesStatisticName, FilesStatisticType, FilesStatisticCount, FilesStatisticPercentageOfType], limit=20000)</code></p>
+<hr>
+<h2 id="groups">Groups</h2>
+<hr>
+<h4 id="show-all-fields-for-localgroupidentity">Show all fields for LocalGroupIdentity</h4>
+<p><code>#event_simpleName=LocalGroupIdentity ForensicsCollectionIdentifier = * | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, ForensicsCollectionIdentifier, UserGroupName, GID, GroupMemberUIDs, UserName, UserSid], limit=20000)</code></p>
+<hr>
+<h2 id="handles">Handles</h2>
+<hr>
+<h4 id="show-all-fields-for-processhandletableentry">Show all fields for ProcessHandleTableEntry</h4>
+<p><code>#event_simpleName=ProcessHandleTableEntry ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, ForensicsCollectionIdentifier, ProcessHandleID, TargetProcessId, TargetProcessName, ProcessHandleType, ProcessHandleName], limit=20000)</code></p>
+<hr>
+<h2 id="jobs">Jobs</h2>
+<hr>
+<h4 id="show-all-fields-for-atjobinfo">Show all fields for AtJobInfo</h4>
+<p><code>#event_simpleName=AtJobInfo ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, ForensicsCollectionIdentifier, CommandLine, AtJobId, AtJobTime, AtJobDaysOfMonth, AtJobDaysOfWeek, AtJobProperties], limit=20000)</code></p>
+<hr>
+<h2 id="link">Link</h2>
+<hr>
+<h4 id="show-all-fields-for-linkfileinfo">Show all fields for LinkFileInfo</h4>
+<p><code>#event_simpleName=LinkFileInfo ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, ForensicsCollectionIdentifier, LinkName, TargetFileName, TargetFileIdentifier, FfcFileIdentifier, LinkTargetEmbedSize, CommandLineParameters, CommandWorkingDirectory, Description, DescriptionLocation, Hotkey, IconFile, IconIndex, ShowWindowFlags], limit=20000)</code></p>
+<hr>
+<h2 id="magic">Magic</h2>
+<hr>
+<h4 id="show-all-fields-for-filesignaturemismatch">Show all fields for FileSignatureMismatch</h4>
+<p><code>#event_simpleName=FileSignatureMismatch ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, ForensicsCollectionIdentifier, TotalCount, FileExtension, FileHeader, TargetFileName,FfcFileIdentifier,LooksLikeExtensions], limit=20000)</code></p>
+<h4 id="show-all-fields-for-filesignaturestatistics">Show all fields for FileSignatureStatistics:</h4>
+<p><code>#event_simpleName=FileSignatureStatistics ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, ForensicsCollectionIdentifier, TotalCount, FileHeader, FileExtension, LooksLikeExtensions], limit=20000)</code></p>
+<h4 id="show-files-that-look-like-executable">Show files that look like executable:</h4>
+<p><code>#event_simpleName=FileSignatureStatistics ForensicsCollectionIdentifier=* | LooksLikeExtensions= "exe,dll,com,cpl,drv,fon,mui,ocx,scr,sys,tlb" | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, ForensicsCollectionIdentifier, TotalCount, FileHeader, FileExtension, LooksLikeExtensions], limit=20000)</code></p>
+<hr>
+<h2 id="mal">Mal</h2>
+<hr>
+<h4 id="show-all-fields-for-malpaths">Show All Fields for MalPaths</h4>
+<p><code>#event_simpleName=MalPaths ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, ForensicsCollectionIdentifier, AppName, TargetFileName, FfcFileIdentifier, SHA256HashData, ContextImageFileName, ContextFileIdentifier, ContextSHA256HashData, IntegrityVulnerable, DebuggerVulnerable, MalType, CommandLine, TargetProcessId, TargetProcessName, ServiceDisplayNameRegistry, ServiceDisplayName], limit=20000)</code></p>
+<h4 id="show-dllinpath-maltype">Show DLLINPATH MalType</h4>
+<p><code>#event_simpleName=MalPaths ForensicsCollectionIdentifier=* MalType=DLLINPATH | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, ForensicsCollectionIdentifier, AppName, TargetFileName, FfcFileIdentifier, SHA256HashData, ContextImageFileName, ContextFileIdentifier, ContextSHA256HashData, IntegrityVulnerable, DebuggerVulnerable, MalType, CommandLine, TargetProcessId, TargetProcessName, ServiceDisplayNameRegistry, ServiceDisplayName], limit=20000)</code></p>
+<h4 id="show-dllsvchost-maltype">Show DLLSVCHOST MalType</h4>
+<p><code>#event_simpleName=MalPaths ForensicsCollectionIdentifier=* MalType = DLLSVCHOST | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, ForensicsCollectionIdentifier, AppName, TargetFileName, FfcFileIdentifier, SHA256HashData, ContextImageFileName, ContextFileIdentifier, ContextSHA256HashData, IntegrityVulnerable, DebuggerVulnerable, MalType, CommandLine, TargetProcessId, TargetProcessName, ServiceDisplayNameRegistry, ServiceDisplayName], limit=20000)</code></p>
+<h4 id="show-stickykey-maltype">Show STICKYKEY MalType</h4>
+<p><code>#event_simpleName=MalPaths ForensicsCollectionIdentifier=* MalType=STICKYKEY | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, ForensicsCollectionIdentifier, AppName, TargetFileName, FfcFileIdentifier, SHA256HashData, ContextImageFileName, ContextFileIdentifier, ContextSHA256HashData, IntegrityVulnerable, DebuggerVulnerable, MalType, CommandLine, TargetProcessId, TargetProcessName, ServiceDisplayNameRegistry, ServiceDisplayName], limit=20000)</code></p>
+<h4 id="show-integrity-vulnerable-stickykey">Show integrity vulnerable STICKYKEY</h4>
+<p><code>​​#event_simpleName=MalPaths ForensicsCollectionIdentifier=* MalType=STICKYKEY IntegrityVulnerable=1 | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, ForensicsCollectionIdentifier, AppName, TargetFileName, FfcFileIdentifier, SHA256HashData, ContextImageFileName, ContextFileIdentifier, ContextSHA256HashData, IntegrityVulnerable, DebuggerVulnerable, MalType, CommandLine, TargetProcessId, TargetProcessName, ServiceDisplayNameRegistry, ServiceDisplayName], limit=20000)</code></p>
+<hr>
+<h2 id="mft">MFT</h2>
+<hr>
+<h4 id="show-all-fields-for-mftbootsector">Show all fields for MftBootSector</h4>
+<p><code>#event_simpleName=MftBootSector ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, ForensicsCollectionIdentifier, NtfsSectorsPerCluster, NtfsSectorsPerTrack, NtfsVolumeTotalSectors, NtfsVolumeSerialNumer, NtfsClustersPerIndexBlock, MftFileRecordSize, MftIndexRecordSize, MftClusterBlockNumber, MftClusterMirrorBlockNumber], limit=20000)</code></p>
+<h4 id="show-all-fields-for-mftrecord">Show all Fields for MftRecord</h4>
+<p><code>#event_simpleName=MftRecord ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, ForensicsCollectionIdentifier, MftRecordId, MftSectorAddress, TargetFileName, MftFileInUse, MftFileAttributesFn, MftFileAttributesSi, FileIsDirectory, MftFileSize, MftValidFileSize], limit=20000)</code></p>
+<hr>
+<h2 id="network">Network</h2>
+<hr>
+<p>Network module is a lengthy section so it will be split into IPv4, IPv6, and DNS sections for ease of use</p>
+<h3 id="ipv4">IPv4</h3>
+<h4 id="show-all-fields-for-localipaddressip4">Show all fields for LocalIpAddressIP4</h4>
+<p><code>#event_simpleName=LocalIpAddressIP4 ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, AddressFamily, InterfaceAlias, IfType, InterfaceDescription, InterfaceIdentifier, InterfaceIndex, LocalAddressIP4, NetLuidIndex, NetworkInterfaceGuid, PhysicalAddress, PermanentPhysicalAddress, PhysicalAddressLength, aid, cid, ForensicsCollectionIdentifier, #event_simpleName, name], limit=20000)</code></p>
+<h4 id="show-all-fields-for-networklistenip4">Show all fields for NetworkListenIP4</h4>
+<p><code>#event_simpleName=NetworkListenIP4 ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, cid, ForensicsCollectionIdentifier, RawProcessId, RemoteAddressIP4, RemotePort, LocalAddressIP4, LocalPort, ConnectionDirection, ConnectionFlags, Protocol, InContext, FfcNetworkState], limit=20000)</code></p>
+<h4 id="show-all-fields-for-networkreceiveacceptip4">Show all fields for NetworkReceiveAcceptIP4</h4>
+<p><code>#event_simpleName=NetworkReceiveAcceptIP4 ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, cid, ForensicsCollectionIdentifier, RawProcessId, RemoteAddressIP4, RemotePort, LocalAddressIP4, LocalPort, ConnectionDirection, ConnectionFlags, Protocol, InContext, FfcNetworkState], limit=20000)</code></p>
+<h4 id="show-all-fields-for-networkconnectip4">Show all fields for NetworkConnectIP4</h4>
+<p><code>#event_simpleName=NetworkConnectIP4 ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, cid, ForensicsCollectionIdentifier, RawProcessId, RemoteAddressIP4, RemotePort, LocalAddressIP4, LocalPort, ConnectionDirection, ConnectionFlags, Protocol, InContext, FfcNetworkState], limit=20000)</code></p>
+<h4 id="show-all-fields-for-networkcloseip4">Show all fields for NetworkCloseIP4</h4>
+<p><code>#event_simpleName=NetworkCloseIP4 ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, cid, ForensicsCollectionIdentifier, RawProcessId, RemoteAddressIP4, RemotePort, LocalAddressIP4, LocalPort, ConnectionDirection, ConnectionFlags, Protocol, InContext, FfcNetworkState], limit=20000)</code></p>
+<h4 id="show-all-fields-for-routeip4">Show all fields for RouteIP4</h4>
+<p><code>#event_simpleName=RouteIP4 ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, ForensicsCollectionIdentifier, aid, Protocol, DefaultGatewayIP4, DefaultGatewayPhysicalAddress, RemoteAddressIP4, InterfaceAlias, InterfaceIndex, IpEntryFlags, RouteType, RouteAge, RouteMetric, RemoteAddressMaskIP4, NetLuidIndex], limit=20000)</code></p>
+<h3 id="ipv6">IPv6</h3>
+<h4 id="show-all-fields-for-localipaddressip6">Show all fields for LocalIpAddressIP6</h4>
+<p><code>#event_simpleName=LocalIpAddressIP6 ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, AddressFamily, InterfaceAlias, IfType, InterfaceDescription, InterfaceIdentifier, InterfaceIndex, LocalAddressIP6, NetLuidIndex, NetworkInterfaceGuid, PhysicalAddress, PermanentPhysicalAddress, PhysicalAddressLength, aid, cid, ForensicsCollectionIdentifier, #event_simpleName, name], limit=20000)</code></p>
+<h4 id="show-all-fields-for-networklistenip6">Show all fields for NetworkListenIP6</h4>
+<p><code>#event_simpleName=NetworkListenIP6 ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, cid, ForensicsCollectionIdentifier, RawProcessId, RemoteAddressIP6, RemotePort, LocalAddressIP6, LocalPort, ConnectionDirection, ConnectionFlags, Protocol, InContext, FfcNetworkState], limit=20000)</code></p>
+<h4 id="show-all-fields-for-networkreceiveacceptip6">Show all fields for NetworkReceiveAcceptIP6</h4>
+<p><code>#event_simpleName=NetworkReceiveAcceptIP6 ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, cid, ForensicsCollectionIdentifier, RawProcessId, RemoteAddressIP6, RemotePort, LocalAddressIP6, LocalPort, ConnectionDirection, ConnectionFlags, Protocol, InContext, FfcNetworkState], limit=20000)</code></p>
+<h4 id="show-all-fields-for-networkconnectip6">Show all fields for NetworkConnectIP6</h4>
+<p><code>#event_simpleName=NetworkConnectIP6 ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, cid, ForensicsCollectionIdentifier, RawProcessId, RemoteAddressIP6, RemotePort, LocalAddressIP6, LocalPort, ConnectionDirection, ConnectionFlags, Protocol, InContext, FfcNetworkState], limit=20000)</code></p>
+<h4 id="show-all-fields-for-networkcloseip6">Show all fields for NetworkCloseIP6</h4>
+<p><code>#event_simpleName=NetworkCloseIP6 ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, cid, ForensicsCollectionIdentifier, RawProcessId, RemoteAddressIP6, RemotePort, LocalAddressIP6, LocalPort, ConnectionDirection, ConnectionFlags, Protocol, InContext, FfcNetworkState], limit=20000)</code></p>
+<h4 id="show-all-fields-for-routeip6">Show all fields for RouteIP6</h4>
+<p><code>#event_simpleName=RouteIP6 ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, ForensicsCollectionIdentifier, aid, Protocol, DefaultGatewayIP6, DefaultGatewayPhysicalAddress, RemoteAddressIP6, InterfaceAlias, InterfaceIndex, IpEntryFlags, RouteType, RouteAge, RouteMetric, RemoteAddressMaskIP6, NetLuidIndex], limit=20000)</code></p>
+<h3 id="dns">DNS:</h3>
+<h4 id="show-all-fields-for-dnsserver">Show all fields for DnsServer</h4>
+<p><code>#event_simpleName=DnsServer ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, ForensicsCollectionIdentifier, aid, ServerIP4Address, ServerIP6Address], limit=20000)</code></p>
+<h4 id="show-all-fields-for-networkdnssuffix">Show all fields for NetworkDnsSuffix</h4>
+<p><code>#event_simpleName=NetworkDnsSuffix ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, ForensicsCollectionIdentifier, aid, DnsSuffix], limit=20000)</code></p>
+<h4 id="show-all-fields-for-dnscache">Show all fields for DnsCache</h4>
+<p><code>#event_simpleName=DnsCache ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, ForensicsCollectionIdentifier, aid, RequestType, DomainName, ResourceTtl, FirstIp4Record, IP4Records, FirstIP6Record, IP6Records, CNAMERecords], limit=20000)</code></p>
+<h3 id="arp">ARP:</h3>
+<h4 id="show-all-fields-for-arptableentry">Show all fields for ArpTableEntry</h4>
+<p><code>#event_simpleName=ArpTableEntry ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, ForensicsCollectionIdentifier, aid, InterfaceIndex, ArpIp4Address, ArpMacAddress, ArpType], limit=20000)</code></p>
+<h3 id="hosts-file">Hosts File:</h3>
+<h4 id="show-all-fields-for-networkhostsfileentry">Show all fields for NetworkHostsFileEntry</h4>
+<p><code>#event_simpleName=NetworkHostsFileEntry ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, ForensicsCollectionIdentifier, aid, DomainName, RemoteAddressIP4, RemoteAddressIP6], limit=20000)</code></p>
+<hr>
+<h2 id="pca">PCA</h2>
+<hr>
+<h4 id="show-all-fields-for-pcaapplaunchentry">Show all fields for PcaAppLaunchEntry</h4>
+<p><code>#event_simpleName=PcaAppLaunchEntry ForensicsCollectionIdentifier = * | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, ForensicsCollectionIdentifier, SourceFileName, Line, CommandLine, ImageFileName, FfcFileIdentifier], limit=20000)</code></p>
+<h4 id="show-all-fields-for-pcageneraldbentry">Show all fields for PcaGeneralDbEntry</h4>
+<p><code>#event_simpleName=PcaGeneralDbEntry ForensicsCollectionIdentifier = * | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, ForensicsCollectionIdentifier, Line, SourceFileName, RuntimeStatus, RuntimeExitMessage, CommandLine, ImageFileName, FfcFileIdentifier, FileVerion, Description, AppVendor, ProgramUUID], limit=20000)</code></p>
+<hr>
+<h2 id="peinfo">PEInfo</h2>
+<hr>
+<h4 id="show-all-fields-for-peheaderinfo">Show all fields for PeHeaderInfo</h4>
+<p><code>#event_simpleName= PeHeaderInfo | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, ForensicsCollectionIdentifier, aid, TargetFileName, FfcFileIdentifier, ModuleCharacteristics, ImageMachine, ImageNumberOfSections, ImageNumberOfSymbols, ImageSizeOfOptionalHeader, PeImageTimeStamp, FfcCollectionTag], limit=20000)</code></p>
+<h4 id="show-all-fields-for-peheaderoptionalinfo">Show all fields for PeHeaderOptionalInfo</h4>
+<p><code>#event_simpleName= PeHeaderOptionalInfo | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, ForensicsCollectionIdentifier, aid, TargetFileName, FfcFileIdentifier, ImageEntryPoint, ImageBaseOfCode, PeImageBaseOfData, ImageCheckSum, DllCharacteristics, ImageFileAlignment, ImageBaseAddress, ImageLoaderFlags, ImageVersion, LinkerVersion, ImageOsVersion, ImageSubsystemVersion, ImageSectionAlignment, ImageSizeOfCode, ImageSizeOfHeaders, HeapCommit, HeapReserve, ImageSize, ImageSizeOfInitializedData, StackCommit, StackReserve, ImageSizeOfUninitializedData, ImageSubsystem, ImageWin32Version, FfcCollectionTag], limit=20000)</code></p>
+<h4 id="show-all-fields-for-pesectioninfo">Show all fields for PeSectionInfo</h4>
+<p><code>#event_simpleName= PeSectionInfo | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, ForensicsCollectionIdentifier, aid, TargetFileName, FfcFileIdentifier, PeSectionName, PeSectionByteAlignment, PeSectionCharacteristics, PeSectionEntropy, FfcCollectionTag, PeSectionStartVirtAddress, PeSectionEndVirtAddress], limit=20000)</code></p>
+<hr>
+<h2 id="pipes">Pipes</h2>
+<hr>
+<h4 id="show-all-fields-for-namedpipe">Show all fields for NamedPipe</h4>
+<p><code>#event_simpleName=NamedPipe ForensicsCollectionIdentifier = * | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, ForensicsCollectionIdentifier, NamedPipeName, NamedPipeAttributes, NamedPipeSizeBytes], limit=20000)</code></p>
+<h4 id="stack-pipes-by-name">Stack pipes by name</h4>
+<p><code>#event_simpleName=NamedPipe ForensicsCollectionIdentifier = * | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | Groupby(NamedPipeName)</code></p>
+<hr>
+<h2 id="prefetch">Prefetch</h2>
+<hr>
+<h4 id="show-all-fields-for-prefetchfile">Show all fields for PrefetchFile</h4>
+<p><code>#event_simpleName=PrefetchFile ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, ForensicsCollectionIdentifier, PrefetchAccessedFile, PrefetchPath, ImageInternalName, PrefetchRunCount], limit=20000)</code></p>
+<p>Show runs of cmd.exe by AID if you’ve done several collections, or you can change the groupBy to ForensicsCollectionIdentifier if you’d rather sort that way:</p>
+<p><code>#event_simpleName=PrefetchFile ForensicsCollectionIdentifier=* ImageInternalName=CMD.EXE | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | groupBy([aid], function=collect([PrefetchAccessedFile, PrefetchPath, PrefetchRunCount]))</code></p>
+<hr>
+<h2 id="pslist">PSList</h2>
+<h4 id="show-all-fields-for-processrollup2">Show all fields for ProcessRollup2</h4>
+<p><code>#event_simpleName=ProcessRollup2 ForensicsCollectionIdentifier=* | ProcessStartTime := parseTimeStamp(field=ProcessStartTime, format=seconds)  | ProcessStartTime := formatTime(format="%F %T", field=ProcessStartTime) | table([ProcessStartTime, aid, ForensicsCollectionIdentifier, TargetFileName, FfcFileIdentifier, TargetProcessId, RawProcessId, ParentProcessId, SHA256HashData, SHA1HashData, MD5HashData, CommandLine, UserName, UserSid, UserSecurityDomain, WindowsProcessPriorityClass, SessionId, ProcessThreadInjectedStatus], limit=20000)</code></p>
+<hr>
+<h2 id="recentfiles">Recentfiles</h2>
+<hr>
+<p>Recentfiles is now wrapped into the Dirlist related events, FileInfo, FileTimestampMetadata and SignInfo, below are the same queries found there</p>
+<h4 id="show-all-fields-for-fileinfo-1">Show All Fields for FileInfo</h4>
+<p><code>#event_simpleName=FileInfo ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, ForensicsCollectionIdentifier, FfcFileIdentifier, TargetFileName, Size, UserName, MD5HashData, SHA1HashData, SHA256HashData, FileHeader, FileAttributes, UserSecurityDomain, TargetFileExtension, CompanyName, ImageInternalName, FileOwnerSid, UserSid, FileDescription, FileVersion, FileLegalCopyRight, CertificateExists, OriginalFileName, ProductName, ProductVersion], limit=20000)</code></p>
+<h4 id="show-all-fields-for-filetimestampmetadata-1">Show All Fields for FileTimestampMetadata</h4>
+<p><code>#event_simpleName=FileTimestampMetadata ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, ForensicsCollectionIdentifier, TargetFileName, FfcFileChangeType, FileAttributes, FfcFileIdentifier], limit=20000)</code></p>
+<h4 id="show-all-fields-for-signinfo-1">Show All Fields for SignInfo</h4>
+<p><code>#event_simpleName=SignInfo ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, ForensicsCollectionIdentifier, TargetFileName, FfcFileIdentifier, MD5HashData, SHA1HashData, SHA256HashData, SignInfoFlags, SignerInfoCount, SignerInfo1, SignerInfo2, SignerInfo3, SignerInfo4, CertificateType, CertificateComment, CertificateSigner, CertificateVerified, CertificateCheckResult], limit=20000)</code></p>
+<hr>
+<h2 id="recycle">Recycle</h2>
+<hr>
+<h4 id="show-all-fields-for-filedeleted">Show All Fields for FileDeleted</h4>
+<p><code>#event_simpleName=FileDeleted ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, ForensicsCollectionIdentifier, TargetFileName, SourceFileName, Size, UserSecurityDomain, UserName], limit=20000)</code></p>
+<hr>
+<h2 id="regdump">Regdump</h2>
+<hr>
+<h4 id="show-all-fields-for-reggenericinfo">Show All Fields for RegGenericInfo</h4>
+<p><code>#event_simpleName=RegGenericInfo ForensicsCollectionIdentifier=* | RegKeyLastWriteTime := parseTimeStamp(field=RegKeyLastWriteTime, format=seconds) | RegKeyLastWriteTime := formatTime("%F %T", field=RegKeyLastWriteTime) | table([ForensicsCollectionIdentifier, RegKeyLastWriteTime, RegKeyName, RegValueName, RegType, RegObjectName, RegStringValue, RegNumericValue, RegBinaryValue, TargetFileName], limit=20000)</code></p>
+<h4 id="count-service-dlls">Count service DLLs</h4>
+<p><code>#event_simpleName=RegGenericInfo ForensicsCollectionIdentifier=* RegKeyName=CurrentControlSet RegValueName=servicedll | groupBy(RegKeyName, function=collect(RegValueName))</code></p>
+<h4 id="accessibility-tools-startexe">Accessibility Tools StartExe</h4>
+<p><code>#event_simpleName=RegGenericInfo ForensicsCollectionIdentifier=* | RegObjectName = "\\Registry\\Machine\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Accessibility\\ATs\\" | RegKeyName = osk OR Narrator OR magnifierpane | RegValueName = StartExe | RegKeyLastWriteTime := formatTime("%Y-%m-%d %H:%M:%S") | table([ForensicsCollectionIdentifier, RegKeyLastWriteTime, RegKeyName, RegValueName, RegType, RegObjectName, RegStringValue, RegNumericValue, RegBinaryValue, TargetFileName], limit=20000)</code></p>
+<p>Note: You can remove the RegKeyName, and RegValueName pipes to see ALL accessibility reg, e.g:</p>
+<p><code>#event_simpleName=RegGenericInfo ForensicsCollectionIdentifier=* | RegObjectName = "\\Registry\\Machine\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Accessibility\\ATs\\" | RegKeyLastWriteTime := formatTime("%Y-%m-%d %H:%M:%S") | table([ForensicsCollectionIdentifier, RegKeyLastWriteTime, RegKeyName, RegValueName, RegType, RegObjectName, RegStringValue, RegNumericValue, RegBinaryValue, TargetFileName], limit=20000)</code></p>
+<p>This Alternatively you can take any RegKeyName and plug it in and get that specific tool, Raptor accepts OR, AND, NOT for arguments</p>
+<hr>
+<h2 id="regfile">Regfile</h2>
+<hr>
+<h4 id="show-all-fields-for-reggenericinfo-1">Show All Fields for RegGenericInfo</h4>
+<p><code>#event_simpleName=RegGenericInfo ForensicsCollectionIdentifier=* | RegKeyLastWriteTime := parseTimeStamp(field=RegKeyLastWriteTime, format=seconds) | RegKeyLastWriteTime := formatTime("%F %T", field=RegKeyLastWriteTime) | table([ForensicsCollectionIdentifier, RegKeyLastWriteTime, RegKeyName, RegValueName, RegType, RegObjectName, RegStringValue, RegNumericValue, RegBinaryValue, TargetFileName], limit=20000)</code></p>
+<hr>
+<h2 id="sdb">SDB</h2>
+<hr>
+<h4 id="show-all-fields-for-shimdbtag">Show all fields for ShimDbTag</h4>
+<p><code>#event_simpleName=ShimDbTag ForensicsCollectionIdentifier = * | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, ForensicsCollectionIdentifier, TargetFileName, FfcFileIdentifier, SdbTagLocation, SdbTagLocationId, SdbTagSize, SdbTagType, SdbTagValueString], limit=20000)</code></p>
+<hr>
+<h2 id="services">Services</h2>
+<hr>
+<h4 id="show-all-fields-for-servicestatusinfo">Show all fields for ServiceStatusInfo</h4>
+<p><code>#event_simpleName=ServicesStatusInfo ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, ForensicsCollectionIdentifier, ServiceDisplayName, ServiceType, ServiceStart, ServicePathUnquoted, ServiceCurrentState, ServiceStartType, ServiceTypeString, ServiceDisplayNameRegistry, ServiceDescription, ServiceRegLastWriteTime, ServiceObjectName, ServiceSid, ServiceIsWoW64, FfcServiceFlags, ErrorCode, TargetFileName, CommandLine, RawProcessId, FfcFileIdentifier], limit=20000)</code></p>
+<hr>
+<h2 id="shares">Shares</h2>
+<hr>
+<h4 id="show-all-fields-for-resourceshareinfo">Show all fields for ResourceShareInfo</h4>
+<p><code>#event_simpleName=ResourceShareInfo ForensicsCollectionIdentifier = * | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, ForensicsCollectionIdentifier, ShareName, ShareType, SharePermissions, ShareRemark, ShareCreatedFromCmdLine, ShareData], limit=20000)</code></p>
+<hr>
+<h2 id="shellbag">Shellbag</h2>
+<hr>
+<h4 id="show-all-fields-for-shellbaginfo">Show all fields for ShellBagInfo</h4>
+<p><code>#event_simpleName=ShellBagInfo ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, ForensicsCollectionIdentifier, BagMruPath, FullRegKeyPath, BagEntryDescription, TargetFileName, BagPathType, FileAttributes, Size, BagEntryFlags, MftRecordId, MftSequenceNumber, BagEntryComment, UserName, UserSecurityDomain], limit=20000)</code></p>
+<h4 id="show-all-fields-for-shellbagfiletimestampmetadata">Show all fields for ShellBagFileTimeStampMetadata</h4>
+<p><code>#event_simpleName=ShellBagFileTimeStampMetadata ForensicsCollectionIdentifier=* | time := ContextTimeStamp | time := formatTime("%Y-%m-%d %H:%M:%S", field=time) | table([time, aid, ForensicsCollectionIdentifier, TargetFileName, FfcFileIdentifier, FfcFileChangeType, FileAttributes, FullRegKeyPath, PosixFileType], limit=20000)</code></p>
+<hr>
+<h2 id="shim">Shim</h2>
+<hr>
+<h4 id="show-all-fields-for-regshimcache">Show all fields for RegShimCache</h4>
+<p><code>#event_simpleName=RegShimCache ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, ForensicsCollectionIdentifier, aid, FfcFileIdentifier, TargetFileName, RegConfigIndex, ModifyTime, UpdateTime, ExecFlag, RegControlsetId, ShimEntries, ShimMagicCode, ShimSizeInBytes], limit=20000)</code></p>
+<hr>
+<h2 id="startupinfo">StartupInfo</h2>
+<hr>
+<h4 id="show-all-fields-for-autorunprocessinfo">Show all fields for AutoRunProcessInfo</h4>
+<p><code>#event_simpleName=AutoRunProcessInfo ForensicsCollectionIdentifier = * | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | ParentProcessStartTime := parseTimeStamp(field=ParentProcessStartTime, format=seconds) | ParentProcessStartTime := formatTime("%F %T", field=ParentProcessStartTime) | table([time, aid, ForensicsCollectionIdentifier, TargetFileName, FfcFileIdentifier, FfcAutoRunType, ImageFileName, BundleId, CommandLineParameters, UserSid, UserName, UserSecurityDomain, StartupLogonNumber, TargetProcessId, ProcessCpuUsageMicroSec, ProcessDiskUsageBytes, ParentBaseFileName, ParentProcessId, ParentProcessStartTime, ProcessStartedInTraceSec], limit=20000)</code></p>
+<hr>
+<h2 id="srum">SRUM</h2>
+<hr>
+<h4 id="show-all-fields-for-sruapplicationresourceusage">Show all fields for SruApplicationResourceUsage</h4>
+<p><code>#event_simpleName=SruApplicationResourceUsage ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, ForensicsCollectionIdentifier, TargetFileName, FfcFileIdentifier, SrudbTableName, SrudbTableIdString, AppName, AppBackgroundBytesRead, AppBackgroundBytesWritten, AppBackgroundContextSwitches, AppBackgroundCycleTime, AppBackgroundNumberOfFlushes, AppBackgroundNumReadOperations, AppBackgroundNumWriteOperations, AppFaceTime, AppForegroundBytesRead, AppForegroundBytesWritten, AppForegroundContextSwitches, AppForegroundCycleTime, AppForegroundNumberOfFlushes, AppForegroundNumReadOperations, AppForegroundNumWriteOperations, UserSid], limit=20000)</code></p>
+<h4 id="show-all-fields-for-srunetworkdatausage">Show all fields for SruNetworkDataUsage</h4>
+<p><code>#event_simpleName=SruNetworkDataUsage ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, ForensicsCollectionIdentifier, TargetFileName, FfcFileIdentifier, SrudbTableName, SrudbTableIdString, AppName, NetworkBytesReceived, NetworkBytesSent, NetLuidIndex, NetworkProfileFlags, NetworkProfileIndex, UserSid], limit=20000)</code></p>
+<h4 id="show-all-fields-for-srunetworkconnectivityusage">Show all fields for SruNetworkConnectivityUsage</h4>
+<p><code>#event_simpleName=SruApplicationTimelineProvider ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, ForensicsCollectionIdentifier, TargetFileName, FfcFileIdentifier, SrudbTableName, SrudbTableIdString, AppName, AppConnectedTimeString, NetLuidIndex, NetworkProfileFlags, NetworkProfileIndex, UserSid, SrudbEntryCreationTimeStamp], limit=20000)</code></p>
+<h4 id="show-all-fields-for-sruapplicationtimelineprovider">Show all fields for SruApplicationTimelineProvider</h4>
+<p><code>#event_simpleName=SruApplicationTimelineProvider ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, ForensicsCollectionIdentifier, TargetFileName, FfcFileIdentifier, SrudbTableName, SrudbTableIdString, AppName, AppAudioInSec, AppAudioInTimeline, AppAudioOutSec, AppAudioOutTimeline, AppCpuTimeline, AppDiskRaw, AppDiskTimeline, AppDisplayRequiredSec, AppDisplayRequiredTimeline, AppDurationMilliSec, AppEndTime, AppFlags, AppInFocusSec, AppInFocusTimeline, AppKeyboardInputSec, AppKeyboardInputTimeline, AppMouseInputSec, AppMBBBytesRaw, AppMBBTailRaw, AppMBBTimeline, AppNetworkBytesRaw, AppNetworkTailRaw, AppNetworkTimeline, AppUserInputSec, AppUserInputTimeline, AppTimelineEnd, UserSid], limit=20000)</code></p>
+<hr>
+<h2 id="superfetch">Superfetch</h2>
+<hr>
+<h4 id="show-all-fields-for-superfetchappinfo">Show all fields for SuperfetchAppInfo:</h4>
+<p><code>#event_simpleName=SuperfetchAppInfo ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, ForensicsCollectionIdentifier, ImageFileName, SuperfetchAccessedFile, SuperfetchAppLaunchCount, SuperfetchAppForegroundCount], limit=20000)</code></p>
+<h4 id="show-all-fields-for-superfetchappschedule">Show all fields for SuperfetchAppSchedule:</h4>
+<p><code>#event_simpleName=SuperfetchAppSchedule ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, ForensicsCollectionIdentifier, ImageFileName, AppScheduleString], limit=20000)</code></p>
+<hr>
+<h2 id="syscache">SysCache</h2>
+<hr>
+<h4 id="show-all-fields-for-syscacheentry">Show all fields for SyscacheEntry</h4>
+<p><code>#event_simpleName=SyscacheEntry ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, ForensicsCollectionIdentifier, TargetFileName, FfcFileIdentifier, SyscacheFileInUse, MftRecordId, MftSequenceNumber, ProgramUUID, SHA1HashData, USN, UsnJournalId], limit=20000)</code></p>
+<hr>
+<h2 id="tasks">Tasks</h2>
+<hr>
+<h4 id="show-all-fields-for-scheduledtaskinfo">Show all fields for ScheduledTaskInfo</h4>
+<p><code>#event_simpleName=ScheduledTaskInfo ForensicsCollectionIdentifier=* | TaskSchedulerRegisterDate := parseTimeStamp(field=TaskSchedulerRegisterDate, format=seconds) | TaskSchedulerRegisterDate := formatTime("%F %T", field=TaskSchedulerRegisterDate) | table([TaskSchedulerRegisterDate, aid, ForensicsCollectionIdentifier, TaskApiType, TaskSchedulerAllowDemandStart, TaskSchedulerAllowHardTerminate, TaskExecArguments, TaskAuthor, TaskSchedulerUserContext, TaskSchedulerTaskData, TaskSchedulerDeleteExpiredTaskAfter, Description, TaskSchedulerDisallowStartIfOnBatteries, TaskDisplayName, TaskDocumentation, TaskEnabled, TaskSchedulerExecId, ImageFileName, TaskSchedulerActionType, TaskSchedulerExecutionTimeLimit, TaskSchedulerLastTaskResult, TaskSchedulerGroupId, TaskSchedulerPrincipalType, TaskSchedulerHidden, TaskSchedulerLogonType, TaskName, TaskSchedulerNumberOfMissedRuns, TaskSchedulerPath, TaskSchedulerRestartCount, TaskSchedulerRestartInterval, TaskSchedulerRunLevel, TaskSchedulerRunOnlyIfIdle, TaskSchedulerRunOnlyIfNetworkAvailable, TaskSchedulerStartWhenAvailable, TaskSchedulerTaskState, TaskSchedulerStopIfGoingOnBatteries, TaskSchedulerTaskSource, URI, UserName, TaskSchedulerTaskVersion, TaskSchedulerWakeToRun, TaskPriority, TaskWorkingDirectory], limit=20000)</code></p>
+<hr>
+<h2 id="ual">UAL</h2>
+<hr>
+<h4 id="show-all-fields-for-useraccesslogentry">Show all fields for UserAccessLogEntry</h4>
+<p><code>#event_simpleName=UserAccessLogEntry ForensicsCollectionIdentifier = * | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, ForensicsCollectionIdentifier, aid, SourceAccountUserName, UalServerRoleGuid, UalServerRoleName, UalTimeType, SourceEndpointAddressIP4, SourceEndpointAddressIP6, UalTotalAccesses, TargetFileName, FfcFileIdentifier, UalClientName], limit=20000)</code></p>
+<hr>
+<h2 id="userassist">UserAssist</h2>
+<hr>
+<h4 id="show-all-fields-for-userassistapplaunchinfo">Show All Fields for UserAssistAppLaunchInfo</h4>
+<p><code>#event_simpleName=UserAssistAppLaunchInfo ForensicsCollectionIdentifier=* | UserAssistLastRunTimeStamp := parseTimeStamp(field=UserAssistLastRunTimeStamp, format=seconds) | UserAssistLastRunTimeStamp := formatTime("%F %T", field=UserAssistLastRunTimeStamp) | table([UserAssistLastRunTimeStamp, aid, ForensicsCollectionIdentifier, UserName, UserSecurityDomain, UserAssistMenuItem, UserAssistMenuFolder, UserAssistRegistryId, SessionId, UserAssistLaunchCount], limit=20000)</code></p>
+<hr>
+<h2 id="usb">USB</h2>
+<hr>
+<h4 id="show-all-fields-for-usbdeviceinfo">Show all fields for UsbDeviceInfo</h4>
+<p><code>#event_simpleName=UsbDeviceInfo ForensicsCollectionIdentifier = * | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | DeviceLastWriteTimeStamp := formatTime("%Y-%m-%d %H:%M:%S") | table([time, aid, ForensicsCollectionIdentifier, DeviceClassString, DeviceManufacturer, DeviceProduct, DevicePropertyPhysicalDeviceObjectName, VolumeDriveLetter, DevicePropertyFriendlyName, DeviceLastWriteTimeStamp, DeviceService, DeviceServiceDescription, DeviceHardwareVersion, DeviceTypeString, VolumeDeviceVendor], limit=20000)</code></p>
+<hr>
+<h2 id="usnjournal">USNJournal</h2>
+<hr>
+<h4 id="show-all-fields-for-usnrecord">Show All Fields for USNRecord</h4>
+<p><code>#event_simpleName=USNRecord ForensicsCollectionIdentifier = * | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, ForensicsCollectionIdentifier, USN, USNChangeReasons, FileAttributes, FileName, TargetFileName, FilePath, FileReferenceNumber, ParentFileReferenceNumber], limit=20000)</code></p>
+<hr>
+<h2 id="users">Users</h2>
+<hr>
+<h4 id="show-all-fields-for-useridentity">Show All Fields for UserIdentity</h4>
+<p><code>#event_simpleName=UserIdentity ForensicsCollectionIdentifier=* | LastLogonTime := parseTimeStamp(field=LastLogonTime, format=seconds) | LastLogonTime := formatTime("%F %T", field=LastLogonTime) | PasswordLastSet := parseTimeStamp(field=PasswordLastSet, format=seconds) | PasswordLastSet := formatTime("%F %T", field=PasswordLastSet) | table([aid, ForensicsCollectionIdentifier, LogonDomain, UserName, UserSystemComment, UserComment, LastLogonTime, AccountExpirationTime, AccountNeverExpires, PasswordLastSet, UserIsEnabled, UserIsAdmin, UserIsGuest, RemoteAccount, LogonCount, FailedLogonCount, UserSid, UserSidType, UserSidInfo, UserProfile, PrimaryDisplayName], limit=20000))</code></p>
+<h4 id="show-all-fields-for-useraccountdeleted">Show all fields for UserAccountDeleted</h4>
+<p><code>#event_simpleName=UserAccountDeleted ForensicsCollectionIdentifier=* | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, ForensicsCollectionIdentifier, UserName, UID, UserRealName])</code></p>
+<h4 id="list-of-users-by-count">List of Users by Count</h4>
+<p><code>#event_simpleName=UserIdentity ForensicsCollectionIdentifier=* | groupBy(UserName) | sort(_count)</code></p>
+<h4 id="show-guest-users-who-have-been-added-to-the-local-administrators-group">Show Guest users who have been added to the local administrators group</h4>
+<p><code>#event_simpleName=UserIdentity ForensicsCollectionIdentifier=* UserIsGuest=1 UserIsAdmin=1 | LastLogonTime := parseTimeStamp(field=LastLogonTime, format=seconds) | LastLogonTime := formatTime("%F %T", field=LastLogonTime) | PasswordLastSet := parseTimeStamp(field=PasswordLastSet, format=seconds) | PasswordLastSet := formatTime("%F %T", field=PasswordLastSet) | table([aid, ForensicsCollectionIdentifier, UserName, LastLogonTime, AccountExpirationTime, AccountNeverExpires, PasswordLastSet, UserIsEnabled, UserIsAdmin, LogonCount, FailedLogonCount], limit=20000)</code></p>
+<h4 id="sort-user-logins-by-most-recent">Sort user logins by most recent</h4>
+<p><code>#event_simpleName=UserIdentity ForensicsCollectionIdentifier=* | LastLogonTime := parseTimeStamp(field=LastLogonTime, format=seconds) | LastLogonTime := formatTime("%F %T", field=LastLogonTime) | table([aid, ForensicsCollectionIdentifier, UserName, UserSystemComment, UserComment, LastLogonTime, UserIsEnabled, UserIsAdmin, UserIsGuest, RemoteAccount, LogonCount, FailedLogonCount, UserSid, UserSidType, UserSidInfo, UserProfile, PrimaryDisplayName], limit=20000) | sort(LastLogonTime, order=asc)</code></p>
+<hr>
+<h2 id="webshell">Webshell</h2>
+<hr>
+<h4 id="show-all-fields-for-webshelldetected">Show all fields for WebShellDetected</h4>
+<p><code>#event_simpleName=WebShellDetected ForensicsCollectionIdentifier = * | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, ForensicsCollectionIdentifier, FfcFileIdentifier, TargetFileName, FfcWebShellProbability, FfcPatternsTotalScore, FfcPatternsTotalHits, FfcPatternWithMostHits, ForensicsText], limit=20000)</code></p>
+<hr>
+<h2 id="wmi">WMI</h2>
+<hr>
+<h4 id="show-all-fields-for-wmiquery">Show all fields for WmiQuery</h4>
+<p><code>#event_simpleName=WmiQuery #ForensicsCollectionIdentifier = * | ContextTimeStamp := parseTimeStamp(field=ContextTimeStamp, format=seconds) | time := formatTime("%F %T", field=ContextTimeStamp) | table([time, aid, ForensicsCollectionIdentifier, WmiQuery, WmiNamespaceName, WmiQueryProperties, WmiQueryResult, WmiQueryStatus], limit=20000)</code></p>
+<hr>
+<h3 id="searching-tips">Searching Tips</h3>
+<ul>
+<li>
+<p>When searching it is recommended to use a ForensicsCollectionIdentifier, or AID to help reduce the search time.  Falcon Forensics can create many events which can take a long time to parse through, by using an Collection ID or AID it can reduce this time.  Of course if you are searching environment wide this does not apply, for example if you’re looking for a specific file you may want to use the FileInfo event.</p>
+</li>
+<li>
+<p>A note on FfcFileIdentifier these are only going to be useful within the specific collection as it uses the filesystems UUID and the files inode value, because of this the FfcFileIdentifier will be different across many machines.  Recommended to use this Identifier to tie events together from a single collection as many events have this field versus something like the SHA256 hash.</p>
+</li>
+<li>
+<p>Joins can be rather resource intensive so the best way to do them is to limit the amount of data by using a ForensicsCollectionIdentifier, or AID to reduce the amount of searching.  You can do a join without these, just be aware it may take more time to perform the searches and may be limited.  However if you’re searching for a commonality in your environment you can use any filtering criteria.  Do note that using something like FfcFileIdentifier to find across your environment won’t work as these are created unique to the system.  You can use joins in any searches that have common fields.</p>
+</li>
+<li>
+<p>Raptor allows for many functions that are similar to Splunk but are formatted differently, you’ll see through the sheet that there are many “groupBy” statements, these are some of the best way to group values together.  Say you are looking for a specific hash you would group by the SHA256HashData while collecting other important fields, this will group all of the resultant data into an easy to read table. \</p>
+</li>
+<li>
+<p>You can increase the limit in the queries, default is 200, they’ve been expanded to 20,000 for the searches above, but this can go higher if needed.</p>
+</li>
+<li>
+<p>Example on case sensitivity in searching:</p>
+<pre><code>  HostName=Test
+
+  Will only grab hosts named “Test” 
+
+  HostName=/test/i
+
+  Will match test, Test, TeSt, or any combination of these
+</code></pre>
+</li>
+</ul>
+
+            
+            
+        
+        </body></html>

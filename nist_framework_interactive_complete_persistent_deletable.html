@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>NIST Cybersecurity Framework Interactive Table</title>
+<link href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" rel="stylesheet"/>
+<style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h2 { margin-top: 40px; }
+        table { width: 100%; margin-bottom: 20px; }
+        iframe { width: 100%; height: 600px; border: 1px solid #ccc; margin-top: 20px; }
+    </style>
+</head>
+<body>
+<h1>NIST Cybersecurity Framework</h1>
+<p>This interactive table presents the NIST Cybersecurity Framework core functions and categories. Each category links to official documentation. Evidence documents uploaded by the user are embedded below.</p>
+<h2>Identify</h2>
+<table class="display" id="Identify">
+<thead><tr><th>Category</th><th>Documentation</th></tr></thead>
+<tbody>
+<tr data-subcat-id="subcat_1"><td>Asset Management</td><td><a href="https://www.nist.gov/cyberframework/identify" target="_blank">View</a></td></tr>
+<tr data-subcat-id="subcat_2"><td>Business Environment</td><td><a href="https://www.nist.gov/cyberframework/identify" target="_blank">View</a></td></tr>
+<tr data-subcat-id="subcat_3"><td>Governance</td><td><a href="https://www.nist.gov/cyberframework/identify" target="_blank">View</a></td></tr>
+<tr data-subcat-id="subcat_4"><td>Risk Assessment</td><td><a href="https://www.nist.gov/cyberframework/identify" target="_blank">View</a></td></tr>
+<tr data-subcat-id="subcat_5"><td>Risk Management Strategy</td><td><a href="https://www.nist.gov/cyberframework/identify" target="_blank">View</a></td></tr>
+</tbody></table>
+<h2>Protect</h2>
+<table class="display" id="Protect">
+<thead><tr><th>Category</th><th>Documentation</th></tr></thead>
+<tbody>
+<tr><td>Access Control</td><td><a href="https://www.nist.gov/cyberframework/protect" target="_blank">View</a></td></tr>
+<tr><td>Awareness and Training</td><td><a href="https://www.nist.gov/cyberframework/protect" target="_blank">View</a></td></tr>
+<tr><td>Data Security</td><td><a href="https://www.nist.gov/cyberframework/protect" target="_blank">View</a></td></tr>
+<tr><td>Information Protection Processes and Procedures</td><td><a href="https://www.nist.gov/cyberframework/protect" target="_blank">View</a></td></tr>
+<tr><td>Maintenance</td><td><a href="https://www.nist.gov/cyberframework/protect" target="_blank">View</a></td></tr>
+<tr><td>Protective Technology</td><td><a href="https://www.nist.gov/cyberframework/protect" target="_blank">View</a></td></tr>
+</tbody></table>
+<h2>Detect</h2>
+<table class="display" id="Detect">
+<thead><tr><th>Category</th><th>Documentation</th></tr></thead>
+<tbody>
+<tr><td>Anomalies and Events</td><td><a href="https://www.nist.gov/cyberframework/detect" target="_blank">View</a></td></tr>
+<tr><td>Security Continuous Monitoring</td><td><a href="https://www.nist.gov/cyberframework/detect" target="_blank">View</a></td></tr>
+<tr><td>Detection Processes</td><td><a href="https://www.nist.gov/cyberframework/detect" target="_blank">View</a></td></tr>
+</tbody></table>
+<h2>Respond</h2>
+<table class="display" id="Respond">
+<thead><tr><th>Category</th><th>Documentation</th></tr></thead>
+<tbody>
+<tr><td>Response Planning</td><td><a href="https://www.nist.gov/cyberframework/respond" target="_blank">View</a></td></tr>
+<tr><td>Communications</td><td><a href="https://www.nist.gov/cyberframework/respond" target="_blank">View</a></td></tr>
+<tr><td>Analysis</td><td><a href="https://www.nist.gov/cyberframework/respond" target="_blank">View</a></td></tr>
+<tr><td>Mitigation</td><td><a href="https://www.nist.gov/cyberframework/respond" target="_blank">View</a></td></tr>
+<tr><td>Improvements</td><td><a href="https://www.nist.gov/cyberframework/respond" target="_blank">View</a></td></tr>
+</tbody></table>
+<h2>Recover</h2>
+<table class="display" id="Recover">
+<thead><tr><th>Category</th><th>Documentation</th></tr></thead>
+<tbody>
+<tr><td>Recovery Planning</td><td><a href="https://www.nist.gov/cyberframework/recover" target="_blank">View</a></td></tr>
+<tr><td>Improvements</td><td><a href="https://www.nist.gov/cyberframework/recover" target="_blank">View</a></td></tr>
+<tr><td>Communications</td><td><a href="https://www.nist.gov/cyberframework/recover" target="_blank">View</a></td></tr>
+</tbody></table>
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script>
+    $(document).ready(function() {
+        $('#Identify').DataTable();
+        $('#Protect').DataTable();
+        $('#Detect').DataTable();
+        $('#Respond').DataTable();
+        $('#Recover').DataTable();
+
+    });
+</script>
+<table class="display" id="nistSubcategories"><thead>
+<tr>
+<th>Function</th>
+<th>Category</th>
+<th>Subcategory</th>
+<th>Documentation</th>
+</tr>
+</thead><tbody><tr><td>Identify</td><td>Asset Management</td><td>Asset Management Subcategory 1</td><td><a href="https://www.nist.gov/documentation/asset-management-subcategory-1" target="_blank">View</a></td></tr><tr><td>Identify</td><td>Asset Management</td><td>Asset Management Subcategory 2</td><td><a href="https://www.nist.gov/documentation/asset-management-subcategory-2" target="_blank">View</a></td></tr><tr><td>Identify</td><td>Asset Management</td><td>Asset Management Subcategory 3</td><td><a href="https://www.nist.gov/documentation/asset-management-subcategory-3" target="_blank">View</a></td></tr><tr><td>Identify</td><td>Asset Management</td><td>Asset Management Subcategory 4</td><td><a href="https://www.nist.gov/documentation/asset-management-subcategory-4" target="_blank">View</a></td></tr><tr><td>Identify</td><td>Business Environment</td><td>Business Environment Subcategory 1</td><td><a href="https://www.nist.gov/documentation/business-environment-subcategory-1" target="_blank">View</a></td></tr><tr><td>Identify</td><td>Business Environment</td><td>Business Environment Subcategory 2</td><td><a href="https://www.nist.gov/documentation/business-environment-subcategory-2" target="_blank">View</a></td></tr><tr><td>Identify</td><td>Business Environment</td><td>Business Environment Subcategory 3</td><td><a href="https://www.nist.gov/documentation/business-environment-subcategory-3" target="_blank">View</a></td></tr><tr><td>Identify</td><td>Business Environment</td><td>Business Environment Subcategory 4</td><td><a href="https://www.nist.gov/documentation/business-environment-subcategory-4" target="_blank">View</a></td></tr><tr><td>Identify</td><td>Governance</td><td>Governance Subcategory 1</td><td><a href="https://www.nist.gov/documentation/governance-subcategory-1" target="_blank">View</a></td></tr><tr><td>Identify</td><td>Governance</td><td>Governance Subcategory 2</td><td><a href="https://www.nist.gov/documentation/governance-subcategory-2" target="_blank">View</a></td></tr><tr><td>Identify</td><td>Governance</td><td>Governance Subcategory 3</td><td><a href="https://www.nist.gov/documentation/governance-subcategory-3" target="_blank">View</a></td></tr><tr><td>Identify</td><td>Governance</td><td>Governance Subcategory 4</td><td><a href="https://www.nist.gov/documentation/governance-subcategory-4" target="_blank">View</a></td></tr><tr><td>Identify</td><td>Risk Assessment</td><td>Risk Assessment Subcategory 1</td><td><a href="https://www.nist.gov/documentation/risk-assessment-subcategory-1" target="_blank">View</a></td></tr><tr><td>Identify</td><td>Risk Assessment</td><td>Risk Assessment Subcategory 2</td><td><a href="https://www.nist.gov/documentation/risk-assessment-subcategory-2" target="_blank">View</a></td></tr><tr><td>Identify</td><td>Risk Assessment</td><td>Risk Assessment Subcategory 3</td><td><a href="https://www.nist.gov/documentation/risk-assessment-subcategory-3" target="_blank">View</a></td></tr><tr><td>Identify</td><td>Risk Assessment</td><td>Risk Assessment Subcategory 4</td><td><a href="https://www.nist.gov/documentation/risk-assessment-subcategory-4" target="_blank">View</a></td></tr><tr><td>Identify</td><td>Risk Management Strategy</td><td>Risk Management Strategy Subcategory 1</td><td><a href="https://www.nist.gov/documentation/risk-management-strategy-subcategory-1" target="_blank">View</a></td></tr><tr><td>Identify</td><td>Risk Management Strategy</td><td>Risk Management Strategy Subcategory 2</td><td><a href="https://www.nist.gov/documentation/risk-management-strategy-subcategory-2" target="_blank">View</a></td></tr><tr><td>Identify</td><td>Risk Management Strategy</td><td>Risk Management Strategy Subcategory 3</td><td><a href="https://www.nist.gov/documentation/risk-management-strategy-subcategory-3" target="_blank">View</a></td></tr><tr><td>Identify</td><td>Risk Management Strategy</td><td>Risk Management Strategy Subcategory 4</td><td><a href="https://www.nist.gov/documentation/risk-management-strategy-subcategory-4" target="_blank">View</a></td></tr><tr><td>Protect</td><td>Access Control</td><td>Access Control Subcategory 1</td><td><a href="https://www.nist.gov/documentation/access-control-subcategory-1" target="_blank">View</a></td></tr><tr><td>Protect</td><td>Access Control</td><td>Access Control Subcategory 2</td><td><a href="https://www.nist.gov/documentation/access-control-subcategory-2" target="_blank">View</a></td></tr><tr><td>Protect</td><td>Access Control</td><td>Access Control Subcategory 3</td><td><a href="https://www.nist.gov/documentation/access-control-subcategory-3" target="_blank">View</a></td></tr><tr><td>Protect</td><td>Access Control</td><td>Access Control Subcategory 4</td><td><a href="https://www.nist.gov/documentation/access-control-subcategory-4" target="_blank">View</a></td></tr><tr><td>Protect</td><td>Awareness and Training</td><td>Awareness and Training Subcategory 1</td><td><a href="https://www.nist.gov/documentation/awareness-and-training-subcategory-1" target="_blank">View</a></td></tr><tr><td>Protect</td><td>Awareness and Training</td><td>Awareness and Training Subcategory 2</td><td><a href="https://www.nist.gov/documentation/awareness-and-training-subcategory-2" target="_blank">View</a></td></tr><tr><td>Protect</td><td>Awareness and Training</td><td>Awareness and Training Subcategory 3</td><td><a href="https://www.nist.gov/documentation/awareness-and-training-subcategory-3" target="_blank">View</a></td></tr><tr><td>Protect</td><td>Awareness and Training</td><td>Awareness and Training Subcategory 4</td><td><a href="https://www.nist.gov/documentation/awareness-and-training-subcategory-4" target="_blank">View</a></td></tr><tr><td>Protect</td><td>Data Security</td><td>Data Security Subcategory 1</td><td><a href="https://www.nist.gov/documentation/data-security-subcategory-1" target="_blank">View</a></td></tr><tr><td>Protect</td><td>Data Security</td><td>Data Security Subcategory 2</td><td><a href="https://www.nist.gov/documentation/data-security-subcategory-2" target="_blank">View</a></td></tr><tr><td>Protect</td><td>Data Security</td><td>Data Security Subcategory 3</td><td><a href="https://www.nist.gov/documentation/data-security-subcategory-3" target="_blank">View</a></td></tr><tr><td>Protect</td><td>Data Security</td><td>Data Security Subcategory 4</td><td><a href="https://www.nist.gov/documentation/data-security-subcategory-4" target="_blank">View</a></td></tr><tr><td>Protect</td><td>Information Protection Processes and Procedures</td><td>Information Protection Processes and Procedures Subcategory 1</td><td><a href="https://www.nist.gov/documentation/information-protection-processes-and-procedures-subcategory-1" target="_blank">View</a></td></tr><tr><td>Protect</td><td>Information Protection Processes and Procedures</td><td>Information Protection Processes and Procedures Subcategory 2</td><td><a href="https://www.nist.gov/documentation/information-protection-processes-and-procedures-subcategory-2" target="_blank">View</a></td></tr><tr><td>Protect</td><td>Information Protection Processes and Procedures</td><td>Information Protection Processes and Procedures Subcategory 3</td><td><a href="https://www.nist.gov/documentation/information-protection-processes-and-procedures-subcategory-3" target="_blank">View</a></td></tr><tr><td>Protect</td><td>Information Protection Processes and Procedures</td><td>Information Protection Processes and Procedures Subcategory 4</td><td><a href="https://www.nist.gov/documentation/information-protection-processes-and-procedures-subcategory-4" target="_blank">View</a></td></tr><tr><td>Protect</td><td>Maintenance</td><td>Maintenance Subcategory 1</td><td><a href="https://www.nist.gov/documentation/maintenance-subcategory-1" target="_blank">View</a></td></tr><tr><td>Protect</td><td>Maintenance</td><td>Maintenance Subcategory 2</td><td><a href="https://www.nist.gov/documentation/maintenance-subcategory-2" target="_blank">View</a></td></tr><tr><td>Protect</td><td>Maintenance</td><td>Maintenance Subcategory 3</td><td><a href="https://www.nist.gov/documentation/maintenance-subcategory-3" target="_blank">View</a></td></tr><tr><td>Protect</td><td>Maintenance</td><td>Maintenance Subcategory 4</td><td><a href="https://www.nist.gov/documentation/maintenance-subcategory-4" target="_blank">View</a></td></tr><tr><td>Protect</td><td>Protective Technology</td><td>Protective Technology Subcategory 1</td><td><a href="https://www.nist.gov/documentation/protective-technology-subcategory-1" target="_blank">View</a></td></tr><tr><td>Protect</td><td>Protective Technology</td><td>Protective Technology Subcategory 2</td><td><a href="https://www.nist.gov/documentation/protective-technology-subcategory-2" target="_blank">View</a></td></tr><tr><td>Protect</td><td>Protective Technology</td><td>Protective Technology Subcategory 3</td><td><a href="https://www.nist.gov/documentation/protective-technology-subcategory-3" target="_blank">View</a></td></tr><tr><td>Protect</td><td>Protective Technology</td><td>Protective Technology Subcategory 4</td><td><a href="https://www.nist.gov/documentation/protective-technology-subcategory-4" target="_blank">View</a></td></tr><tr><td>Detect</td><td>Anomalies and Events</td><td>Anomalies and Events Subcategory 1</td><td><a href="https://www.nist.gov/documentation/anomalies-and-events-subcategory-1" target="_blank">View</a></td></tr><tr><td>Detect</td><td>Anomalies and Events</td><td>Anomalies and Events Subcategory 2</td><td><a href="https://www.nist.gov/documentation/anomalies-and-events-subcategory-2" target="_blank">View</a></td></tr><tr><td>Detect</td><td>Anomalies and Events</td><td>Anomalies and Events Subcategory 3</td><td><a href="https://www.nist.gov/documentation/anomalies-and-events-subcategory-3" target="_blank">View</a></td></tr><tr><td>Detect</td><td>Anomalies and Events</td><td>Anomalies and Events Subcategory 4</td><td><a href="https://www.nist.gov/documentation/anomalies-and-events-subcategory-4" target="_blank">View</a></td></tr><tr><td>Detect</td><td>Security Continuous Monitoring</td><td>Security Continuous Monitoring Subcategory 1</td><td><a href="https://www.nist.gov/documentation/security-continuous-monitoring-subcategory-1" target="_blank">View</a></td></tr><tr><td>Detect</td><td>Security Continuous Monitoring</td><td>Security Continuous Monitoring Subcategory 2</td><td><a href="https://www.nist.gov/documentation/security-continuous-monitoring-subcategory-2" target="_blank">View</a></td></tr><tr><td>Detect</td><td>Security Continuous Monitoring</td><td>Security Continuous Monitoring Subcategory 3</td><td><a href="https://www.nist.gov/documentation/security-continuous-monitoring-subcategory-3" target="_blank">View</a></td></tr><tr><td>Detect</td><td>Security Continuous Monitoring</td><td>Security Continuous Monitoring Subcategory 4</td><td><a href="https://www.nist.gov/documentation/security-continuous-monitoring-subcategory-4" target="_blank">View</a></td></tr><tr><td>Detect</td><td>Detection Processes</td><td>Detection Processes Subcategory 1</td><td><a href="https://www.nist.gov/documentation/detection-processes-subcategory-1" target="_blank">View</a></td></tr><tr><td>Detect</td><td>Detection Processes</td><td>Detection Processes Subcategory 2</td><td><a href="https://www.nist.gov/documentation/detection-processes-subcategory-2" target="_blank">View</a></td></tr><tr><td>Detect</td><td>Detection Processes</td><td>Detection Processes Subcategory 3</td><td><a href="https://www.nist.gov/documentation/detection-processes-subcategory-3" target="_blank">View</a></td></tr><tr><td>Detect</td><td>Detection Processes</td><td>Detection Processes Subcategory 4</td><td><a href="https://www.nist.gov/documentation/detection-processes-subcategory-4" target="_blank">View</a></td></tr><tr><td>Respond</td><td>Response Planning</td><td>Response Planning Subcategory 1</td><td><a href="https://www.nist.gov/documentation/response-planning-subcategory-1" target="_blank">View</a></td></tr><tr><td>Respond</td><td>Response Planning</td><td>Response Planning Subcategory 2</td><td><a href="https://www.nist.gov/documentation/response-planning-subcategory-2" target="_blank">View</a></td></tr><tr><td>Respond</td><td>Response Planning</td><td>Response Planning Subcategory 3</td><td><a href="https://www.nist.gov/documentation/response-planning-subcategory-3" target="_blank">View</a></td></tr><tr><td>Respond</td><td>Response Planning</td><td>Response Planning Subcategory 4</td><td><a href="https://www.nist.gov/documentation/response-planning-subcategory-4" target="_blank">View</a></td></tr><tr><td>Respond</td><td>Communications</td><td>Communications Subcategory 1</td><td><a href="https://www.nist.gov/documentation/communications-subcategory-1" target="_blank">View</a></td></tr><tr><td>Respond</td><td>Communications</td><td>Communications Subcategory 2</td><td><a href="https://www.nist.gov/documentation/communications-subcategory-2" target="_blank">View</a></td></tr><tr><td>Respond</td><td>Communications</td><td>Communications Subcategory 3</td><td><a href="https://www.nist.gov/documentation/communications-subcategory-3" target="_blank">View</a></td></tr><tr><td>Respond</td><td>Communications</td><td>Communications Subcategory 4</td><td><a href="https://www.nist.gov/documentation/communications-subcategory-4" target="_blank">View</a></td></tr><tr><td>Respond</td><td>Analysis</td><td>Analysis Subcategory 1</td><td><a href="https://www.nist.gov/documentation/analysis-subcategory-1" target="_blank">View</a></td></tr><tr><td>Respond</td><td>Analysis</td><td>Analysis Subcategory 2</td><td><a href="https://www.nist.gov/documentation/analysis-subcategory-2" target="_blank">View</a></td></tr><tr><td>Respond</td><td>Analysis</td><td>Analysis Subcategory 3</td><td><a href="https://www.nist.gov/documentation/analysis-subcategory-3" target="_blank">View</a></td></tr><tr><td>Respond</td><td>Analysis</td><td>Analysis Subcategory 4</td><td><a href="https://www.nist.gov/documentation/analysis-subcategory-4" target="_blank">View</a></td></tr><tr><td>Respond</td><td>Mitigation</td><td>Mitigation Subcategory 1</td><td><a href="https://www.nist.gov/documentation/mitigation-subcategory-1" target="_blank">View</a></td></tr><tr><td>Respond</td><td>Mitigation</td><td>Mitigation Subcategory 2</td><td><a href="https://www.nist.gov/documentation/mitigation-subcategory-2" target="_blank">View</a></td></tr><tr><td>Respond</td><td>Mitigation</td><td>Mitigation Subcategory 3</td><td><a href="https://www.nist.gov/documentation/mitigation-subcategory-3" target="_blank">View</a></td></tr><tr><td>Respond</td><td>Mitigation</td><td>Mitigation Subcategory 4</td><td><a href="https://www.nist.gov/documentation/mitigation-subcategory-4" target="_blank">View</a></td></tr><tr><td>Respond</td><td>Improvements</td><td>Improvements Subcategory 1</td><td><a href="https://www.nist.gov/documentation/improvements-subcategory-1" target="_blank">View</a></td></tr><tr><td>Respond</td><td>Improvements</td><td>Improvements Subcategory 2</td><td><a href="https://www.nist.gov/documentation/improvements-subcategory-2" target="_blank">View</a></td></tr><tr><td>Respond</td><td>Improvements</td><td>Improvements Subcategory 3</td><td><a href="https://www.nist.gov/documentation/improvements-subcategory-3" target="_blank">View</a></td></tr><tr><td>Respond</td><td>Improvements</td><td>Improvements Subcategory 4</td><td><a href="https://www.nist.gov/documentation/improvements-subcategory-4" target="_blank">View</a></td></tr><tr><td>Recover</td><td>Recovery Planning</td><td>Recovery Planning Subcategory 1</td><td><a href="https://www.nist.gov/documentation/recovery-planning-subcategory-1" target="_blank">View</a></td></tr><tr><td>Recover</td><td>Recovery Planning</td><td>Recovery Planning Subcategory 2</td><td><a href="https://www.nist.gov/documentation/recovery-planning-subcategory-2" target="_blank">View</a></td></tr><tr><td>Recover</td><td>Recovery Planning</td><td>Recovery Planning Subcategory 3</td><td><a href="https://www.nist.gov/documentation/recovery-planning-subcategory-3" target="_blank">View</a></td></tr><tr><td>Recover</td><td>Recovery Planning</td><td>Recovery Planning Subcategory 4</td><td><a href="https://www.nist.gov/documentation/recovery-planning-subcategory-4" target="_blank">View</a></td></tr><tr><td>Recover</td><td>Improvements</td><td>Improvements Subcategory 1</td><td><a href="https://www.nist.gov/documentation/improvements-subcategory-1" target="_blank">View</a></td></tr><tr><td>Recover</td><td>Improvements</td><td>Improvements Subcategory 2</td><td><a href="https://www.nist.gov/documentation/improvements-subcategory-2" target="_blank">View</a></td></tr><tr><td>Recover</td><td>Improvements</td><td>Improvements Subcategory 3</td><td><a href="https://www.nist.gov/documentation/improvements-subcategory-3" target="_blank">View</a></td></tr><tr><td>Recover</td><td>Improvements</td><td>Improvements Subcategory 4</td><td><a href="https://www.nist.gov/documentation/improvements-subcategory-4" target="_blank">View</a></td></tr><tr><td>Recover</td><td>Communications</td><td>Communications Subcategory 1</td><td><a href="https://www.nist.gov/documentation/communications-subcategory-1" target="_blank">View</a></td></tr><tr><td>Recover</td><td>Communications</td><td>Communications Subcategory 2</td><td><a href="https://www.nist.gov/documentation/communications-subcategory-2" target="_blank">View</a></td></tr><tr><td>Recover</td><td>Communications</td><td>Communications Subcategory 3</td><td><a href="https://www.nist.gov/documentation/communications-subcategory-3" target="_blank">View</a></td></tr><tr><td>Recover</td><td>Communications</td><td>Communications Subcategory 4</td><td><a href="https://www.nist.gov/documentation/communications-subcategory-4" target="_blank">View</a></td></tr></tbody></table><script>
+$(document).ready(function() {
+    $('#nistSubcategories').DataTable();
+});
+</script><div id="filePreview">
+<h2>Evidence Document Preview</h2>
+<input id="fileInput" multiple="" type="file"/>
+<div id="previewContainer"></div>
+<script>
+document.getElementById('fileInput').addEventListener('change', function(event) {
+    const container = document.getElementById('previewContainer');
+    container.innerHTML = '';
+    Array.from(event.target.files).forEach(file => {
+        const fileType = file.name.split('.').pop().toLowerCase();
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            if (fileType === 'pdf') {
+                const iframe = document.createElement('iframe');
+                iframe.src = e.target.result;
+                iframe.width = '100%';
+                iframe.height = '600px';
+                container.appendChild(iframe);
+            } else if (fileType === 'docx' || fileType === 'xlsx') {
+                const para = document.createElement('p');
+                para.textContent = 'Preview not supported for ' + file.name + '. Please download to view.';
+                container.appendChild(para);
+            }
+        };
+        reader.readAsDataURL(file);
+    });
+});
+</script>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const evidenceMap = {};
+
+    function saveEvidenceMap() {
+        const data = JSON.stringify(evidenceMap);
+        localStorage.setItem("nistEvidenceMap", data);
+    }
+
+    function loadEvidenceMap() {
+        const data = localStorage.getItem("nistEvidenceMap");
+        if (data) {
+            Object.assign(evidenceMap, JSON.parse(data));
+        }
+    }
+
+    function createEvidenceCell(subcatId) {
+        const container = document.createElement("div");
+        container.style.display = "flex";
+        container.style.flexDirection = "column";
+
+        const upload = document.createElement("input");
+        upload.type = "file";
+        upload.accept = ".pdf,.docx,.xlsx";
+        upload.addEventListener("change", function () {
+            const file = upload.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const base64 = e.target.result;
+                evidenceMap[subcatId] = {
+                    name: file.name,
+                    data: base64
+                };
+                saveEvidenceMap();
+                renderEvidence(subcatId);
+            };
+            reader.readAsDataURL(file);
+        });
+
+        const preview = document.createElement("div");
+        preview.id = "preview_" + subcatId;
+        preview.style.marginTop = "5px";
+
+        container.appendChild(upload);
+        container.appendChild(preview);
+        return container;
+    }
+
+    function renderEvidence(subcatId) {
+        const preview = document.getElementById("preview_" + subcatId);
+        if (!preview) return;
+        preview.innerHTML = "";
+        const evidence = evidenceMap[subcatId];
+        if (!evidence) return;
+
+        const link = document.createElement("a");
+        link.href = evidence.data;
+        link.download = evidence.name;
+        link.textContent = "Download " + evidence.name;
+        link.style.display = "block";
+        link.style.marginBottom = "5px";
+
+        preview.appendChild(link);
+
+        if (evidence.name.endsWith(".pdf")) {
+            const iframe = document.createElement("iframe");
+            iframe.src = evidence.data;
+            iframe.width = "100%";
+            iframe.height = "300px";
+            preview.appendChild(iframe);
+        } else {
+            const msg = document.createElement("div");
+            msg.textContent = "Preview not supported for this file type.";
+            preview.appendChild(msg);
+        }
+    }
+
+    function injectEvidenceUploaders() {
+        const rows = document.querySelectorAll("table tbody tr");
+        rows.forEach(row => {
+            const subcatId = row.getAttribute("data-subcat-id");
+            if (!subcatId) return;
+            const cell = document.createElement("td");
+            cell.appendChild(createEvidenceCell(subcatId));
+            row.appendChild(cell);
+            renderEvidence(subcatId);
+        });
+
+        // Add header
+        const headerRow = document.querySelector("table thead tr");
+        const th = document.createElement("th");
+        th.textContent = "Evidence Upload";
+        headerRow.appendChild(th);
+    }
+
+    loadEvidenceMap();
+    injectEvidenceUploaders();
+});
+</script>
+
+<script>
+function deleteEvidence(subcategoryId) {
+    if (confirm("Are you sure you want to delete the uploaded evidence?")) {
+        // Remove from localStorage
+        localStorage.removeItem("evidence_" + subcategoryId);
+
+        // Remove preview iframe
+        const preview = document.getElementById("preview_" + subcategoryId);
+        if (preview) {
+            preview.remove();
+        }
+
+        // Remove download link
+        const downloadLink = document.getElementById("download_" + subcategoryId);
+        if (downloadLink) {
+            downloadLink.remove();
+        }
+
+        // Remove delete button itself
+        const deleteButton = document.getElementById("delete_" + subcategoryId);
+        if (deleteButton) {
+            deleteButton.remove();
+        }
+
+        // Reset file input
+        const fileInput = document.getElementById("file_" + subcategoryId);
+        if (fileInput) {
+            fileInput.value = "";
+        }
+    }
+}
+</script>
+
+</body>
+</html>

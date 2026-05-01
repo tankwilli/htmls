@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<!-- saved from url=(0130)file:///C:/Users/James.Williams/OneDrive%20-%20World%20Acceptance%20Corporation/Desktop/MyCSharpProjects/InfoSecTreeApp/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <title>Information Security Program Tree</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f8f9fa; margin: 0; padding: 0; }
+    .tree { margin: 40px; }
+    ul { list-style-type: none; padding-left: 20px; }
+    .tree-node { cursor: pointer; user-select: none; padding: 2px 0; }
+    .tree-node span { font-weight: bold; }
+    .collapsed > ul { display: none; }
+    .expand-icon { display: inline-block; width: 18px; text-align: center; color: #4682b4; font-weight: bold; }
+    .tree-node span { color: #333; }
+    .tree-node.branch0 span { color: #4682b4; }
+    .tree-node.branch1 span { color: #e15759; }
+    .tree-node.branch2 span { color: #76b7b2; }
+    .tree-node.branch3 span { color: #f28e2b; }
+    .tree-node.branch4 span { color: #59a14f; }
+    .tree-node.branch5 span { color: #edc949; }
+    .tree-node.branch6 span { color: #b07aa1; }
+    .tree-node.branch7 span { color: #ff9da7; }
+    .tree-node.branch8 span { color: #9c755f; }
+    .tree-node.branch9 span { color: #bab0ab; }
+    .tree-node.branch10 span { color: #4e79a7; }
+    .tree-node.branch11 span { color: #af7aa1; }
+    .tree-node.branch12 span { color: #f1ce63; }
+    .tree-node.branch13 span { color: #86bcb6; }
+    .tree-node.branch14 span { color: #b07aa1; }
+    .tree-node.branch15 span { color: #76b7b2; }
+    .tree-node.branch16 span { color: #f28e2b; }
+    .tree-node.branch17 span { color: #59a14f; }
+    .tree-node.branch18 span { color: #ff9da7; }
+  </style>
+</head>
+<body>
+  <div class="tree" id="tree"><ul><li class="tree-node branch0"><span class="expand-icon">−</span><span>What responsibilities fall under the Information Security Program?</span><ul><li class="tree-node branch0 collapsed"><span class="expand-icon">+</span><span>Business Enablement</span><ul></ul></li><li class="tree-node branch1 collapsed"><span class="expand-icon">+</span><span>Identity Management</span><ul></ul></li><li class="tree-node branch2 collapsed"><span class="expand-icon">+</span><span>Security Operations</span><ul></ul></li><li class="tree-node branch3 collapsed"><span class="expand-icon">+</span><span>Incident Management</span><ul></ul></li><li class="tree-node branch4 collapsed"><span class="expand-icon">+</span><span>Automation</span><ul></ul></li><li class="tree-node branch5 collapsed"><span class="expand-icon">+</span><span>Remote Work</span><ul></ul></li><li class="tree-node branch6 collapsed"><span class="expand-icon">+</span><span>Legal and HR</span><ul></ul></li><li class="tree-node branch7 collapsed"><span class="expand-icon">+</span><span>Compliance and Audits</span><ul></ul></li><li class="tree-node branch8 collapsed"><span class="expand-icon">+</span><span>Governance</span><ul></ul></li><li class="tree-node branch9 collapsed"><span class="expand-icon">+</span><span>Budget</span><ul></ul></li><li class="tree-node branch10 collapsed"><span class="expand-icon">+</span><span>Security Architecture</span><ul></ul></li><li class="tree-node branch11 collapsed"><span class="expand-icon">+</span><span>Selling InfoSec (Internal Branding)</span><ul></ul></li></ul></li></ul></div>
+  <div style="margin: 20px 40px 0 40px;">
+    <button id="exportBtn">Export Data</button>
+    <input type="file" id="importInput" style="display:none" accept="application/json">
+    <button id="importBtn">Import Data</button>
+    <button id="saveHtmlBtn">Save Data Into File</button>
+  </div>
+  <script>
+    // Tree data (same as your original)
+    const treeData = {"name": "What responsibilities fall under the Information Security Program?", "children": [
+      {"name": "Business Enablement", "children": [
+        {"name": "Cloud Computing"}, {"name": "Data Analytics"}, {"name": "AI"}, {"name": "Mergers and Acquisitions"}, {"name": "Understand Industry Trends"}, {"name": "Evaluating Emerging Technologies"}
+      ]},
+      {"name": "Identity Management", "children": [
+        {"name": "Account Creation/Deletion"}, {"name": "SSO"}, {"name": "Active Directory"}, {"name": "MFA"}, {"name": "RBAC"}, {"name": "Password Resets"}, {"name": "HR Process Integration"}, {"name": "Integrating Cloud-Based Identities"}, {"name": "IAM SaaS Solution"}, {"name": "PAM"}
+      ]},
+      {"name": "Security Operations", "children": [
+        {"name": "Threat Prevention", "children": [
+          {"name": "Network/Application Firewalls"}, {"name": "Vulnerability Management"}, {"name": "IPS"}, {"name": "Identity Management"}, {"name": "InfoSec Policy"}, {"name": "DLP"}, {"name": "EDR"}, {"name": "DNS Security"}, {"name": "Patching"}, {"name": "Hardening Guidelines"}, {"name": "Desktop Security"}, {"name": "Encryption"}
+        ]},
+        {"name": "Application Security", "children": [
+          {"name": "SDLC"}, {"name": "Secure Code Review"}, {"name": "Vulnerability Testing"}, {"name": "Change Control"}, {"name": "WAF"}, {"name": "Inventory Open Source Components"}, {"name": "DevSecOps"}, {"name": "API Security"}
+        ]},
+        {"name": "Threat Detection", "children": [
+          {"name": "Log Analysis / SIEM"}, {"name": "Alerting"}, {"name": "DLP"}, {"name": "Threat Hunting and Insider Threat"}, {"name": "Detect Misconfigurations"}
+        ]}
+      ]},
+      {"name": "Incident Management", "children": [
+        {"name": "Create adequate IR capability", "children": [
+          {"name": "Media Relations"}, {"name": "IR Assessment"}
+        ]},
+        {"name": "Forensic Investigation"},
+        {"name": "Data Breach Preparation", "children": [
+          {"name": "Update and test IR plan"}, {"name": "Set Leadership Expectations"}, {"name": "BCP"}, {"name": "Forensic and IR Partner Retainer"}
+        ]},
+        {"name": "Adequate Logging"},
+        {"name": "Breach Exercises"},
+        {"name": "First Responder Training", "children": [
+          {"name": "Identify Critical Systems"}
+        ]},
+        {"name": "Ransomware", "children": [
+          {"name": "Devise Containment Strategy"}
+        ]},
+        {"name": "Ensure Adequate Backups", "children": [
+          {"name": "Periodic Backup Test"}, {"name": "Offline Backups"}, {"name": "Mock Exercise"}
+        ]}
+      ]},
+      {"name": "Automation", "children": [
+        {"name": "Automate Patching"}, {"name": "Security Infrastructure as Code"}, {"name": "Automate Risk Scoring"}, {"name": "Automate API Inventory"}, {"name": "Embedding Security Tools in CI/CD Pipelines"}, {"name": "Automate Threat Hunting"}, {"name": "Automate Asset Inventory"}, {"name": "Secure DevOps / DevSecOps"}, {"name": "Playbooks"}
+      ]},
+      {"name": "Remote Work", "children": [
+        {"name": "Security of Sensitive Data Accessed from Home"}, {"name": "Enable Secure Application Access"}, {"name": "Secure Expanded Attack Surface"}
+      ]},
+      {"name": "Legal and HR", "children": [
+        {"name": "Team Development, Talent Management"}, {"name": "Data Discovery and Data Ownership"}, {"name": "Data Retention and Destruction"}, {"name": "Investigation / Forensics"}, {"name": "Vendor Contracts"}
+      ]},
+      {"name": "Compliance and Audits", "children": [
+        {"name": "Other Compliance Needs"}, {"name": "Data Privacy"}, {"name": "SOX"}, {"name": "PCI"}
+      ]},
+      {"name": "Governance", "children": [
+        {"name": "Data Ownership, Sharing, and Data Privacy"}, {"name": "Strategy and Business Alignment"}, {"name": "Evaluating Control Effectiveness"}, {"name": "Risk Management / Control Framework", "children": [
+          {"name": "SOC for Cybersecurity"}, {"name": "NIST CSF"}, {"name": "CIS"}
+        ]}, {"name": "Security Policies and Standards"}, {"name": "Maintaining a Roadmap"}, {"name": "Metrics and Reporting"}
+      ]},
+      {"name": "Budget", "children": [
+        {"name": "Security Projects"}, {"name": "FTEs and Contractors"}, {"name": "Cyber Risk Insurance"}
+      ]},
+      {"name": "Security Architecture", "children": [
+        {"name": "Traditional Network Segmentation"}, {"name": "Backup / Replication / Multiple Sites"}, {"name": "Application Protection"}, {"name": "Defense-in-Depth"}, {"name": "Zero Trust Model"}, {"name": "Remote Access"}, {"name": "SD-WAN"}
+      ]},
+      {"name": "Selling InfoSec (Internal Branding)", "children": [
+        {"name": "Continuous Management Updates, Metrics"}, {"name": "Aligning with Corporate Objectives", "children": [
+          {"name": "Show Progress and Risk Reduction"}, {"name": "Innovation and Value Creation"}, {"name": "ROSI"}
+        ]}
+      ]}
+    ]};
+
+    // Assign branch color index to each top-level branch and descendants
+    const branchColors = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18];
+    function assignBranchColor(node, colorIndex) {
+      node.branchColor = colorIndex;
+      if (node.children) node.children.forEach(child => assignBranchColor(child, colorIndex));
+    }
+    if (treeData.children) treeData.children.forEach((child, i) => assignBranchColor(child, branchColors[i % branchColors.length]));
+    treeData.branchColor = null;
+
+    // State: which nodes are expanded
+    const expanded = new Set([treeData.name]); // Only root expanded at start
+
+    function getNodeKey(node, parentKey) {
+      return parentKey ? parentKey + '|' + node.name : node.name;
+    }
+
+    function renderTree(container, node, parentKey) {
+      const key = getNodeKey(node, parentKey);
+      const hasChildren = node.children && node.children.length > 0;
+      const isExpanded = expanded.has(key);
+      const li = document.createElement('li');
+      li.className = 'tree-node' + (hasChildren ? ' branch' + (node.branchColor ?? 0) : '');
+      if (hasChildren && !isExpanded) li.classList.add('collapsed');
+      // Expand/collapse icon
+      const icon = document.createElement('span');
+      icon.className = 'expand-icon';
+      icon.textContent = hasChildren ? (isExpanded ? '−' : '+') : '';
+      icon.onclick = function(e) {
+        e.stopPropagation();
+        if (hasChildren) {
+          if (expanded.has(key)) expanded.delete(key); else expanded.add(key);
+          updateTree();
+        }
+      };
+      // Node label
+      const label = document.createElement('span');
+      label.textContent = node.name;
+      li.appendChild(icon);
+      li.appendChild(label);
+      // Leaf node info field
+      if (!hasChildren) {
+        const infoKey = 'leafinfo:' + key;
+        const infoValue = localStorage.getItem(infoKey) || '';
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.value = infoValue;
+        input.placeholder = 'Enter info...';
+        input.style.marginLeft = '10px';
+        input.oninput = function(e) {
+          localStorage.setItem(infoKey, input.value);
+        };
+        li.appendChild(input);
+      }
+      // Children
+      if (hasChildren) {
+        const ul = document.createElement('ul');
+        if (isExpanded) {
+          node.children.forEach(child => {
+            ul.appendChild(renderTree(container, child, key));
+          });
+        }
+        li.appendChild(ul);
+      }
+      return li;
+    }
+
+    function updateTree() {
+      const container = document.getElementById('tree');
+      container.innerHTML = '';
+      const ul = document.createElement('ul');
+      ul.appendChild(renderTree(container, treeData, null));
+      container.appendChild(ul);
+    }
+
+    function exportData() {
+      const data = {};
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key && key.startsWith('leafinfo:')) {
+          data[key] = localStorage.getItem(key);
+        }
+      }
+      const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'infosec_tree_notes.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+    function importDataFromFile(file) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          for (const key in data) {
+            if (key.startsWith('leafinfo:')) {
+              localStorage.setItem(key, data[key]);
+            }
+          }
+          updateTree();
+          alert('Notes imported!');
+        } catch (err) {
+          alert('Invalid file.');
+        }
+      };
+      reader.readAsText(file);
+    }
+    function getAllNotes() {
+      const data = {};
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key && key.startsWith('leafinfo:')) {
+          data[key] = localStorage.getItem(key);
+        }
+      }
+      return data;
+    }
+    function embedNotesInHtmlAndDownload() {
+      // Get the current HTML as a string
+      fetch(window.location.href)
+        .then(response => response.text())
+        .then(html => {
+          // Remove any existing embeddedNotes script
+          html = html.replace(/<script id="embeddedNotes">[\s\S]*?<\/script>/, '');
+          // Insert new embedded notes script before </body>
+          const notes = JSON.stringify(getAllNotes());
+          const embedScript = `<script id="embeddedNotes">window.EMBEDDED_NOTES = ${notes};<\/script>`;
+          html = html.replace('</body>', embedScript + '\n</body>');
+          // Download the new HTML
+          const blob = new Blob([html], {type: 'text/html'});
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'InfoSecTree_with_notes.html';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        });
+    }
+    document.getElementById('exportBtn').onclick = exportData;
+    document.getElementById('importBtn').onclick = function() {
+      document.getElementById('importInput').click();
+    };
+    document.getElementById('importInput').onchange = function(e) {
+      if (e.target.files && e.target.files[0]) {
+        importDataFromFile(e.target.files[0]);
+      }
+    };
+    document.getElementById('saveHtmlBtn').onclick = embedNotesInHtmlAndDownload;
+
+    // On load, if EMBEDDED_NOTES exists, load it into localStorage
+    if (window.EMBEDDED_NOTES) {
+      for (const key in window.EMBEDDED_NOTES) {
+        if (key.startsWith('leafinfo:')) {
+          localStorage.setItem(key, window.EMBEDDED_NOTES[key]);
+        }
+      }
+      updateTree();
+    }
+
+    updateTree();
+  </script>
+
+
+</body></html>

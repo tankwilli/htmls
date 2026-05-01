@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simple SSP - System Security Plan</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 1rem; background: #f7fafc; color:#111827 }
+    .card { background: #fff; padding: 1rem; border-radius: 6px; box-shadow: 0 1px 2px rgba(0,0,0,.04); margin-bottom:1rem }
+    label { display:block; font-weight:600; margin-top:.5rem }
+    input, textarea, select { width:100%; padding:.5rem; margin-top:.25rem; border:1px solid #dfe3e8; border-radius:4px }
+    .controls-list { margin-top: 1rem }
+    .control-row { padding:.5rem; border:1px solid #e6eefc; border-radius:6px; margin-bottom:.5rem; background:#fafafa }
+    .row-actions { display:flex; gap:.5rem; margin-top:.5rem }
+    .btn { padding:.45rem .6rem; background:#0b5cff; color:#fff; border:none; border-radius:4px; cursor:pointer }
+    .btn.ghost { background:transparent; color:#0b5cff; border:1px solid #cfe0ff }
+    .muted { color:#6b7280; font-size:.9rem }
+  </style>
+</head>
+<body>
+  <h1>Simple System Security Plan (SSP)</h1>
+  <div class="card">
+    <label for="systemName">System Name</label>
+    <input id="systemName" placeholder="System Name" />
+    <label for="systemAcronym">Acronym</label>
+    <input id="systemAcronym" placeholder="e.g., PAYR" />
+    <label for="systemOwner">System Owner</label>
+    <input id="systemOwner" placeholder="Owner" />
+    <label for="systemContact">System Contact (email)</label>
+    <input id="systemContact" placeholder="owner@example.com" />
+    <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:.5rem">
+      <div>
+        <label for="fips199">FIPS 199 Impact Level</label>
+        <select id="fips199"><option value="">Select</option><option value="low">Low</option><option value="moderate">Moderate</option><option value="high">High</option></select>
+      </div>
+      <div>
+        <label for="environmentType">Environment</label>
+        <select id="environmentType"><option value="">Choose</option><option value="on-prem">On-Prem</option><option value="cloud">Cloud</option><option value="hybrid">Hybrid</option></select>
+      </div>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:.5rem">
+      <div>
+        <label for="version">Version</label>
+        <input id="version" placeholder="1.0" />
+      </div>
+      <div>
+        <label for="lastUpdated">Last Updated</label>
+        <input id="lastUpdated" type="date" />
+      </div>
+    </div>
+    <label for="systemDescription">Description</label>
+    <textarea id="systemDescription" placeholder="Short description"></textarea>
+    <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:.5rem">
+      <div>
+        <label for="dataTypes">Data Types / Classification</label>
+        <input id="dataTypes" placeholder="e.g., PII, Financial" />
+      </div>
+      <div>
+        <label for="diagramUrl">Architecture Diagram URL</label>
+        <input id="diagramUrl" placeholder="https://..." />
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Controls</h2>
+    <div style="display:flex; gap:.5rem; margin-bottom:.5rem">
+      <button id="btnAdd" class="btn">+ Add Control</button>
+      <button id="btnClear" class="btn ghost">Clear Controls</button>
+      <button id="btnExport" class="btn">Download JSON</button>
+      <button id="btnImport" class="btn ghost">Load JSON</button>
+      <input id="fileLoad" type="file" accept="application/json" style="display:none" />
+    </div>
+    <div id="controlsList" class="controls-list"></div>
+  </div>
+
+  <div class="card">
+    <h2>Assessment & Risk</h2>
+    <label for="vulnMgmt">Vulnerability Management Summary</label>
+    <textarea id="vulnMgmt" placeholder="Scanning cadence, patching cadence, tools used"></textarea>
+    <label for="incidentResponse">Incident Response & Recovery Summary</label>
+    <textarea id="incidentResponse" placeholder="High level IR/BC procedures"></textarea>
+  </div>
+
+  <div class="card">
+    <h2>Additional Artifacts</h2>
+    <label for="artifactLinks">Artifact Links (comma-separated URLs)</label>
+    <textarea id="artifactLinks" placeholder="https://..., https://..."></textarea>
+  </div>
+
+  <div class="card">
+    <h2>POA&M</h2>
+    <button id="btnGenPoam" class="btn">Generate POA&M</button>
+    <div id="poam" style="margin-top:.5rem"></div>
+  </div>
+
+  <script>
+    const controlsList = document.getElementById('controlsList');
+    const btnAdd = document.getElementById('btnAdd');
+    const btnClear = document.getElementById('btnClear');
+    const btnExport = document.getElementById('btnExport');
+    const btnImport = document.getElementById('btnImport');
+    const fileLoad = document.getElementById('fileLoad');
+    const btnGenPoam = document.getElementById('btnGenPoam');
+    const poamEl = document.getElementById('poam');
+    const fields = {
+      systemName: document.getElementById('systemName'),
+      systemAcronym: document.getElementById('systemAcronym'),
+      systemOwner: document.getElementById('systemOwner'),
+      systemContact: document.getElementById('systemContact'),
+      fips199: document.getElementById('fips199'),
+      environmentType: document.getElementById('environmentType'),
+      version: document.getElementById('version'),
+      lastUpdated: document.getElementById('lastUpdated'),
+      systemDescription: document.getElementById('systemDescription'),
+      dataTypes: document.getElementById('dataTypes'),
+      diagramUrl: document.getElementById('diagramUrl'),
+      vulnMgmt: document.getElementById('vulnMgmt'),
+      incidentResponse: document.getElementById('incidentResponse'),
+      artifactLinks: document.getElementById('artifactLinks')
+    };
+    // attach autosave listener to metadata fields
+    Object.values(fields).forEach(f => { if (f && f.addEventListener) f.addEventListener('input', autosave); });
+
+    function createControlRow(data) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'control-row';
+      wrapper.innerHTML = `
+        <label>Control ID</label>
+        <input class="ctrl-id" placeholder="e.g., AC-2" />
+        <label>Status</label>
+        <select class="ctrl-status"><option value="">Select</option><option value="not-implemented">Not Implemented</option><option value="partial">Partial</option><option value="implemented">Implemented</option></select>
+        <label>Responsible</label>
+        <input class="ctrl-role" />
+        <label>Implementation</label>
+        <textarea class="ctrl-impl"></textarea>
+        <label>Evidence file</label>
+        <input type="file" class="ctrl-file" />
+        <div class="row-actions"><button class="btn btnCopy">Copy</button><button class="btn ghost btnRemove">Remove</button></div>
+      `;
+      if (data) {
+        wrapper.querySelector('.ctrl-id').value = data.controlId || '';
+        wrapper.querySelector('.ctrl-status').value = data.status || '';
+        wrapper.querySelector('.ctrl-role').value = data.responsibleRole || '';
+        wrapper.querySelector('.ctrl-impl').value = data.implementationDetails || '';
+        if (data.evidenceFileBase64) { wrapper._evidenceBase64 = data.evidenceFileBase64; wrapper._evidenceFileName = data.evidenceFileName || ''; }
+      }
+      wrapper.querySelector('.btnRemove').addEventListener('click', () => { wrapper.remove(); autosave(); });
+      wrapper.querySelector('.btnCopy').addEventListener('click', () => { const d = readControlRow(wrapper); const newRow = createControlRow(d); controlsList.insertBefore(newRow, wrapper.nextSibling); autosave(); });
+      const fileInput = wrapper.querySelector('.ctrl-file');
+      fileInput.addEventListener('change', () => {
+        const f = fileInput.files[0]; if (!f) return; const reader = new FileReader(); reader.onload = (e) => { wrapper._evidenceBase64 = e.target.result; wrapper._evidenceFileName = f.name; autosave(); }; reader.readAsDataURL(f); });
+        wrapper.querySelectorAll('input,textarea,select').forEach(el => el.addEventListener('input', autosave));
+      return wrapper;
+    }
+
+    function readControlRow(wrapper) {
+      return {
+        controlId: wrapper.querySelector('.ctrl-id').value.trim(),
+        status: wrapper.querySelector('.ctrl-status').value,
+        responsibleRole: wrapper.querySelector('.ctrl-role').value.trim(),
+        implementationDetails: wrapper.querySelector('.ctrl-impl').value.trim(),
+        evidenceFileBase64: wrapper._evidenceBase64 || '',
+        evidenceFileName: wrapper._evidenceFileName || ''
+      };
+    }
+
+    function readAllControls() { return Array.from(controlsList.querySelectorAll('.control-row')).map(readControlRow); }
+
+    function addControl(data) { const r = createControlRow(data); controlsList.appendChild(r); return r; }
+
+    btnAdd.addEventListener('click', () => { addControl(); autosave(); });
+    btnClear.addEventListener('click', () => { if (!confirm('Clear all controls?')) return; controlsList.innerHTML=''; autosave(); });
+
+    function assembleSSP() {
+      return {
+        systemName: fields.systemName.value.trim(),
+        systemAcronym: fields.systemAcronym.value.trim(),
+        systemOwner: fields.systemOwner.value.trim(),
+        systemContact: fields.systemContact.value.trim(),
+        fips199: fields.fips199.value,
+        environmentType: fields.environmentType.value,
+        version: fields.version.value.trim(),
+        lastUpdated: fields.lastUpdated.value,
+        systemDescription: fields.systemDescription.value.trim(),
+        dataTypes: fields.dataTypes.value.trim(),
+        diagramUrl: fields.diagramUrl.value.trim(),
+        vulnerabilityManagement: fields.vulnMgmt.value.trim(),
+        incidentResponse: fields.incidentResponse.value.trim(),
+        artifactLinks: fields.artifactLinks.value.split(',').map(s => s.trim()).filter(Boolean),
+        controls: readAllControls()
+      };
+    }
+
+    btnExport.addEventListener('click', () => { const s = assembleSSP(); const blob = new Blob([JSON.stringify(s, null, 2)], {type:'application/json'}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = (s.systemName || 'ssp') + '.json'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(a.href); });
+
+    fileLoad.addEventListener('change', (e) => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = (ev) => { try { const obj = JSON.parse(ev.target.result); populateFromSSP(obj); autosave(); } catch (err) { alert('Invalid JSON file'); } }; r.readAsText(f); });
+    btnImport.addEventListener('click', () => fileLoad.click());
+
+    function populateFromSSP(ssp) {
+      if (!ssp) return;
+      fields.systemName.value = ssp.systemName || '';
+      fields.systemAcronym.value = ssp.systemAcronym || '';
+      fields.systemOwner.value = ssp.systemOwner || '';
+      fields.systemContact.value = ssp.systemContact || '';
+      fields.fips199.value = ssp.fips199 || '';
+      fields.environmentType.value = ssp.environmentType || '';
+      fields.version.value = ssp.version || '';
+      fields.lastUpdated.value = ssp.lastUpdated || '';
+      fields.systemDescription.value = ssp.systemDescription || '';
+      fields.dataTypes.value = ssp.dataTypes || '';
+      fields.diagramUrl.value = ssp.diagramUrl || '';
+      fields.vulnMgmt.value = ssp.vulnerabilityManagement || '';
+      fields.incidentResponse.value = ssp.incidentResponse || '';
+      fields.artifactLinks.value = (ssp.artifactLinks || []).join(', ');
+      controlsList.innerHTML = '';
+      (ssp.controls || []).forEach(c => addControl(c));
+      if ((ssp.controls || []).length===0) addControl();
+    }
+
+    // autosave to localStorage
+    function autosave() { try { const s = assembleSSP(); localStorage.setItem('simple_ssp_autosave', JSON.stringify(s)); } catch(e) {} }
+    function loadAutosave() { try { const raw = localStorage.getItem('simple_ssp_autosave'); if (!raw) return false; const obj = JSON.parse(raw); populateFromSSP(obj); return true; } catch(e){return false;} }
+
+    // POA&M: list controls that are partial / not implemented
+    btnGenPoam.addEventListener('click', () => { const controls = readAllControls().filter(c => c.status === 'not-implemented' || c.status === 'partial'); if (!controls.length) { poamEl.innerHTML = '<div class="muted">No POA&M entries (no partial/not-implemented controls)</div>'; return; } const html = ['<table style="width:100%;border-collapse:collapse"><tr><th>Control ID</th><th>Responsible</th><th>Planned Action</th><th>Target Date</th></tr>']; controls.forEach(c => { html.push(`<tr><td>${escapeHtml(c.controlId)}</td><td>${escapeHtml(c.responsibleRole)}</td><td><input placeholder="Planned action" style="width:100%" /></td><td><input type="date" style="width:100%" /></td></tr>`); }); html.push('</table>'); poamEl.innerHTML = html.join(''); });
+
+    function escapeHtml(s){ if (!s && s !== 0) return ''; return s.toString().replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[c])); }
+
+    // initial load
+    document.addEventListener('DOMContentLoaded', () => { const loaded = loadAutosave(); if (!loaded) addControl(); });
+  </script>
+</body>
+</html>

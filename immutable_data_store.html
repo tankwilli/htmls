@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Immutable Data Store with Versioning and Hashing</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    input, button { padding: 8px; margin: 5px; }
+    #log { margin-top: 20px; }
+    .entry { border-bottom: 1px solid #ccc; padding: 10px 0; }
+    .hash { font-family: monospace; font-size: 0.9em; color: #555; }
+  </style>
+</head>
+<body>
+  <h2>Immutable Data Store</h2>
+  <input type="text" id="message" placeholder="Enter message" size="50">
+  <button onclick="addEntry()">Add Entry</button>
+  <button onclick="exportLog()">Export Log</button>
+
+  <div id="log"></div>
+
+  <script>
+    async function sha256(message) {
+      const msgBuffer = new TextEncoder().encode(message);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function getLog() {
+      return JSON.parse(localStorage.getItem('immutableLog') || '[]');
+    }
+
+    function saveLog(log) {
+      localStorage.setItem('immutableLog', JSON.stringify(log));
+    }
+
+    async function addEntry() {
+      const input = document.getElementById('message');
+      const message = input.value.trim();
+      if (!message) return;
+
+      const log = getLog();
+      const version = log.length + 1;
+      const timestamp = new Date().toISOString();
+      const hash = await sha256(message + timestamp + version);
+
+      const entry = { version, timestamp, message, hash };
+      log.push(entry);
+      saveLog(log);
+      input.value = '';
+      renderLog();
+    }
+
+    function renderLog() {
+      const log = getLog();
+      const container = document.getElementById('log');
+      container.innerHTML = '';
+      log.forEach(entry => {
+        const div = document.createElement('div');
+        div.className = 'entry';
+        div.innerHTML = `<strong>Version ${entry.version}</strong> - ${entry.timestamp}<br>
+                         Message: ${entry.message}<br>
+                         <div class="hash">Hash: ${entry.hash}</div>`;
+        container.appendChild(div);
+      });
+    }
+
+    function exportLog() {
+      const log = getLog();
+      const blob = new Blob([JSON.stringify(log, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'immutable_log.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    renderLog();
+  </script>
+</body>
+</html>

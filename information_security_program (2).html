@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Information Security Program Tree</title>
+  <style>
+    .node circle {
+      fill: #fff;
+      stroke: steelblue;
+      stroke-width: 1.5px;
+    }
+
+    .node text {
+      font: 12px sans-serif;
+    }
+
+    .link {
+      fill: none;
+      stroke: #ccc;
+      stroke-width: 1.5px;
+    }
+
+    .toggle-button {
+      margin: 10px;
+      padding: 5px 10px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <button class="toggle-button" onclick="expandAll()">Expand All</button>
+  <svg width="1200" height="2000"></svg>
+
+  <script src="https://d3js.org/d3.v5.min.js"></script>
+  <script>
+    var treeData = {"name": "What responsibilities fall under the Information Security Program?", "children": [{"name": "Business Enablement", "children": [{"name": "Cloud Computing"}, {"name": "Data Analytics"}, {"name": "AI"}, {"name": "Mergers and Acquisitions"}, {"name": "Understand Industry Trends"}, {"name": "Evaluating Emerging Technologies"}]}, {"name": "Identity Management", "children": [{"name": "Account Creation/Deletion"}, {"name": "SSO"}, {"name": "Active Directory"}, {"name": "MFA"}, {"name": "RBAC"}, {"name": "Password Resets"}, {"name": "HR Process Integration"}, {"name": "Integrating Cloud-Based Identities"}, {"name": "IAM SaaS Solution"}, {"name": "PAM"}]}, {"name": "Security Operations", "children": [{"name": "Threat Prevention", "children": [{"name": "Network/Application Firewalls"}, {"name": "Vulnerability Management"}, {"name": "IPS"}, {"name": "Identity Management"}, {"name": "InfoSec Policy"}, {"name": "DLP"}, {"name": "EDR"}, {"name": "DNS Security"}, {"name": "Patching"}, {"name": "Hardening Guidelines"}, {"name": "Desktop Security"}, {"name": "Encryption"}]}, {"name": "Application Security", "children": [{"name": "SDLC"}, {"name": "Secure Code Review"}, {"name": "Vulnerability Testing"}, {"name": "Change Control"}, {"name": "WAF"}, {"name": "Inventory Open Source Components"}, {"name": "DevSecOps"}, {"name": "API Security"}]}, {"name": "Threat Detection", "children": [{"name": "Log Analysis / SIEM"}, {"name": "Alerting"}, {"name": "DLP"}, {"name": "Threat Hunting and Insider Threat"}, {"name": "Detect Misconfigurations"}]}]}, {"name": "Incident Management", "children": [{"name": "Create adequate IR capability", "children": [{"name": "Media Relations"}, {"name": "IR Assessment"}]}, {"name": "Forensic Investigation"}, {"name": "Data Breach Preparation", "children": [{"name": "Update and test IR plan"}, {"name": "Set Leadership Expectations"}, {"name": "BCP"}, {"name": "Forensic and IR Partner Retainer"}]}, {"name": "Adequate Logging"}, {"name": "Breach Exercises"}, {"name": "First Responder Training", "children": [{"name": "Identify Critical Systems"}]}, {"name": "Ransomware", "children": [{"name": "Devise Containment Strategy"}]}, {"name": "Ensure Adequate Backups", "children": [{"name": "Periodic Backup Test"}, {"name": "Offline Backups"}, {"name": "Mock Exercise"}]}]}, {"name": "Automation", "children": [{"name": "Automate Patching"}, {"name": "Security Infrastructure as Code"}, {"name": "Automate Risk Scoring"}, {"name": "Automate API Inventory"}, {"name": "Embedding Security Tools in CI/CD Pipelines"}, {"name": "Automate Threat Hunting"}, {"name": "Automate Asset Inventory"}, {"name": "Secure DevOps / DevSecOps"}, {"name": "Playbooks"}]}, {"name": "Remote Work", "children": [{"name": "Security of Sensitive Data Accessed from Home"}, {"name": "Enable Secure Application Access"}, {"name": "Secure Expanded Attack Surface"}]}, {"name": "Legal and HR", "children": [{"name": "Team Development, Talent Management"}, {"name": "Data Discovery and Data Ownership"}, {"name": "Data Retention and Destruction"}, {"name": "Investigation / Forensics"}, {"name": "Vendor Contracts"}]}, {"name": "Compliance and Audits", "children": [{"name": "Other Compliance Needs"}, {"name": "Data Privacy"}, {"name": "SOX"}, {"name": "PCI"}]}, {"name": "Governance", "children": [{"name": "Data Ownership, Sharing, and Data Privacy"}, {"name": "Strategy and Business Alignment"}, {"name": "Evaluating Control Effectiveness"}, {"name": "Risk Management / Control Framework", "children": [{"name": "SOC for Cybersecurity"}, {"name": "NIST CSF"}, {"name": "CIS"}]}, {"name": "Security Policies and Standards"}, {"name": "Maintaining a Roadmap"}, {"name": "Metrics and Reporting"}]}, {"name": "Budget", "children": [{"name": "Security Projects"}, {"name": "FTEs and Contractors"}, {"name": "Cyber Risk Insurance"}]}, {"name": "Security Architecture", "children": [{"name": "Traditional Network Segmentation"}, {"name": "Backup / Replication / Multiple Sites"}, {"name": "Application Protection"}, {"name": "Defense-in-Depth"}, {"name": "Zero Trust Model"}, {"name": "Remote Access"}, {"name": "SD-WAN"}]}, {"name": "Selling InfoSec (Internal Branding)", "children": [{"name": "Continuous Management Updates, Metrics"}, {"name": "Aligning with Corporate Objectives", "children": [{"name": "Show Progress and Risk Reduction"}, {"name": "Innovation and Value Creation"}, {"name": "ROSI"}]}]}]};
+
+    var svg = d3.select("svg"),
+        width = +svg.attr("width"),
+        height = +svg.attr("height");
+
+    var g = svg.append("g").attr("transform", "translate(40,0)");
+
+    var tree = d3.tree().size([height, width - 160]);
+
+    var stratify = d3.hierarchy(treeData, function(d) { return d.children; });
+
+    stratify.x0 = height / 2;
+    stratify.y0 = 0;
+
+    function collapse(d) {
+      if (d.children) {
+        d._children = d.children;
+        d._children.forEach(collapse);
+        d.children = null;
+      }
+    }
+
+    stratify.children.forEach(collapse);
+    update(stratify);
+
+    function update(source) {
+      var treeLayout = tree(stratify);
+
+      var nodes = treeLayout.descendants(),
+          links = treeLayout.links();
+
+      nodes.forEach(function(d) { d.y = d.depth * 180; });
+
+      var node = g.selectAll(".node")
+          .data(nodes, function(d) { return d.id || (d.id = ++i); });
+
+      var nodeEnter = node.enter().append("g")
+          .attr("class", "node")
+          .attr("transform", function(d) { return "translate(" + d.y + "," + d.x + ")"; })
+          .on("click", click);
+
+      nodeEnter.append("circle")
+          .attr("r", 5);
+
+      nodeEnter.append("text")
+          .attr("dy", 3)
+          .attr("x", function(d) { return d.children || d._children ? -10 : 10; })
+          .style("text-anchor", function(d) { return d.children || d._children ? "end" : "start"; })
+          .text(function(d) { return d.data.name; });
+
+      var link = g.selectAll(".link")
+          .data(links, function(d) { return d.target.id; });
+
+      link.enter().insert("path", "g")
+          .attr("class", "link")
+          .attr("d", d3.linkHorizontal()
+              .x(function(d) { return d.y; })
+              .y(function(d) { return d.x; }));
+    }
+
+    function click(event, d) {
+      if (d.children) {
+        d._children = d.children;
+        d.children = null;
+      } else {
+        d.children = d._children;
+        d._children = null;
+      }
+      update(d);
+    }
+
+    function expandAll() {
+      function expand(d) {
+        if (d._children) {
+          d.children = d._children;
+          d._children = null;
+        }
+        if (d.children)
+          d.children.forEach(expand);
+      }
+      expand(stratify);
+      update(stratify);
+    }
+
+    var i = 0;
+  </script>
+</body>
+</html>

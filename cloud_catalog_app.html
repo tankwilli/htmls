@@ -1,0 +1,2642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Services Comparison Tool</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            --text-color: #1e293b;
+            --accent-color: #2563eb;
+            --secondary-color: #64748b;
+            --border-color: rgba(71, 85, 105, 0.2);
+            --card-bg: rgba(255,255,255,0.8);
+            --hover-color: rgba(37, 99, 235, 0.1);
+            --header-bg: rgba(255,255,255,0.9);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            /* Vendor Colors */
+            --aws-color: #ff9900;
+            --azure-color: #0078d4;
+            --gcp-color: #4285f4;
+            --oracle-color: #f80000;
+            --ibm-color: #0f62fe;
+            /* Category Colors */
+            --compute-color: #dc2626;
+            --storage-color: #059669;
+            --database-color: #0891b2;
+            --networking-color: #7c3aed;
+            --security-color: #d97706;
+            --ai-ml-color: #c2410c;
+            --analytics-color: #0d9488;
+            --containers-color: #ca8a04;
+            --serverless-color: #7c2d12;
+            --monitoring-color: #0369a1;
+        }
+        [data-theme="dark"] {
+            --bg-color: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            --text-color: #f1f5f9;
+            --accent-color: #3b82f6;
+            --secondary-color: #94a3b8;
+            --border-color: rgba(148, 163, 184, 0.2);
+            --card-bg: rgba(30, 41, 59, 0.8);
+            --hover-color: rgba(59, 130, 246, 0.15);
+            --header-bg: rgba(15, 23, 42, 0.9);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            /* Vendor Colors (darker for dark theme) */
+            --aws-color: #ff9900;
+            --azure-color: #0078d4;
+            --gcp-color: #4285f4;
+            --oracle-color: #f80000;
+            --ibm-color: #0f62fe;
+            /* Category Colors (adjusted for dark theme) */
+            --compute-color: #ef4444;
+            --storage-color: #10b981;
+            --database-color: #06b6d4;
+            --networking-color: #8b5cf6;
+            --security-color: #f59e0b;
+            --ai-ml-color: #ea580c;
+            --analytics-color: #14b8a6;
+            --containers-color: #eab308;
+            --serverless-color: #a3a3a3;
+            --monitoring-color: #0ea5e9;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+        .welcome-section {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .welcome-section h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, var(--accent-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .welcome-section p {
+            font-size: 1.1em;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        header {
+            background: var(--header-bg);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        header .search-container {
+            flex: 1;
+            max-width: 400px;
+            position: relative;
+        }
+        #search {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 25px;
+            background: rgba(255,255,255,0.1);
+            color: var(--text-color);
+            font-size: 16px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        #search:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(255,107,107,0.3);
+        }
+        header .controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            background: var(--accent-color);
+            color: white;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        main {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+        aside {
+            width: 320px;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-right: 1px solid var(--border-color);
+            overflow-y: auto;
+            box-shadow: var(--shadow);
+        }
+        aside h3 {
+            margin-top: 0;
+            color: var(--accent-color);
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        aside h3::before {
+            content: '🔍';
+        }
+        .filter-section {
+            margin-bottom: 25px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            padding: 15px;
+            border: 1px solid var(--border-color);
+        }
+        .filter-section.collapsed .filter-content {
+            display: none;
+        }
+        .filter-section h4 {
+            margin: 0 0 10px 0;
+            color: var(--secondary-color);
+            font-size: 1em;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+        .filter-section h4::after {
+            content: '▼';
+            transition: transform 0.3s ease;
+        }
+        .filter-section.collapsed h4::after {
+            transform: rotate(-90deg);
+        }
+        .filter-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .filter-chip {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 6px 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .filter-chip:hover {
+            background: var(--hover-color);
+            transform: translateY(-1px);
+        }
+        .filter-chip.active {
+            background: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+        .filter-chip input {
+            display: none;
+        }
+        /* Vendor Color Classes */
+        .filter-chip.vendor-aws { border-left: 4px solid var(--aws-color); }
+        .filter-chip.vendor-aws.active { background: var(--aws-color); }
+        .filter-chip.vendor-azure { border-left: 4px solid var(--azure-color); }
+        .filter-chip.vendor-azure.active { background: var(--azure-color); }
+        .filter-chip.vendor-gcp { border-left: 4px solid var(--gcp-color); }
+        .filter-chip.vendor-gcp.active { background: var(--gcp-color); }
+        .filter-chip.vendor-oracle { border-left: 4px solid var(--oracle-color); }
+        .filter-chip.vendor-oracle.active { background: var(--oracle-color); }
+        .filter-chip.vendor-ibm { border-left: 4px solid var(--ibm-color); }
+        .filter-chip.vendor-ibm.active { background: var(--ibm-color); }
+        /* Category Color Classes */
+        .filter-chip.category-compute { border-left: 4px solid var(--compute-color); }
+        .filter-chip.category-compute.active { background: var(--compute-color); }
+        .filter-chip.category-storage { border-left: 4px solid var(--storage-color); }
+        .filter-chip.category-storage.active { background: var(--storage-color); }
+        .filter-chip.category-database { border-left: 4px solid var(--database-color); }
+        .filter-chip.category-database.active { background: var(--database-color); }
+        .filter-chip.category-networking { border-left: 4px solid var(--networking-color); }
+        .filter-chip.category-networking.active { background: var(--networking-color); }
+        .filter-chip.category-security { border-left: 4px solid var(--security-color); }
+        .filter-chip.category-security.active { background: var(--security-color); }
+        .filter-chip.category-ai-ml { border-left: 4px solid var(--ai-ml-color); }
+        .filter-chip.category-ai-ml.active { background: var(--ai-ml-color); }
+        .filter-chip.category-analytics { border-left: 4px solid var(--analytics-color); }
+        .filter-chip.category-analytics.active { background: var(--analytics-color); }
+        .filter-chip.category-containers { border-left: 4px solid var(--containers-color); }
+        .filter-chip.category-containers.active { background: var(--containers-color); }
+        .filter-chip.category-serverless { border-left: 4px solid var(--serverless-color); }
+        .filter-chip.category-serverless.active { background: var(--serverless-color); }
+        .filter-chip.category-monitoring { border-left: 4px solid var(--monitoring-color); }
+        .filter-chip.category-monitoring.active { background: var(--monitoring-color); }
+        .content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .stats {
+            padding: 15px 25px;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.95em;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .stats .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .stats .stat-item::before {
+            content: '📊';
+            font-size: 1.2em;
+        }
+        /* Vendor Badge Styles */
+        .vendor-badge {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: 500;
+            margin: 0 2px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .vendor-badge.vendor-aws {
+            background: rgba(255, 153, 0, 0.2);
+            border-color: var(--aws-color);
+            color: var(--aws-color);
+        }
+        .vendor-badge.vendor-azure {
+            background: rgba(0, 120, 212, 0.2);
+            border-color: var(--azure-color);
+            color: var(--azure-color);
+        }
+        .vendor-badge.vendor-gcp {
+            background: rgba(66, 133, 244, 0.2);
+            border-color: var(--gcp-color);
+            color: var(--gcp-color);
+        }
+        .vendor-badge.vendor-oracle {
+            background: rgba(248, 0, 0, 0.2);
+            border-color: var(--oracle-color);
+            color: var(--oracle-color);
+        }
+        .vendor-badge.vendor-ibm {
+            background: rgba(15, 98, 254, 0.2);
+            border-color: var(--ibm-color);
+            color: var(--ibm-color);
+        }
+        .table-container {
+            flex: 1;
+            overflow: auto;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            margin: 20px;
+            box-shadow: var(--shadow);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9em;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        th {
+            background: var(--header-bg);
+            position: sticky;
+            top: 0;
+            cursor: pointer;
+            user-select: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        th:hover {
+            background: var(--hover-color);
+        }
+        th.sort-asc::after {
+            content: ' ▲';
+            color: var(--accent-color);
+        }
+        th.sort-desc::after {
+            content: ' ▼';
+            color: var(--accent-color);
+        }
+        tbody tr {
+            transition: all 0.3s ease;
+        }
+        tbody tr:hover {
+            background: var(--hover-color);
+            transform: scale(1.01);
+        }
+        .service-link {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .service-link:hover {
+            color: var(--accent-color);
+            text-decoration: underline;
+        }
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid var(--border-color);
+            gap: 10px;
+        }
+        .pagination button {
+            padding: 8px 16px;
+            border-radius: 20px;
+            background: var(--secondary-color);
+        }
+        .pagination button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .pagination span {
+            font-weight: 500;
+            color: var(--accent-color);
+        }
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            pointer-events: none;
+        }
+        .toast {
+            background: var(--accent-color);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            margin-bottom: 10px;
+            box-shadow: var(--shadow);
+            animation: slideIn 0.3s ease, fadeOut 0.3s ease 3s forwards;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+        .toast.success {
+            background: var(--secondary-color);
+        }
+        .toast::before {
+            content: '✅';
+            font-size: 1.2em;
+        }
+        .toast.success::before {
+            content: '🎉';
+        }
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0;
+            }
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            animation: fadeIn 0.3s ease;
+        }
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            animation: scaleIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes scaleIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .modal-header h2 {
+            margin: 0;
+            color: var(--accent-color);
+        }
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5em;
+            cursor: pointer;
+            color: var(--text-color);
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+        .close-btn:hover {
+            opacity: 1;
+        }
+        .service-detail {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .detail-item {
+            background: rgba(255,255,255,0.05);
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+        .detail-item strong {
+            color: var(--secondary-color);
+        }
+        /* Interoperability Styles */
+        .interoperability-section {
+            grid-column: 1 / -1;
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+        .interoperability-section h3 {
+            margin: 0 0 15px 0;
+            color: var(--accent-color);
+            font-size: 1.2em;
+        }
+        .architecture-diagram {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        .service-node {
+            padding: 12px 20px;
+            border-radius: 25px;
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            text-align: center;
+            min-width: 150px;
+        }
+        .service-node:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .service-node.main-service {
+            background: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+        .service-node.related-service {
+            background: rgba(255,255,255,0.08);
+            border-color: var(--secondary-color);
+        }
+        .connections {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        .connection {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+        }
+        .connection::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            width: 2px;
+            height: 15px;
+            background: var(--secondary-color);
+        }
+        .relationship {
+            font-size: 0.8em;
+            color: var(--text-color);
+            opacity: 0.8;
+            text-align: center;
+            max-width: 150px;
+            line-height: 1.3;
+        }
+        .tooltip {
+            position: absolute;
+            background: rgba(0,0,0,0.9);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.8em;
+            max-width: 300px;
+            z-index: 1000;
+            display: none;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+        }
+        @media (max-width: 768px) {
+            main {
+                flex-direction: column;
+            }
+            aside {
+                width: 100%;
+                height: auto;
+                max-height: 300px;
+            }
+            .table-container {
+                margin: 10px;
+            }
+            .modal-content {
+                margin: 20px;
+                padding: 20px;
+            }
+            .service-detail {
+                grid-template-columns: 1fr;
+            }
+        }
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body data-theme="light">
+    <div class="welcome-section">
+        <h1>🌟 Cloud Services Universe</h1>
+        <p>Discover, compare, and analyze cloud services across major providers. Filter by vendor, category, or search for specific features to find the perfect solution for your needs.</p>
+    </div>
+    <header>
+        <div class="search-container">
+            <input type="text" id="search" placeholder="🔍 Search services, features, or vendors...">
+        </div>
+        <div class="controls">
+            <button onclick="toggleTheme()">🎨 Theme</button>
+            <button onclick="clearFilters()">🧹 Clear Filters</button>
+            <button onclick="exportCSV()">📊 Export</button>
+            <button onclick="showHelp()">❓ Help</button>
+        </div>
+    </header>
+    <main>
+        <aside>
+            <h3 onclick="toggleFilters()">Smart Filters</h3>
+            <div class="filter-section" id="vendor-section">
+                <h4 onclick="toggleSection('vendor')">🏢 Vendors</h4>
+                <div class="filter-content" id="vendor-filters"></div>
+            </div>
+            <div class="filter-section" id="category-section">
+                <h4 onclick="toggleSection('category')">📂 Categories</h4>
+                <div class="filter-content" id="category-filters"></div>
+            </div>
+        </aside>
+        <div class="content">
+            <div class="stats" id="stats">
+                <div class="stat-item" id="total-stat">Loading services...</div>
+                <div class="stat-item" id="filter-stat">All filters active</div>
+            </div>
+            <div class="table-container">
+                <table id="services-table">
+                    <thead id="table-head"></thead>
+                    <tbody id="table-body"></tbody>
+                </table>
+            </div>
+            <div class="pagination" id="pagination"></div>
+        </div>
+    </main>
+    <div class="toast-container" id="toast-container"></div>
+    <div class="modal" id="service-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Service Details</h2>
+                <button class="close-btn" onclick="closeModal()">×</button>
+            </div>
+            <div class="service-detail" id="service-detail"></div>
+        </div>
+    </div>
+    <div class="tooltip" id="tooltip"></div>
+    <script>
+        // Embedded data (same as before)
+        const data = {
+  "Containers_Orchestration": [
+    {
+      "Capability": "Managed Kubernetes",
+      "Service/Offering": "AWS EKS",
+      "Category/Function": "Kubernetes",
+      "Management model": "Managed control plane; self-managed worker nodes or Fargate",
+      "SLA / Availability": "99.95% control plane",
+      "Durability / HA": "Multi-AZ control plane",
+      "Scale / Quotas": "Cluster/node quotas; autoscaler",
+      "Regional / Global": "Regional; federation",
+      "Private connectivity name": "AWS PrivateLink (EKS API)",
+      "Network isolation": "Private endpoint for API server",
+      "Security (IAM/RBAC)": "IAM roles for SA (IRSA)",
+      "Encryption & CMEK": "KMS etcd enc.",
+      "Compliance / Sovereign": "HIPAA/FedRAMP (AWS)",
+      "Pricing units / SKUs": "Cluster-hour; Fargate vCPU",
+      "Free tier / credits": "Credits",
+      "Key limits / constraints": "Pod/ENI limits",
+      "Notable features": "EKS Anywhere; add-ons",
+      "Integration highlights": "ECR, CloudWatch, App Mesh",
+      "Docs (canonical)": "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html",
+      "Vendor": "AWS",
+      "FIPS endpoints / FIPS 140-2 support": "Yes (FIPS endpoints for many AWS APIs)",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "Moderate/High (service-dependent)",
+      "Data residency controls (SCC/VPC-SC/Policies)": "Org SCPs; VPC endpoints; PrivateLink",
+      "Region availability link": "https://aws.amazon.com/about-aws/global-infrastructure/regional-product-services/",
+      "Interoperates_With": [
+        {"service": "AWS ECR", "relationship": "Container registry integration", "category": "Containers Orchestration"},
+        {"service": "AWS CloudWatch", "relationship": "Monitoring and logging", "category": "Observability"},
+        {"service": "AWS App Mesh", "relationship": "Service mesh for microservices", "category": "Containers Orchestration"},
+        {"service": "AWS RDS", "relationship": "Database connectivity", "category": "Relational Databases"},
+        {"service": "AWS S3", "relationship": "Object storage for persistent volumes", "category": "Storage"}
+      ]
+    },
+    {
+      "Capability": "Managed Kubernetes",
+      "Service/Offering": "Azure AKS",
+      "Category/Function": "Kubernetes",
+      "Management model": "Managed control plane; nodepools",
+      "SLA / Availability": "SLA tier",
+      "Durability / HA": "Multi-zone nodes",
+      "Scale / Quotas": "Nodepool/cluster quotas",
+      "Regional / Global": "Regional; Arc",
+      "Private connectivity name": "Private Link",
+      "Network isolation": "Private clusters; NSGs",
+      "Security (IAM/RBAC)": "AAD/RBAC",
+      "Encryption & CMEK": "CMK",
+      "Compliance / Sovereign": "Azure Gov/FedRAMP High",
+      "Pricing units / SKUs": "Node-hours",
+      "Free tier / credits": "Credits",
+      "Key limits / constraints": "Pod/SLB limits",
+      "Notable features": "Fleet Manager",
+      "Integration highlights": "ACR, Monitor, AppGW Ingress",
+      "Docs (canonical)": "https://learn.microsoft.com/azure/aks/",
+      "Vendor": "Azure",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS-validated crypto (service-dependent)",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "High (Azure Gov)",
+      "Data residency controls (SCC/VPC-SC/Policies)": "Azure Policy/Blueprints; Private Link/VNet",
+      "Region availability link": "https://azure.microsoft.com/global-infrastructure/services/",
+      "Interoperates_With": [
+        {"service": "Azure ACR", "relationship": "Container registry integration", "category": "Containers Orchestration"},
+        {"service": "Azure Monitor", "relationship": "Monitoring and logging", "category": "Observability"},
+        {"service": "Azure App Gateway", "relationship": "Ingress controller and load balancing", "category": "Containers Orchestration"},
+        {"service": "Azure Database for PostgreSQL", "relationship": "Database connectivity", "category": "Relational Databases"},
+        {"service": "Azure Blob Storage", "relationship": "Object storage for persistent volumes", "category": "Storage"}
+      ]
+    },
+    {
+      "Capability": "Managed Kubernetes",
+      "Service/Offering": "GCP GKE",
+      "Category/Function": "Kubernetes",
+      "Management model": "Standard/Autopilot",
+      "SLA / Availability": "99.95% control plane",
+      "Durability / HA": "Regional clusters",
+      "Scale / Quotas": "Autopilot quotas",
+      "Regional / Global": "Regional/multi",
+      "Private connectivity name": "Private clusters; PSC",
+      "Network isolation": "Authorized networks",
+      "Security (IAM/RBAC)": "IAM+RBAC; Workload Identity",
+      "Encryption & CMEK": "CMEK (disks)",
+      "Compliance / Sovereign": "Assured Workloads",
+      "Pricing units / SKUs": "Cluster/pod quotas",
+      "Free tier / credits": "$300 credits",
+      "Key limits / constraints": "Pod/service limits",
+      "Notable features": "Autopilot; auto-scaling",
+      "Integration highlights": "Artifact Registry, Cloud Ops, Anthos",
+      "Docs (canonical)": "https://cloud.google.com/kubernetes-engine/docs/overview",
+      "Vendor": "GCP",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS 140-2 validated crypto",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "Moderate (program-dependent)",
+      "Data residency controls (SCC/VPC-SC/Policies)": "VPC SC; Assured Workloads; Org Policies",
+      "Region availability link": "https://cloud.google.com/about/locations"
+    },
+    {
+      "Capability": "Managed Kubernetes",
+      "Service/Offering": "Oracle OKE",
+      "Category/Function": "Kubernetes",
+      "Management model": "Managed control plane",
+      "SLA / Availability": "Service SLA",
+      "Durability / HA": "Multi-AD pools",
+      "Scale / Quotas": "Cluster/node quotas",
+      "Regional / Global": "Regional",
+      "Private connectivity name": "Private Endpoints",
+      "Network isolation": "VCN/NSG",
+      "Security (IAM/RBAC)": "OCI IAM",
+      "Encryption & CMEK": "OCI KMS",
+      "Compliance / Sovereign": "OCI programs",
+      "Pricing units / SKUs": "Node OCPU",
+      "Free tier / credits": "Credits",
+      "Key limits / constraints": "Service limits",
+      "Notable features": "NAP; autoscaler",
+      "Integration highlights": "OCIR, Logging",
+      "Docs (canonical)": "https://docs.oracle.com/iaas/Content/ContEng/Concepts/contengoverview.htm",
+      "Vendor": "Oracle",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS-validated crypto",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "Per OCI program",
+      "Data residency controls (SCC/VPC-SC/Policies)": "Compartments/policies; Private Endpoints",
+      "Region availability link": "https://www.oracle.com/cloud/data-regions/"
+    },
+    {
+      "Capability": "Managed Kubernetes",
+      "Service/Offering": "IBM ROKS",
+      "Category/Function": "Kubernetes/OpenShift",
+      "Management model": "Managed control plane",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "Multi-zone workers",
+      "Scale / Quotas": "Cluster quotas",
+      "Regional / Global": "Regional",
+      "Private connectivity name": "Private service endpoints",
+      "Network isolation": "VPC isolation",
+      "Security (IAM/RBAC)": "IBM IAM; OCP RBAC",
+      "Encryption & CMEK": "Key Protect/HPCS",
+      "Compliance / Sovereign": "IBM regulated clouds",
+      "Pricing units / SKUs": "Worker/hour",
+      "Free tier / credits": "Lite/credits",
+      "Key limits / constraints": "OCP limits",
+      "Notable features": "Managed upgrades",
+      "Integration highlights": "Registry, Logging, Monitoring",
+      "Docs (canonical)": "https://cloud.ibm.com/docs/openshift?topic=openshift-getting-started",
+      "Vendor": "IBM",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS 140-2 (HPCS options)",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "Per IBM Cloud for Government",
+      "Data residency controls (SCC/VPC-SC/Policies)": "VPC isolation; CIS",
+      "Region availability link": "https://cloud.ibm.com/docs/overview?topic=overview-locations"
+    }
+  ],
+  "Serverless": [
+    {
+      "Capability": "Functions",
+      "Service/Offering": "AWS Lambda",
+      "Category/Function": "Serverless compute",
+      "Management model": "Fully managed",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "Multi-AZ",
+      "Scale / Quotas": "Concurrency quotas; 15 min",
+      "Regional / Global": "Regional",
+      "Private connectivity name": "ENI to VPC",
+      "Network isolation": "Private subnets",
+      "Security (IAM/RBAC)": "IAM; resource policies",
+      "Encryption & CMEK": "KMS; TLS",
+      "Compliance / Sovereign": "HIPAA/FedRAMP (AWS)",
+      "Pricing units / SKUs": "Requests + GB-sec",
+      "Free tier / credits": "Free 1M/400kGBs",
+      "Key limits / constraints": "Pkg size/mem limits",
+      "Notable features": "Provisioned Concurrency",
+      "Integration highlights": "EventBridge/SNS/SQS/StepFn",
+      "Docs (canonical)": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
+      "Vendor": "AWS",
+      "FIPS endpoints / FIPS 140-2 support": "Yes (FIPS endpoints for control APIs)",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "Moderate/High (service-dependent)",
+      "Data residency controls (SCC/VPC-SC/Policies)": "Org SCPs; VPC endpoints; PrivateLink",
+      "Region availability link": "https://aws.amazon.com/about-aws/global-infrastructure/regional-product-services/"
+    },
+    {
+      "Capability": "Functions",
+      "Service/Offering": "Azure Functions",
+      "Category/Function": "Serverless compute",
+      "Management model": "Consumption/Premium/Dedicated",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "Zone redundancy",
+      "Scale / Quotas": "Concurrency/time limits",
+      "Regional / Global": "Regional",
+      "Private connectivity name": "VNet integration",
+      "Network isolation": "Private Endpoints",
+      "Security (IAM/RBAC)": "AAD/RBAC",
+      "Encryption & CMEK": "CMK",
+      "Compliance / Sovereign": "Azure Gov",
+      "Pricing units / SKUs": "Exec units + time",
+      "Free tier / credits": "Free grant",
+      "Key limits / constraints": "Timeout by plan",
+      "Notable features": "Always On (Premium)",
+      "Integration highlights": "Event Grid/Hubs, API Mgmt",
+      "Docs (canonical)": "https://learn.microsoft.com/azure/azure-functions/",
+      "Vendor": "Azure",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS-validated crypto",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "High",
+      "Data residency controls (SCC/VPC-SC/Policies)": "Azure Policy; Private Link",
+      "Region availability link": "https://azure.microsoft.com/global-infrastructure/services/"
+    },
+    {
+      "Capability": "Functions",
+      "Service/Offering": "GCP Cloud Functions & Run",
+      "Category/Function": "Serverless FaaS/containers",
+      "Management model": "Fully managed",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "Multi-zone",
+      "Scale / Quotas": "Concurrency/time limits",
+      "Regional / Global": "Regional",
+      "Private connectivity name": "Serverless VPC Access; PSC",
+      "Network isolation": "VPC SC",
+      "Security (IAM/RBAC)": "IAM",
+      "Encryption & CMEK": "CMEK (select)",
+      "Compliance / Sovereign": "Assured Workloads",
+      "Pricing units / SKUs": "Requests + CPU/mem",
+      "Free tier / credits": "$300 credits",
+      "Key limits / constraints": "Image/timeout limits",
+      "Notable features": "Min instances (Run)",
+      "Integration highlights": "Pub/Sub, Eventarc, API GW",
+      "Docs (canonical)": "https://cloud.google.com/functions/docs",
+      "Vendor": "GCP",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS 140-2 validated crypto",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "Moderate",
+      "Data residency controls (SCC/VPC-SC/Policies)": "VPC SC; Assured; Org Policies",
+      "Region availability link": "https://cloud.google.com/about/locations"
+    },
+    {
+      "Capability": "Functions",
+      "Service/Offering": "Oracle Functions",
+      "Category/Function": "Serverless compute",
+      "Management model": "Fully managed",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "Multi-AD",
+      "Scale / Quotas": "Concurrency limits",
+      "Regional / Global": "Regional",
+      "Private connectivity name": "Private Endpoints",
+      "Network isolation": "VCN",
+      "Security (IAM/RBAC)": "OCI IAM",
+      "Encryption & CMEK": "OCI KMS",
+      "Compliance / Sovereign": "OCI programs",
+      "Pricing units / SKUs": "Requests + GB-sec",
+      "Free tier / credits": "Always Free tier",
+      "Key limits / constraints": "Timeout/memory limits",
+      "Notable features": "Fn Project based",
+      "Integration highlights": "Events, API Gateway",
+      "Docs (canonical)": "https://docs.oracle.com/en-us/iaas/api/#/en/functions/",
+      "Vendor": "Oracle",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS-validated crypto",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "Per OCI program",
+      "Data residency controls (SCC/VPC-SC/Policies)": "Compartments/policies; Private Endpoints",
+      "Region availability link": "https://www.oracle.com/cloud/data-regions/"
+    },
+    {
+      "Capability": "Functions",
+      "Service/Offering": "IBM Cloud Functions",
+      "Category/Function": "Serverless compute",
+      "Management model": "Fully managed",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "Multi-zone",
+      "Scale / Quotas": "Concurrency/timeouts",
+      "Regional / Global": "Regional",
+      "Private connectivity name": "Private service endpoints",
+      "Network isolation": "VPC isolation",
+      "Security (IAM/RBAC)": "IBM IAM",
+      "Encryption & CMEK": "Key Protect/HPCS",
+      "Compliance / Sovereign": "IBM regulated clouds",
+      "Pricing units / SKUs": "GB-sec + requests",
+      "Free tier / credits": "Free tier",
+      "Key limits / constraints": "Timeout/action limits",
+      "Notable features": "Apache OpenWhisk",
+      "Integration highlights": "Event Streams, API Connect",
+      "Docs (canonical)": "https://cloud.ibm.com/docs/openwhisk",
+      "Vendor": "IBM",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS 140-2 (HPCS options)",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "Per IBM Cloud for Government",
+      "Data residency controls (SCC/VPC-SC/Policies)": "VPC isolation; CIS",
+      "Region availability link": "https://cloud.ibm.com/docs/overview?topic=overview-locations"
+    }
+  ],
+  "Relational_Databases": [
+    {
+      "Capability": "Relational DB",
+      "Service/Offering": "Amazon Aurora",
+      "Category/Function": "RDBMS (MySQL/Postgres)",
+      "Management model": "Managed",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "6-way across 3 AZs",
+      "Scale / Quotas": "Serverless v2 autoscaling",
+      "Regional / Global": "Regional; Global DB",
+      "Private connectivity name": "PrivateLink",
+      "Network isolation": "VPC only",
+      "Security (IAM/RBAC)": "IAM auth",
+      "Encryption & CMEK": "KMS/TLS",
+      "Compliance / Sovereign": "HIPAA/FedRAMP (AWS)",
+      "Pricing units / SKUs": "ACU/instance + I/O",
+      "Free tier / credits": "Free trial",
+      "Key limits / constraints": "Size/connections",
+      "Notable features": "Backtrack; replicas",
+      "Integration highlights": "Lambda, DMS, Glue",
+      "Docs (canonical)": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html",
+      "Vendor": "AWS",
+      "FIPS endpoints / FIPS 140-2 support": "Yes (FIPS endpoints for APIs)",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "Moderate/High",
+      "Data residency controls (SCC/VPC-SC/Policies)": "Org SCPs; VPC endpoints",
+      "Region availability link": "https://aws.amazon.com/about-aws/global-infrastructure/regional-product-services/",
+      "Interoperates_With": [
+        {"service": "AWS Lambda", "relationship": "Serverless compute integration", "category": "Serverless"},
+        {"service": "AWS DMS", "relationship": "Database migration service", "category": "Migration Hybrid"},
+        {"service": "AWS Glue", "relationship": "ETL and data catalog", "category": "Data Analytics"},
+        {"service": "AWS CloudWatch", "relationship": "Monitoring and alerting", "category": "Observability"},
+        {"service": "AWS EKS", "relationship": "Container orchestration connectivity", "category": "Containers Orchestration"}
+      ]
+    },
+    {
+      "Capability": "Relational DB",
+      "Service/Offering": "Azure SQL Database",
+      "Category/Function": "Managed SQL Server",
+      "Management model": "Managed",
+      "SLA / Availability": "99.99%",
+      "Durability / HA": "Zone-redundant",
+      "Scale / Quotas": "vCore/DTU limits",
+      "Regional / Global": "Regional; Auto-failover",
+      "Private connectivity name": "Private Link",
+      "Network isolation": "VNet endpoints",
+      "Security (IAM/RBAC)": "AAD; RBAC",
+      "Encryption & CMEK": "TDE; CMK",
+      "Compliance / Sovereign": "FedRAMP High/HIPAA",
+      "Pricing units / SKUs": "vCore/DTU + storage",
+      "Free tier / credits": "Credits",
+      "Key limits / constraints": "DB size caps",
+      "Notable features": "Hyperscale/serverless",
+      "Integration highlights": "Synapse/ADF",
+      "Docs (canonical)": "https://learn.microsoft.com/azure/azure-sql/",
+      "Vendor": "Azure",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS-validated crypto",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "High",
+      "Data residency controls (SCC/VPC-SC/Policies)": "Azure Policy; Private Link",
+      "Region availability link": "https://azure.microsoft.com/global-infrastructure/services/"
+    },
+    {
+      "Capability": "Relational DB",
+      "Service/Offering": "Cloud SQL / AlloyDB",
+      "Category/Function": "Managed PG/MySQL; AlloyDB",
+      "Management model": "Managed",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "HA options",
+      "Scale / Quotas": "Conn/QPS quotas",
+      "Regional / Global": "Regional; cross-region replicas",
+      "Private connectivity name": "PSC",
+      "Network isolation": "Private IP; VPC SC",
+      "Security (IAM/RBAC)": "IAM DB Auth",
+      "Encryption & CMEK": "CMEK/TLS",
+      "Compliance / Sovereign": "Assured Workloads",
+      "Pricing units / SKUs": "Instance + storage + I/O",
+      "Free tier / credits": "$300 credits",
+      "Key limits / constraints": "Size/connections",
+      "Notable features": "Read pool / replicas",
+      "Integration highlights": "Dataflow/Vertex",
+      "Docs (canonical)": "https://cloud.google.com/sql/docs/",
+      "Vendor": "GCP",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS 140-2 validated crypto",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "Moderate",
+      "Data residency controls (SCC/VPC-SC/Policies)": "VPC SC; Assured; Org Policies",
+      "Region availability link": "https://cloud.google.com/about/locations"
+    },
+    {
+      "Capability": "Relational DB",
+      "Service/Offering": "Oracle Autonomous Database",
+      "Category/Function": "Managed Oracle DB",
+      "Management model": "Autonomous",
+      "SLA / Availability": "99.95%",
+      "Durability / HA": "Multi-AD; RAC",
+      "Scale / Quotas": "Auto-scaling",
+      "Regional / Global": "Regional",
+      "Private connectivity name": "Private Endpoints",
+      "Network isolation": "VCN/NSG",
+      "Security (IAM/RBAC)": "OCI IAM",
+      "Encryption & CMEK": "OCI KMS",
+      "Compliance / Sovereign": "OCI compliance programs",
+      "Pricing units / SKUs": "OCPU hours",
+      "Free tier / credits": "Always Free tier",
+      "Key limits / constraints": "Storage/OCPU limits",
+      "Notable features": "Auto-tuning; patching",
+      "Integration highlights": "Data Integration, Analytics",
+      "Docs (canonical)": "https://docs.oracle.com/en/cloud/paas/autonomous-database/",
+      "Vendor": "Oracle",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS-validated crypto",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "Per OCI program",
+      "Data residency controls (SCC/VPC-SC/Policies)": "Compartments/policies; Private Endpoints",
+      "Region availability link": "https://www.oracle.com/cloud/data-regions/"
+    },
+    {
+      "Capability": "Relational DB",
+      "Service/Offering": "IBM Db2 on Cloud",
+      "Category/Function": "Managed Db2",
+      "Management model": "Managed",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "HA options",
+      "Scale / Quotas": "Scaling plans",
+      "Regional / Global": "Regional",
+      "Private connectivity name": "Private service endpoints",
+      "Network isolation": "VPC isolation",
+      "Security (IAM/RBAC)": "IBM IAM",
+      "Encryption & CMEK": "Key Protect/HPCS",
+      "Compliance / Sovereign": "IBM regulated clouds",
+      "Pricing units / SKUs": "Database units",
+      "Free tier / credits": "Lite plan",
+      "Key limits / constraints": "Storage/connection limits",
+      "Notable features": "Columnar; time travel",
+      "Integration highlights": "Watson, DataStage",
+      "Docs (canonical)": "https://cloud.ibm.com/docs/Db2onCloud",
+      "Vendor": "IBM",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS 140-2 (HPCS options)",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "Per IBM Cloud for Government",
+      "Data residency controls (SCC/VPC-SC/Policies)": "VPC isolation; CIS",
+      "Region availability link": "https://cloud.ibm.com/docs/overview?topic=overview-locations"
+    }
+  ],
+  "Data_Analytics": [
+    {
+      "Capability": "Data Warehouse",
+      "Service/Offering": "Amazon Redshift",
+      "Category/Function": "Warehouse",
+      "Management model": "Managed",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "RA3; cross-AZ",
+      "Scale / Quotas": "Concurrency scaling",
+      "Regional / Global": "Regional",
+      "Private connectivity name": "PrivateLink",
+      "Network isolation": "VPC",
+      "Security (IAM/RBAC)": "IAM; RBAC",
+      "Encryption & CMEK": "KMS/TLS",
+      "Compliance / Sovereign": "HIPAA/FedRAMP (AWS)",
+      "Pricing units / SKUs": "Node hours + storage",
+      "Free tier / credits": "Free trial",
+      "Key limits / constraints": "Concurrency quotas",
+      "Notable features": "Spectrum; AQUA",
+      "Integration highlights": "S3/Glue/QuickSight",
+      "Docs (canonical)": "https://docs.aws.amazon.com/redshift/latest/dg/c-redshift-overview.html",
+      "Vendor": "AWS",
+      "FIPS endpoints / FIPS 140-2 support": "Yes (FIPS endpoints for APIs)",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "Moderate/High",
+      "Data residency controls (SCC/VPC-SC/Policies)": "Org SCPs; VPC endpoints",
+      "Region availability link": "https://aws.amazon.com/about-aws/global-infrastructure/regional-product-services/"
+    },
+    {
+      "Capability": "Data Warehouse",
+      "Service/Offering": "BigQuery",
+      "Category/Function": "Serverless DWH",
+      "Management model": "Serverless",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "Replicated storage",
+      "Scale / Quotas": "Slots/capacity",
+      "Regional / Global": "Multi-region/region",
+      "Private connectivity name": "PSC",
+      "Network isolation": "VPC SC",
+      "Security (IAM/RBAC)": "IAM",
+      "Encryption & CMEK": "CMEK",
+      "Compliance / Sovereign": "Assured Workloads",
+      "Pricing units / SKUs": "Bytes processed or slots",
+      "Free tier / credits": "$300 credits",
+      "Key limits / constraints": "Quota per project",
+      "Notable features": "BI Engine; separation",
+      "Integration highlights": "Dataflow/Looker",
+      "Docs (canonical)": "https://cloud.google.com/bigquery/docs/overview",
+      "Vendor": "GCP",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS 140-2 validated crypto",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "Moderate",
+      "Data residency controls (SCC/VPC-SC/Policies)": "VPC SC; Assured; Org Policies",
+      "Region availability link": "https://cloud.google.com/about/locations"
+    },
+    {
+      "Capability": "Warehouse/Lakehouse",
+      "Service/Offering": "Azure Synapse / Fabric (Warehouse)",
+      "Category/Function": "DW/Lakehouse",
+      "Management model": "Managed",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "ZR options",
+      "Scale / Quotas": "DWU/capacity",
+      "Regional / Global": "Regional",
+      "Private connectivity name": "Private Link",
+      "Network isolation": "VNet",
+      "Security (IAM/RBAC)": "AAD/RBAC",
+      "Encryption & CMEK": "CMK",
+      "Compliance / Sovereign": "Azure Gov",
+      "Pricing units / SKUs": "DWU/capacity + storage",
+      "Free tier / credits": "Credits",
+      "Key limits / constraints": "Workspace limits",
+      "Notable features": "Serverless SQL; Spark",
+      "Integration highlights": "ADF/Power BI",
+      "Docs (canonical)": "https://learn.microsoft.com/azure/synapse-analytics/",
+      "Vendor": "Azure",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS-validated crypto",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "High",
+      "Data residency controls (SCC/VPC-SC/Policies)": "Azure Policy; Private Link",
+      "Region availability link": "https://azure.microsoft.com/global-infrastructure/services/"
+    },
+    {
+      "Capability": "Analytics Platform",
+      "Service/Offering": "Oracle Analytics Cloud",
+      "Category/Function": "BI/Analytics platform",
+      "Management model": "Managed",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "Multi-AD",
+      "Scale / Quotas": "User/connection limits",
+      "Regional / Global": "Regional",
+      "Private connectivity name": "Private Endpoints",
+      "Network isolation": "VCN",
+      "Security (IAM/RBAC)": "OCI IAM",
+      "Encryption & CMEK": "OCI KMS",
+      "Compliance / Sovereign": "OCI programs",
+      "Pricing units / SKUs": "OCPU hours",
+      "Free tier / credits": "Credits",
+      "Key limits / constraints": "Data size limits",
+      "Notable features": "Machine learning; DV",
+      "Integration highlights": "Autonomous DB, ADW",
+      "Docs (canonical)": "https://docs.oracle.com/en/cloud/paas/analytics-cloud/",
+      "Vendor": "Oracle",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS-validated crypto",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "Per OCI program",
+      "Data residency controls (SCC/VPC-SC/Policies)": "Compartments/policies; Private Endpoints",
+      "Region availability link": "https://www.oracle.com/cloud/data-regions/"
+    },
+    {
+      "Capability": "Data Platform",
+      "Service/Offering": "IBM Cloud Pak for Data",
+      "Category/Function": "Data science/analytics",
+      "Management model": "Managed",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "Multi-zone",
+      "Scale / Quotas": "Pod/resource limits",
+      "Regional / Global": "Regional",
+      "Private connectivity name": "Private service endpoints",
+      "Network isolation": "VPC isolation",
+      "Security (IAM/RBAC)": "IBM IAM",
+      "Encryption & CMEK": "Key Protect/HPCS",
+      "Compliance / Sovereign": "IBM regulated clouds",
+      "Pricing units / SKUs": "vCPU hours",
+      "Free tier / credits": "Lite/free tiers",
+      "Key limits / constraints": "Storage/compute limits",
+      "Notable features": "Watson Studio; AutoAI",
+      "Integration highlights": "Db2, Watson services",
+      "Docs (canonical)": "https://cloud.ibm.com/docs/cloud-pak-data",
+      "Vendor": "IBM",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS 140-2 (HPCS options)",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "Per IBM Cloud for Government",
+      "Data residency controls (SCC/VPC-SC/Policies)": "VPC isolation; CIS",
+      "Region availability link": "https://cloud.ibm.com/docs/overview?topic=overview-locations"
+    }
+  ],
+  "Security_IAM": [
+    {
+      "Capability": "Identity",
+      "Service/Offering": "AWS IAM / Organizations",
+      "Category/Function": "Identity & org",
+      "Management model": "Managed",
+      "SLA / Availability": "Service SLAs",
+      "Durability / HA": "Global control plane",
+      "Scale / Quotas": "Policy/role quotas",
+      "Regional / Global": "Global",
+      "Private connectivity name": "PrivateLink (some services)",
+      "Network isolation": "VPC endpoints to data services",
+      "Security (IAM/RBAC)": "IAM policies/SCPs",
+      "Encryption & CMEK": "KMS/CloudHSM",
+      "Compliance / Sovereign": "FedRAMP High/HIPAA/PCI",
+      "Pricing units / SKUs": "Free; some features billed",
+      "Free tier / credits": "\u2014",
+      "Key limits / constraints": "Policy sizes",
+      "Notable features": "SCPs; Permission Boundaries",
+      "Integration highlights": "CloudTrail/Config/Control Tower",
+      "Docs (canonical)": "https://docs.aws.amazon.com/iam/",
+      "Vendor": "AWS",
+      "FIPS endpoints / FIPS 140-2 support": "Yes (FIPS endpoints for many APIs)",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "High (GovCloud)",
+      "Data residency controls (SCC/VPC-SC/Policies)": "Org SCPs; VPC endpoints; PrivateLink",
+      "Region availability link": "https://aws.amazon.com/about-aws/global-infrastructure/regional-product-services/"
+    },
+    {
+      "Capability": "Key management",
+      "Service/Offering": "Azure Key Vault / Managed HSM",
+      "Category/Function": "KMS/HSM",
+      "Management model": "Managed",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "ZR for vault",
+      "Scale / Quotas": "Throughput/object limits",
+      "Regional / Global": "Regional",
+      "Private connectivity name": "Private Link",
+      "Network isolation": "VNet integration",
+      "Security (IAM/RBAC)": "AAD/RBAC",
+      "Encryption & CMEK": "CMK/HSM",
+      "Compliance / Sovereign": "Azure Gov",
+      "Pricing units / SKUs": "Ops + instance tier",
+      "Free tier / credits": "Credits",
+      "Key limits / constraints": "Vault limits",
+      "Notable features": "FIPS 140-2 Level 3 (Managed HSM)",
+      "Integration highlights": "Storage/SQL/AKS",
+      "Docs (canonical)": "https://learn.microsoft.com/azure/key-vault/general/",
+      "Vendor": "Azure",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS 140-2 validated",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "High",
+      "Data residency controls (SCC/VPC-SC/Policies)": "Policy; Private Link",
+      "Region availability link": "https://azure.microsoft.com/global-infrastructure/services/"
+    },
+    {
+      "Capability": "Key management",
+      "Service/Offering": "Google Cloud KMS / Cloud HSM",
+      "Category/Function": "KMS/HSM",
+      "Management model": "Managed",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "HA",
+      "Scale / Quotas": "Key ops quotas",
+      "Regional / Global": "Regional",
+      "Private connectivity name": "PSC",
+      "Network isolation": "VPC SC",
+      "Security (IAM/RBAC)": "IAM",
+      "Encryption & CMEK": "CMEK",
+      "Compliance / Sovereign": "Assured Workloads",
+      "Pricing units / SKUs": "Key ops",
+      "Free tier / credits": "$300 credits",
+      "Key limits / constraints": "Key/version limits",
+      "Notable features": "EKM (external keys)",
+      "Integration highlights": "GCS/BigQuery/PubSub",
+      "Docs (canonical)": "https://cloud.google.com/kms/docs",
+      "Vendor": "GCP",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS 140-2 validated",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "Moderate",
+      "Data residency controls (SCC/VPC-SC/Policies)": "VPC SC; Org Policies",
+      "Region availability link": "https://cloud.google.com/about/locations"
+    },
+    {
+      "Capability": "Identity",
+      "Service/Offering": "Oracle Identity Cloud Service",
+      "Category/Function": "IDaaS/IAM",
+      "Management model": "Managed",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "Multi-AD",
+      "Scale / Quotas": "User/app limits",
+      "Regional / Global": "Regional",
+      "Private connectivity name": "Private Endpoints",
+      "Network isolation": "VCN",
+      "Security (IAM/RBAC)": "OCI IAM",
+      "Encryption & CMEK": "OCI KMS",
+      "Compliance / Sovereign": "OCI programs",
+      "Pricing units / SKUs": "User/month",
+      "Free tier / credits": "Credits",
+      "Key limits / constraints": "User limits",
+      "Notable features": "Adaptive access; MFA",
+      "Integration highlights": "OCI services; AD federation",
+      "Docs (canonical)": "https://docs.oracle.com/en/cloud/paas/identity-cloud/",
+      "Vendor": "Oracle",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS-validated crypto",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "Per OCI program",
+      "Data residency controls (SCC/VPC-SC/Policies)": "Compartments/policies; Private Endpoints",
+      "Region availability link": "https://www.oracle.com/cloud/data-regions/"
+    },
+    {
+      "Capability": "Identity",
+      "Service/Offering": "IBM Cloud Identity",
+      "Category/Function": "IDaaS/IAM",
+      "Management model": "Managed",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "Multi-zone",
+      "Scale / Quotas": "User/app limits",
+      "Regional / Global": "Regional",
+      "Private connectivity name": "Private service endpoints",
+      "Network isolation": "VPC isolation",
+      "Security (IAM/RBAC)": "IBM IAM",
+      "Encryption & CMEK": "Key Protect/HPCS",
+      "Compliance / Sovereign": "IBM regulated clouds",
+      "Pricing units / SKUs": "User/month",
+      "Free tier / credits": "Lite/free tiers",
+      "Key limits / constraints": "User limits",
+      "Notable features": "App ID; SSO",
+      "Integration highlights": "IBM Cloud services",
+      "Docs (canonical)": "https://cloud.ibm.com/docs/account",
+      "Vendor": "IBM",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS 140-2 (HPCS options)",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "Per IBM Cloud for Government",
+      "Data residency controls (SCC/VPC-SC/Policies)": "VPC isolation; CIS",
+      "Region availability link": "https://cloud.ibm.com/docs/overview?topic=overview-locations"
+    }
+  ],
+  "Integration_Messaging": [
+    {
+      "Capability": "Queues",
+      "Service/Offering": "AWS SQS",
+      "Category/Function": "Queueing",
+      "Management model": "Managed",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "Multi-AZ",
+      "Scale / Quotas": "Throughput quotas",
+      "Regional / Global": "Regional",
+      "Private connectivity name": "PrivateLink",
+      "Network isolation": "VPC endpoints",
+      "Security (IAM/RBAC)": "IAM",
+      "Encryption & CMEK": "KMS SSE",
+      "Compliance / Sovereign": "HIPAA/FedRAMP (AWS)",
+      "Pricing units / SKUs": "Requests",
+      "Free tier / credits": "Free tier",
+      "Key limits / constraints": "Payload size limits",
+      "Notable features": "FIFO/Standard; DLQ",
+      "Integration highlights": "Lambda/EventBridge",
+      "Docs (canonical)": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
+      "Vendor": "AWS",
+      "FIPS endpoints / FIPS 140-2 support": "Yes (FIPS endpoints)",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "Moderate/High",
+      "Data residency controls (SCC/VPC-SC/Policies)": "Org SCPs; VPC endpoints",
+      "Region availability link": "https://aws.amazon.com/about-aws/global-infrastructure/regional-product-services/"
+    },
+    {
+      "Capability": "Event routing",
+      "Service/Offering": "Azure Event Grid",
+      "Category/Function": "Event routing",
+      "Management model": "Managed",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "HA",
+      "Scale / Quotas": "Throughput limits",
+      "Regional / Global": "Regional",
+      "Private connectivity name": "Private Link",
+      "Network isolation": "VNet endpoints",
+      "Security (IAM/RBAC)": "AAD/RBAC",
+      "Encryption & CMEK": "Encryption",
+      "Compliance / Sovereign": "Azure compliance",
+      "Pricing units / SKUs": "Operations",
+      "Free tier / credits": "Credits",
+      "Key limits / constraints": "Event size limits",
+      "Notable features": "Advanced filters",
+      "Integration highlights": "Functions/AKS/Logic Apps",
+      "Docs (canonical)": "https://learn.microsoft.com/azure/event-grid/overview",
+      "Vendor": "Azure",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS-validated crypto",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "High",
+      "Data residency controls (SCC/VPC-SC/Policies)": "Policy; Private Link",
+      "Region availability link": "https://azure.microsoft.com/global-infrastructure/services/"
+    },
+    {
+      "Capability": "Messaging",
+      "Service/Offering": "GCP Pub/Sub",
+      "Category/Function": "Pub/Sub",
+      "Management model": "Managed",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "HA",
+      "Scale / Quotas": "Quota limits",
+      "Regional / Global": "Regional/Global",
+      "Private connectivity name": "PSC",
+      "Network isolation": "VPC SC",
+      "Security (IAM/RBAC)": "IAM",
+      "Encryption & CMEK": "CMEK (Lite)",
+      "Compliance / Sovereign": "Assured Workloads",
+      "Pricing units / SKUs": "Ingest + egress",
+      "Free tier / credits": "$300 credits",
+      "Key limits / constraints": "Message size limits",
+      "Notable features": "Exactly-once; ordering",
+      "Integration highlights": "Dataflow/Functions",
+      "Docs (canonical)": "https://cloud.google.com/pubsub/docs/overview",
+      "Vendor": "GCP",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS 140-2 validated",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "Moderate",
+      "Data residency controls (SCC/VPC-SC/Policies)": "VPC SC; Org Policies",
+      "Region availability link": "https://cloud.google.com/about/locations"
+    },
+    {
+      "Capability": "Integration Platform",
+      "Service/Offering": "Oracle Integration Cloud",
+      "Category/Function": "iPaaS/ESB",
+      "Management model": "Managed",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "Multi-AD",
+      "Scale / Quotas": "Message/connection limits",
+      "Regional / Global": "Regional",
+      "Private connectivity name": "Private Endpoints",
+      "Network isolation": "VCN",
+      "Security (IAM/RBAC)": "OCI IAM",
+      "Encryption & CMEK": "OCI KMS",
+      "Compliance / Sovereign": "OCI programs",
+      "Pricing units / SKUs": "Message packs",
+      "Free tier / credits": "Credits",
+      "Key limits / constraints": "Message limits",
+      "Notable features": "Process automation; API mgmt",
+      "Integration highlights": "OCI services; SaaS apps",
+      "Docs (canonical)": "https://docs.oracle.com/en/cloud/paas/integration-cloud/",
+      "Vendor": "Oracle",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS-validated crypto",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "Per OCI program",
+      "Data residency controls (SCC/VPC-SC/Policies)": "Compartments/policies; Private Endpoints",
+      "Region availability link": "https://www.oracle.com/cloud/data-regions/"
+    },
+    {
+      "Capability": "Message Queue",
+      "Service/Offering": "IBM MQ on Cloud",
+      "Category/Function": "Managed MQ",
+      "Management model": "Managed",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "Multi-zone",
+      "Scale / Quotas": "Queue/connection limits",
+      "Regional / Global": "Regional",
+      "Private connectivity name": "Private service endpoints",
+      "Network isolation": "VPC isolation",
+      "Security (IAM/RBAC)": "IBM IAM",
+      "Encryption & CMEK": "Key Protect/HPCS",
+      "Compliance / Sovereign": "IBM regulated clouds",
+      "Pricing units / SKUs": "Instance hours",
+      "Free tier / credits": "Lite plan",
+      "Key limits / constraints": "Queue limits",
+      "Notable features": "JMS; XA transactions",
+      "Integration highlights": "Event Streams; App Connect",
+      "Docs (canonical)": "https://cloud.ibm.com/docs/mq-on-cloud",
+      "Vendor": "IBM",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS 140-2 (HPCS options)",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "Per IBM Cloud for Government",
+      "Data residency controls (SCC/VPC-SC/Policies)": "VPC isolation; CIS",
+      "Region availability link": "https://cloud.ibm.com/docs/overview?topic=overview-locations"
+    }
+  ],
+  "Observability": [
+    {
+      "Capability": "Logging",
+      "Service/Offering": "Amazon CloudWatch Logs",
+      "Category/Function": "Logging",
+      "Management model": "Managed",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "Multi-AZ",
+      "Scale / Quotas": "Ingestion quotas",
+      "Regional / Global": "Regional",
+      "Private connectivity name": "PrivateLink",
+      "Network isolation": "VPC endpoints",
+      "Security (IAM/RBAC)": "IAM",
+      "Encryption & CMEK": "KMS",
+      "Compliance / Sovereign": "HIPAA/FedRAMP (AWS)",
+      "Pricing units / SKUs": "Ingest GB + storage",
+      "Free tier / credits": "Free tier",
+      "Key limits / constraints": "Event size/retention",
+      "Notable features": "Log Insights",
+      "Integration highlights": "Lambda/ECS/EKS",
+      "Docs (canonical)": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html",
+      "Vendor": "AWS",
+      "FIPS endpoints / FIPS 140-2 support": "Yes (FIPS endpoints)",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "Moderate/High",
+      "Data residency controls (SCC/VPC-SC/Policies)": "Org SCPs; VPC endpoints",
+      "Region availability link": "https://aws.amazon.com/about-aws/global-infrastructure/regional-product-services/"
+    },
+    {
+      "Capability": "Metrics",
+      "Service/Offering": "Azure Monitor",
+      "Category/Function": "Metrics",
+      "Management model": "Managed",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "HA",
+      "Scale / Quotas": "Data point quotas",
+      "Regional / Global": "Regional",
+      "Private connectivity name": "Private Link",
+      "Network isolation": "Private endpoints",
+      "Security (IAM/RBAC)": "AAD/RBAC",
+      "Encryption & CMEK": "Encryption",
+      "Compliance / Sovereign": "Azure compliance",
+      "Pricing units / SKUs": "Ingest + retention",
+      "Free tier / credits": "Credits",
+      "Key limits / constraints": "Resource limits",
+      "Notable features": "Autoscale; alerts",
+      "Integration highlights": "AKS/Functions/VM",
+      "Docs (canonical)": "https://learn.microsoft.com/azure/azure-monitor/",
+      "Vendor": "Azure",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS-validated crypto",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "High",
+      "Data residency controls (SCC/VPC-SC/Policies)": "Policy; Private Link",
+      "Region availability link": "https://azure.microsoft.com/global-infrastructure/services/"
+    },
+    {
+      "Capability": "Observability",
+      "Service/Offering": "GCP Cloud Logging/Monitoring/Trace",
+      "Category/Function": "Observability",
+      "Management model": "Managed",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "HA",
+      "Scale / Quotas": "Quota limits",
+      "Regional / Global": "Regional/Global",
+      "Private connectivity name": "PSC",
+      "Network isolation": "VPC SC",
+      "Security (IAM/RBAC)": "IAM",
+      "Encryption & CMEK": "CMEK for sinks",
+      "Compliance / Sovereign": "Assured Workloads",
+      "Pricing units / SKUs": "Ingest GB + API calls",
+      "Free tier / credits": "$300 credits",
+      "Key limits / constraints": "Export limits",
+      "Notable features": "Managed Prometheus",
+      "Integration highlights": "GKE/Run/Functions",
+      "Docs (canonical)": "https://cloud.google.com/stackdriver",
+      "Vendor": "GCP",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS 140-2 validated",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "Moderate",
+      "Data residency controls (SCC/VPC-SC/Policies)": "VPC SC; Org Policies",
+      "Region availability link": "https://cloud.google.com/about/locations"
+    },
+    {
+      "Capability": "Log Analytics",
+      "Service/Offering": "Oracle Logging Analytics",
+      "Category/Function": "Log analytics",
+      "Management model": "Managed",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "Multi-AD",
+      "Scale / Quotas": "Log volume limits",
+      "Regional / Global": "Regional",
+      "Private connectivity name": "Private Endpoints",
+      "Network isolation": "VCN",
+      "Security (IAM/RBAC)": "OCI IAM",
+      "Encryption & CMEK": "OCI KMS",
+      "Compliance / Sovereign": "OCI programs",
+      "Pricing units / SKUs": "GB ingested",
+      "Free tier / credits": "Credits",
+      "Key limits / constraints": "Retention limits",
+      "Notable features": "ML insights; alerting",
+      "Integration highlights": "OCI services; custom logs",
+      "Docs (canonical)": "https://docs.oracle.com/en-us/iaas/logging-analytics/",
+      "Vendor": "Oracle",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS-validated crypto",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "Per OCI program",
+      "Data residency controls (SCC/VPC-SC/Policies)": "Compartments/policies; Private Endpoints",
+      "Region availability link": "https://www.oracle.com/cloud/data-regions/"
+    },
+    {
+      "Capability": "Log Analysis",
+      "Service/Offering": "IBM Log Analysis",
+      "Category/Function": "Log analytics",
+      "Management model": "Managed",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "Multi-zone",
+      "Scale / Quotas": "Log volume limits",
+      "Regional / Global": "Regional",
+      "Private connectivity name": "Private service endpoints",
+      "Network isolation": "VPC isolation",
+      "Security (IAM/RBAC)": "IBM IAM",
+      "Encryption & CMEK": "Key Protect/HPCS",
+      "Compliance / Sovereign": "IBM regulated clouds",
+      "Pricing units / SKUs": "GB ingested",
+      "Free tier / credits": "Lite plan",
+      "Key limits / constraints": "Retention limits",
+      "Notable features": "Elasticsearch; Kibana",
+      "Integration highlights": "IBM Cloud services",
+      "Docs (canonical)": "https://cloud.ibm.com/docs/log-analysis",
+      "Vendor": "IBM",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS 140-2 (HPCS options)",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "Per IBM Cloud for Government",
+      "Data residency controls (SCC/VPC-SC/Policies)": "VPC isolation; CIS",
+      "Region availability link": "https://cloud.ibm.com/docs/overview?topic=overview-locations"
+    }
+  ],
+  "AI_ML": [
+    {
+      "Capability": "ML Platform",
+      "Service/Offering": "Amazon SageMaker",
+      "Category/Function": "ML platform",
+      "Management model": "Managed",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "Multi-AZ",
+      "Scale / Quotas": "Instance/endpoint quotas",
+      "Regional / Global": "Regional",
+      "Private connectivity name": "PrivateLink",
+      "Network isolation": "VPC-only endpoints",
+      "Security (IAM/RBAC)": "IAM",
+      "Encryption & CMEK": "KMS/TLS",
+      "Compliance / Sovereign": "HIPAA/FedRAMP (AWS)",
+      "Pricing units / SKUs": "Instance hours + storage",
+      "Free tier / credits": "Free credits",
+      "Key limits / constraints": "Service quotas",
+      "Notable features": "JumpStart; pipelines",
+      "Integration highlights": "Bedrock/EMR/ECR",
+      "Docs (canonical)": "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html",
+      "Vendor": "AWS",
+      "FIPS endpoints / FIPS 140-2 support": "Yes (FIPS endpoints for many AWS APIs)",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "Moderate/High",
+      "Data residency controls (SCC/VPC-SC/Policies)": "Org SCPs; VPC endpoints",
+      "Region availability link": "https://aws.amazon.com/about-aws/global-infrastructure/regional-product-services/"
+    },
+    {
+      "Capability": "GenAI",
+      "Service/Offering": "Azure OpenAI Service",
+      "Category/Function": "Foundation models API",
+      "Management model": "Managed",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "HA",
+      "Scale / Quotas": "Rate limits",
+      "Regional / Global": "Regional",
+      "Private connectivity name": "Private Link",
+      "Network isolation": "VNet/Private endpoints",
+      "Security (IAM/RBAC)": "AAD/RBAC",
+      "Encryption & CMEK": "Encryption; CMK",
+      "Compliance / Sovereign": "Azure compliance",
+      "Pricing units / SKUs": "Tokens",
+      "Free tier / credits": "Limited credits",
+      "Key limits / constraints": "Payload/token limits",
+      "Notable features": "Content filters/Guardrails",
+      "Integration highlights": "Functions/Logic Apps",
+      "Docs (canonical)": "https://learn.microsoft.com/azure/ai-services/openai/",
+      "Vendor": "Azure",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS-validated crypto",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "High",
+      "Data residency controls (SCC/VPC-SC/Policies)": "Policy; Private Link",
+      "Region availability link": "https://azure.microsoft.com/global-infrastructure/services/"
+    },
+    {
+      "Capability": "ML Platform",
+      "Service/Offering": "Google Vertex AI",
+      "Category/Function": "ML platform",
+      "Management model": "Managed",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "HA",
+      "Scale / Quotas": "Quota limits",
+      "Regional / Global": "Regional",
+      "Private connectivity name": "PSC",
+      "Network isolation": "VPC SC",
+      "Security (IAM/RBAC)": "IAM",
+      "Encryption & CMEK": "CMEK (select)",
+      "Compliance / Sovereign": "Assured Workloads",
+      "Pricing units / SKUs": "Node hours + predictions",
+      "Free tier / credits": "$300 credits",
+      "Key limits / constraints": "Model/endpoint limits",
+      "Notable features": "AutoML; pipelines",
+      "Integration highlights": "BigQuery/Dataflow",
+      "Docs (canonical)": "https://cloud.google.com/vertex-ai/docs/overview",
+      "Vendor": "GCP",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS 140-2 validated",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "Moderate",
+      "Data residency controls (SCC/VPC-SC/Policies)": "VPC SC; Org Policies",
+      "Region availability link": "https://cloud.google.com/about/locations"
+    },
+    {
+      "Capability": "AI Services",
+      "Service/Offering": "Oracle AI Services",
+      "Category/Function": "AI/ML platform",
+      "Management model": "Managed",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "Multi-AD",
+      "Scale / Quotas": "API limits",
+      "Regional / Global": "Regional",
+      "Private connectivity name": "Private Endpoints",
+      "Network isolation": "VCN",
+      "Security (IAM/RBAC)": "OCI IAM",
+      "Encryption & CMEK": "OCI KMS",
+      "Compliance / Sovereign": "OCI programs",
+      "Pricing units / SKUs": "API calls",
+      "Free tier / credits": "Credits",
+      "Key limits / constraints": "Rate limits",
+      "Notable features": "Language; Vision; Speech",
+      "Integration highlights": "OCI services; custom models",
+      "Docs (canonical)": "https://docs.oracle.com/en-us/iaas/ai-services/",
+      "Vendor": "Oracle",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS-validated crypto",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "Per OCI program",
+      "Data residency controls (SCC/VPC-SC/Policies)": "Compartments/policies; Private Endpoints",
+      "Region availability link": "https://www.oracle.com/cloud/data-regions/"
+    },
+    {
+      "Capability": "AI Platform",
+      "Service/Offering": "IBM Watson / watsonx",
+      "Category/Function": "AI/ML platform",
+      "Management model": "Managed",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "Multi-zone",
+      "Scale / Quotas": "API/compute limits",
+      "Regional / Global": "Regional",
+      "Private connectivity name": "Private service endpoints",
+      "Network isolation": "VPC isolation",
+      "Security (IAM/RBAC)": "IBM IAM",
+      "Encryption & CMEK": "Key Protect/HPCS",
+      "Compliance / Sovereign": "IBM regulated clouds",
+      "Pricing units / SKUs": "API calls/compute",
+      "Free tier / credits": "Lite plans",
+      "Key limits / constraints": "Rate/compute limits",
+      "Notable features": "Foundation models; tuning",
+      "Integration highlights": "IBM Cloud services",
+      "Docs (canonical)": "https://cloud.ibm.com/docs/watson",
+      "Vendor": "IBM",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS 140-2 (HPCS options)",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "Per IBM Cloud for Government",
+      "Data residency controls (SCC/VPC-SC/Policies)": "VPC isolation; CIS",
+      "Region availability link": "https://cloud.ibm.com/docs/overview?topic=overview-locations"
+    }
+  ],
+  "Migration_Hybrid": [
+    {
+      "Capability": "Hybrid/Edge",
+      "Service/Offering": "AWS Outposts / Snow / Local Zones",
+      "Category/Function": "Hybrid/edge",
+      "Management model": "Managed hardware/service",
+      "SLA / Availability": "Per service",
+      "Durability / HA": "HA",
+      "Scale / Quotas": "Capacity limits",
+      "Regional / Global": "Regional/Edge",
+      "Private connectivity name": "Direct Connect/PrivateLink",
+      "Network isolation": "VPC integration",
+      "Security (IAM/RBAC)": "IAM",
+      "Encryption & CMEK": "KMS/HSM",
+      "Compliance / Sovereign": "Compliance",
+      "Pricing units / SKUs": "Per-service",
+      "Free tier / credits": "Programs",
+      "Key limits / constraints": "Device limits",
+      "Notable features": "Edge compute/storage",
+      "Integration highlights": "EKS/ECS/RDS on Outposts",
+      "Docs (canonical)": "https://docs.aws.amazon.com/outposts/",
+      "Vendor": "AWS",
+      "FIPS endpoints / FIPS 140-2 support": "Yes (FIPS endpoints)",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "High (GovCloud)",
+      "Data residency controls (SCC/VPC-SC/Policies)": "Org SCPs; VPC endpoints",
+      "Region availability link": "https://aws.amazon.com/about-aws/global-infrastructure/regional-product-services/"
+    },
+    {
+      "Capability": "Hybrid control",
+      "Service/Offering": "Azure Arc / Stack HCI",
+      "Category/Function": "Hybrid control",
+      "Management model": "Managed",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "HA",
+      "Scale / Quotas": "Scale limits",
+      "Regional / Global": "Regional + on-prem",
+      "Private connectivity name": "Private Link",
+      "Network isolation": "VNet/ExpressRoute",
+      "Security (IAM/RBAC)": "AAD/RBAC",
+      "Encryption & CMEK": "Encryption",
+      "Compliance / Sovereign": "Azure compliance",
+      "Pricing units / SKUs": "Per node/capacity",
+      "Free tier / credits": "Credits",
+      "Key limits / constraints": "Cluster limits",
+      "Notable features": "Policy/Config GitOps",
+      "Integration highlights": "AKS on HCI",
+      "Docs (canonical)": "https://learn.microsoft.com/azure/azure-arc/overview",
+      "Vendor": "Azure",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS-validated crypto",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "High",
+      "Data residency controls (SCC/VPC-SC/Policies)": "Policy; Private Link",
+      "Region availability link": "https://azure.microsoft.com/global-infrastructure/services/"
+    },
+    {
+      "Capability": "Hybrid/Multi-cloud",
+      "Service/Offering": "Google Anthos / Distributed Cloud",
+      "Category/Function": "Hybrid/multi",
+      "Management model": "Managed",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "HA",
+      "Scale / Quotas": "Cluster limits",
+      "Regional / Global": "Regional + edge",
+      "Private connectivity name": "PSC",
+      "Network isolation": "VPC networking",
+      "Security (IAM/RBAC)": "IAM",
+      "Encryption & CMEK": "Encryption",
+      "Compliance / Sovereign": "Assured Workloads",
+      "Pricing units / SKUs": "Per cluster/node",
+      "Free tier / credits": "$300 credits",
+      "Key limits / constraints": "Limits",
+      "Notable features": "Service Mesh/Config Mgmt",
+      "Integration highlights": "GKE on-prem/bare metal",
+      "Docs (canonical)": "https://cloud.google.com/anthos/docs",
+      "Vendor": "GCP",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS 140-2 validated",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "Moderate",
+      "Data residency controls (SCC/VPC-SC/Policies)": "VPC SC; Org Policies",
+      "Region availability link": "https://cloud.google.com/about/locations"
+    },
+    {
+      "Capability": "Dedicated Cloud",
+      "Service/Offering": "Oracle Cloud@Customer",
+      "Category/Function": "Dedicated cloud",
+      "Management model": "Customer data center",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "Multi-AD",
+      "Scale / Quotas": "Rack capacity",
+      "Regional / Global": "On-premises",
+      "Private connectivity name": "Private connectivity",
+      "Network isolation": "Customer network",
+      "Security (IAM/RBAC)": "OCI IAM",
+      "Encryption & CMEK": "OCI KMS",
+      "Compliance / Sovereign": "OCI programs",
+      "Pricing units / SKUs": "Per rack/OCPU",
+      "Free tier / credits": "N/A",
+      "Key limits / constraints": "Rack limits",
+      "Notable features": "Full OCI stack on-prem",
+      "Integration highlights": "Customer infrastructure",
+      "Docs (canonical)": "https://www.oracle.com/cloud/cloud-at-customer/",
+      "Vendor": "Oracle",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS-validated crypto",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "Per OCI program",
+      "Data residency controls (SCC/VPC-SC/Policies)": "Customer data center",
+      "Region availability link": "https://www.oracle.com/cloud/data-regions/"
+    },
+    {
+      "Capability": "Hybrid Cloud",
+      "Service/Offering": "IBM Cloud Satellite",
+      "Category/Function": "Hybrid/multi-cloud",
+      "Management model": "Customer infrastructure",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "Multi-zone",
+      "Scale / Quotas": "Location/cluster limits",
+      "Regional / Global": "Edge/on-prem",
+      "Private connectivity name": "Private connectivity",
+      "Network isolation": "Customer network",
+      "Security (IAM/RBAC)": "IBM IAM",
+      "Encryption & CMEK": "Key Protect/HPCS",
+      "Compliance / Sovereign": "IBM regulated clouds",
+      "Pricing units / SKUs": "Per location/host",
+      "Free tier / credits": "N/A",
+      "Key limits / constraints": "Location limits",
+      "Notable features": "Anywhere deployment",
+      "Integration highlights": "Multi-cloud management",
+      "Docs (canonical)": "https://cloud.ibm.com/docs/satellite",
+      "Vendor": "IBM",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS 140-2 (HPCS options)",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "Per IBM Cloud for Government",
+      "Data residency controls (SCC/VPC-SC/Policies)": "Customer infrastructure",
+      "Region availability link": "https://cloud.ibm.com/docs/overview?topic=overview-locations"
+    }
+  ],
+  "Edge_IoT": [
+    {
+      "Capability": "IoT",
+      "Service/Offering": "AWS IoT Core / Greengrass",
+      "Category/Function": "IoT platform/edge",
+      "Management model": "Managed",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "HA",
+      "Scale / Quotas": "Thing/registry limits",
+      "Regional / Global": "Regional + edge",
+      "Private connectivity name": "PrivateLink",
+      "Network isolation": "VPC endpoints",
+      "Security (IAM/RBAC)": "IAM/IoT policies",
+      "Encryption & CMEK": "KMS/TLS",
+      "Compliance / Sovereign": "HIPAA (where listed)",
+      "Pricing units / SKUs": "Messages + registry",
+      "Free tier / credits": "Free tier",
+      "Key limits / constraints": "Message/topic limits",
+      "Notable features": "Shadows; rules engine",
+      "Integration highlights": "Lambda/Kinesis/S3",
+      "Docs (canonical)": "https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html",
+      "Vendor": "AWS",
+      "FIPS endpoints / FIPS 140-2 support": "Yes (FIPS endpoints)",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "Moderate/High",
+      "Data residency controls (SCC/VPC-SC/Policies)": "Org SCPs; VPC endpoints",
+      "Region availability link": "https://aws.amazon.com/about-aws/global-infrastructure/regional-product-services/"
+    },
+    {
+      "Capability": "IoT",
+      "Service/Offering": "Azure IoT Hub / Edge",
+      "Category/Function": "IoT platform/edge",
+      "Management model": "Managed",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "HA",
+      "Scale / Quotas": "Units/throughput limits",
+      "Regional / Global": "Regional + edge",
+      "Private connectivity name": "Private Link",
+      "Network isolation": "VNet integration",
+      "Security (IAM/RBAC)": "AAD/RBAC",
+      "Encryption & CMEK": "CMK",
+      "Compliance / Sovereign": "Azure compliance",
+      "Pricing units / SKUs": "Units/messages",
+      "Free tier / credits": "Credits",
+      "Key limits / constraints": "Per hub limits",
+      "Notable features": "Twins; DPS",
+      "Integration highlights": "Functions/Stream Analytics",
+      "Docs (canonical)": "https://learn.microsoft.com/azure/iot-hub/about-iot-hub",
+      "Vendor": "Azure",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS-validated crypto",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "High",
+      "Data residency controls (SCC/VPC-SC/Policies)": "Policy; Private Link",
+      "Region availability link": "https://azure.microsoft.com/global-infrastructure/services/"
+    },
+    {
+      "Capability": "IoT",
+      "Service/Offering": "Google Cloud IoT Core",
+      "Category/Function": "IoT platform",
+      "Management model": "Managed",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "HA",
+      "Scale / Quotas": "Device/registry limits",
+      "Regional / Global": "Regional",
+      "Private connectivity name": "PSC",
+      "Network isolation": "VPC SC",
+      "Security (IAM/RBAC)": "IAM",
+      "Encryption & CMEK": "CMEK",
+      "Compliance / Sovereign": "Assured Workloads",
+      "Pricing units / SKUs": "Devices + data",
+      "Free tier / credits": "$300 credits",
+      "Key limits / constraints": "Device limits",
+      "Notable features": "MQTT; device mgmt",
+      "Integration highlights": "Pub/Sub/BigQuery",
+      "Docs (canonical)": "https://cloud.google.com/iot/docs",
+      "Vendor": "GCP",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS 140-2 validated",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "Moderate",
+      "Data residency controls (SCC/VPC-SC/Policies)": "VPC SC; Org Policies",
+      "Region availability link": "https://cloud.google.com/about/locations"
+    },
+    {
+      "Capability": "IoT",
+      "Service/Offering": "Oracle IoT Cloud Service",
+      "Category/Function": "IoT platform",
+      "Management model": "Managed",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "Multi-AD",
+      "Scale / Quotas": "Device/message limits",
+      "Regional / Global": "Regional",
+      "Private connectivity name": "Private Endpoints",
+      "Network isolation": "VCN",
+      "Security (IAM/RBAC)": "OCI IAM",
+      "Encryption & CMEK": "OCI KMS",
+      "Compliance / Sovereign": "OCI programs",
+      "Pricing units / SKUs": "Devices + messages",
+      "Free tier / credits": "Credits",
+      "Key limits / constraints": "Device limits",
+      "Notable features": "Digital twin; analytics",
+      "Integration highlights": "Integration Cloud; Analytics",
+      "Docs (canonical)": "https://docs.oracle.com/en/cloud/paas/iot-cloud/index.html",
+      "Vendor": "Oracle",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS-validated crypto",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "Per OCI program",
+      "Data residency controls (SCC/VPC-SC/Policies)": "Compartments/policies; Private Endpoints",
+      "Region availability link": "https://www.oracle.com/cloud/data-regions/"
+    },
+    {
+      "Capability": "IoT",
+      "Service/Offering": "IBM Watson IoT Platform",
+      "Category/Function": "IoT platform",
+      "Management model": "Managed",
+      "SLA / Availability": "SLA",
+      "Durability / HA": "Multi-zone",
+      "Scale / Quotas": "Device/app limits",
+      "Regional / Global": "Regional",
+      "Private connectivity name": "Private service endpoints",
+      "Network isolation": "VPC isolation",
+      "Security (IAM/RBAC)": "IBM IAM",
+      "Encryption & CMEK": "Key Protect/HPCS",
+      "Compliance / Sovereign": "IBM regulated clouds",
+      "Pricing units / SKUs": "Devices + data",
+      "Free tier / credits": "Lite plan",
+      "Key limits / constraints": "Device limits",
+      "Notable features": "Edge analytics; blockchain",
+      "Integration highlights": "Watson services; Event Streams",
+      "Docs (canonical)": "https://cloud.ibm.com/docs/iot-platform",
+      "Vendor": "IBM",
+      "FIPS endpoints / FIPS 140-2 support": "FIPS 140-2 (HPCS options)",
+      "HIPAA-eligible": "Yes (where listed)",
+      "FedRAMP (level if applicable)": "Per IBM Cloud for Government",
+      "Data residency controls (SCC/VPC-SC/Policies)": "VPC isolation; CIS",
+      "Region availability link": "https://cloud.ibm.com/docs/overview?topic=overview-locations"
+    }
+  ],
+  "Cost_Billing_Governance": [
+    {
+      "Capability": "Cost mgmt",
+      "Service/Offering": "AWS Cost Explorer/Budgets/CUR",
+      "Category/Function": "Billing",
+      "Management model": "Managed",
+      "SLA / Availability": "\u2014",
+      "Durability / HA": "\u2014",
+      "Scale / Quotas": "Report/API limits",
+      "Regional / Global": "Global/Regional",
+      "Private connectivity name": "\u2014",
+      "Network isolation": "\u2014",
+      "Security (IAM/RBAC)": "IAM",
+      "Encryption & CMEK": "\u2014",
+      "Compliance / Sovereign": "\u2014",
+      "Pricing units / SKUs": "Per service pricing",
+      "Free tier / credits": "Free tiers",
+      "Key limits / constraints": "Limits",
+      "Notable features": "Savings Plans/RI/Spot",
+      "Integration highlights": "Organizations/Control Tower",
+      "Docs (canonical)": "https://docs.aws.amazon.com/cost-management/latest/userguide/what-is-cost-management.html",
+      "Vendor": "AWS",
+      "FIPS endpoints / FIPS 140-2 support": "\u2014",
+      "HIPAA-eligible": "\u2014",
+      "FedRAMP (level if applicable)": "\u2014",
+      "Data residency controls (SCC/VPC-SC/Policies)": "Org SCPs",
+      "Region availability link": "https://aws.amazon.com/about-aws/global-infrastructure/regional-product-services/"
+    },
+    {
+      "Capability": "Cost mgmt",
+      "Service/Offering": "Azure Cost Management + Billing",
+      "Category/Function": "Billing",
+      "Management model": "Managed",
+      "SLA / Availability": "\u2014",
+      "Durability / HA": "\u2014",
+      "Scale / Quotas": "Limits",
+      "Regional / Global": "Global",
+      "Private connectivity name": "\u2014",
+      "Network isolation": "\u2014",
+      "Security (IAM/RBAC)": "AAD/RBAC",
+      "Encryption & CMEK": "\u2014",
+      "Compliance / Sovereign": "\u2014",
+      "Pricing units / SKUs": "Per service pricing",
+      "Free tier / credits": "Free",
+      "Key limits / constraints": "Limits",
+      "Notable features": "Reservations/Savings",
+      "Integration highlights": "Mgmt Groups/Policy",
+      "Docs (canonical)": "https://learn.microsoft.com/azure/cost-management-billing/",
+      "Vendor": "Azure",
+      "FIPS endpoints / FIPS 140-2 support": "\u2014",
+      "HIPAA-eligible": "\u2014",
+      "FedRAMP (level if applicable)": "\u2014",
+      "Data residency controls (SCC/VPC-SC/Policies)": "Policy",
+      "Region availability link": "https://azure.microsoft.com/global-infrastructure/services/"
+    },
+    {
+      "Capability": "Cost mgmt",
+      "Service/Offering": "GCP Billing + CUD",
+      "Category/Function": "Billing",
+      "Management model": "Managed",
+      "SLA / Availability": "\u2014",
+      "Durability / HA": "\u2014",
+      "Scale / Quotas": "Quotas",
+      "Regional / Global": "Global",
+      "Private connectivity name": "\u2014",
+      "Network isolation": "\u2014",
+      "Security (IAM/RBAC)": "IAM",
+      "Encryption & CMEK": "\u2014",
+      "Compliance / Sovereign": "\u2014",
+      "Pricing units / SKUs": "Per service pricing; CUD",
+      "Free tier / credits": "$300 credits",
+      "Key limits / constraints": "Limits",
+      "Notable features": "Committed Use/Spot",
+      "Integration highlights": "Org policies",
+      "Docs (canonical)": "https://cloud.google.com/billing/docs",
+      "Vendor": "GCP",
+      "FIPS endpoints / FIPS 140-2 support": "\u2014",
+      "HIPAA-eligible": "\u2014",
+      "FedRAMP (level if applicable)": "\u2014",
+      "Data residency controls (SCC/VPC-SC/Policies)": "Org Policies",
+      "Region availability link": "https://cloud.google.com/about/locations"
+    }
+  ]
+};
+
+        // Flatten data
+        const allServices = Object.entries(data).flatMap(([cat, services]) => 
+            services.map(s => ({ ...s, Category: cat.replace(/_/g, ' ') }))
+        );
+
+        let filteredServices = [...allServices];
+        let currentPage = 1;
+        const itemsPerPage = 25;
+        let sortColumn = null;
+        let sortDirection = 'asc';
+
+        // Storage utility that works with file:// protocol
+        const storage = {
+            get: function(key, defaultValue = null) {
+                try {
+                    // Try localStorage first (works with http://)
+                    return localStorage.getItem(key) || defaultValue;
+                } catch (e) {
+                    // Fallback to cookies (works with file://)
+                    const cookies = document.cookie.split(';');
+                    for (let cookie of cookies) {
+                        const [name, value] = cookie.trim().split('=');
+                        if (name === key) {
+                            return decodeURIComponent(value);
+                        }
+                    }
+                    return defaultValue;
+                }
+            },
+            set: function(key, value) {
+                try {
+                    // Try localStorage first
+                    localStorage.setItem(key, value);
+                } catch (e) {
+                    // Fallback to cookies
+                    const expires = new Date();
+                    expires.setFullYear(expires.getFullYear() + 1); // Expire in 1 year
+                    document.cookie = `${key}=${encodeURIComponent(value)}; expires=${expires.toUTCString()}; path=/`;
+                }
+            },
+            remove: function(key) {
+                try {
+                    localStorage.removeItem(key);
+                } catch (e) {
+                    // Remove cookie by setting expired date
+                    document.cookie = `${key}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`;
+                }
+            }
+        };
+
+        // Load saved preferences
+        const savedFilters = JSON.parse(storage.get('filters', '{}'));
+        const savedTheme = storage.get('theme', 'light');
+        document.body.setAttribute('data-theme', savedTheme);
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderFilters();
+            
+            // Apply saved filter states to chips
+            if (savedFilters.vendors && savedFilters.vendors.length > 0) {
+                document.querySelectorAll('#vendor-filters .filter-chip').forEach(chip => {
+                    if (!savedFilters.vendors.includes(chip.textContent)) {
+                        chip.classList.remove('active');
+                    }
+                });
+            }
+            if (savedFilters.categories && savedFilters.categories.length > 0) {
+                document.querySelectorAll('#category-filters .filter-chip').forEach(chip => {
+                    if (!savedFilters.categories.includes(chip.textContent)) {
+                        chip.classList.remove('active');
+                    }
+                });
+            }
+            
+            renderTable();
+            updateStats();
+            // Apply saved search
+            if (savedFilters.search) {
+                document.getElementById('search').value = savedFilters.search;
+                filterServices();
+            } else if (savedFilters.vendors || savedFilters.categories) {
+                // If we have saved vendor/category filters but no search, still apply filtering
+                filterServices();
+            }
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '/') {
+                e.preventDefault();
+                document.getElementById('search').focus();
+            } else if (e.key === 'f') {
+                toggleFullscreen();
+            } else if (e.key === 'e') {
+                exportCSV();
+            } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+                navigateRows(e.key);
+            }
+        });
+
+        function renderFilters() {
+            const vendors = [...new Set(allServices.map(s => s.Vendor))];
+            const categories = [...new Set(allServices.map(s => s.Category))];
+            
+            // Helper function to get CSS class for vendor
+            const getVendorClass = (vendor) => {
+                const vendorMap = {
+                    'AWS': 'vendor-aws',
+                    'Azure': 'vendor-azure', 
+                    'GCP': 'vendor-gcp',
+                    'Oracle': 'vendor-oracle',
+                    'IBM': 'vendor-ibm'
+                };
+                return vendorMap[vendor] || '';
+            };
+            
+            // Helper function to get CSS class for category
+            const getCategoryClass = (category) => {
+                const categoryMap = {
+                    'Compute': 'category-compute',
+                    'Storage': 'category-storage',
+                    'Relational Databases': 'category-database',
+                    'Data Analytics': 'category-analytics',
+                    'Security IAM': 'category-security',
+                    'Integration Messaging': 'category-networking',
+                    'Observability': 'category-monitoring',
+                    'AI ML': 'category-ai-ml',
+                    'Migration Hybrid': 'category-networking',
+                    'Edge IoT': 'category-networking',
+                    'Serverless': 'category-serverless',
+                    'Containers Orchestration': 'category-containers'
+                };
+                return categoryMap[category] || '';
+            };
+            
+            const vendorChips = vendors.map(v => 
+                `<div class="filter-chip ${getVendorClass(v)} active" onclick="toggleFilter('vendor', '${v}')">${v}</div>`
+            ).join('');
+            
+            const categoryChips = categories.map(c => 
+                `<div class="filter-chip ${getCategoryClass(c)} active" onclick="toggleFilter('category', '${c}')">${c}</div>`
+            ).join('');
+            
+            document.getElementById('vendor-filters').innerHTML = vendorChips;
+            document.getElementById('category-filters').innerHTML = categoryChips;
+        }
+
+        function toggleFilter(type, value) {
+            const chip = event.target;
+            chip.classList.toggle('active');
+            filterServices();
+            showToast(`${type === 'vendor' ? '🏢' : '📂'} ${value} ${chip.classList.contains('active') ? 'added' : 'removed'}`, 'success');
+        }
+
+        function filterServices() {
+            const searchTerm = document.getElementById('search').value.toLowerCase();
+            const selectedVendors = [...document.querySelectorAll('#vendor-filters .filter-chip.active')].map(chip => chip.textContent);
+            const selectedCategories = [...document.querySelectorAll('#category-filters .filter-chip.active')].map(chip => chip.textContent);
+            
+            filteredServices = allServices.filter(service => 
+                selectedVendors.includes(service.Vendor) &&
+                selectedCategories.includes(service.Category) &&
+                (searchTerm === '' || Object.values(service).some(val => 
+                    val && val.toString().toLowerCase().includes(searchTerm)
+                ))
+            );
+            
+            currentPage = 1;
+            storage.set('filters', JSON.stringify({ search: searchTerm, vendors: selectedVendors, categories: selectedCategories }));
+            renderTable();
+            updateStats();
+        }
+
+        function clearFilters() {
+            // Clear search
+            document.getElementById('search').value = '';
+            
+            // Activate all chips
+            document.querySelectorAll('.filter-chip').forEach(chip => {
+                chip.classList.add('active');
+            });
+            
+            // Clear stored filters
+            storage.remove('filters');
+            
+            // Reset filtered services
+            filteredServices = [...allServices];
+            currentPage = 1;
+            renderTable();
+            updateStats();
+            showToast('🧹 All filters cleared', 'success');
+        }
+
+        function sortTable(column) {
+            if (sortColumn === column) {
+                sortDirection = sortDirection === 'asc' ? 'desc' : 'asc';
+            } else {
+                sortColumn = column;
+                sortDirection = 'asc';
+            }
+            filteredServices.sort((a, b) => {
+                const aVal = a[column] || '';
+                const bVal = b[column] || '';
+                const comparison = aVal.localeCompare(bVal);
+                return sortDirection === 'asc' ? comparison : -comparison;
+            });
+            renderTable();
+            showToast(`📊 Sorted by ${column}`, 'success');
+        }
+
+        function renderTable() {
+            const start = (currentPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const pageServices = filteredServices.slice(start, end);
+            
+            const columns = ['Category', 'Service/Offering', 'Vendor', 'SLA / Availability', 'Pricing units / SKUs', 'Compliance / Sovereign', 'Docs (canonical)', 'Region availability link'];
+            
+            const thead = `<tr>${columns.map(col => 
+                `<th onclick="sortTable('${col}')" title="Click to sort by ${col}">${col}</th>`
+            ).join('')}</tr>`;
+            
+            const tbody = pageServices.map(service => 
+                `<tr onclick="showServiceModal(${start + pageServices.indexOf(service)})">${columns.map(col => {
+                    if (col === 'Docs (canonical)' || col === 'Region availability link') {
+                        return `<td><a href="${service[col]}" target="_blank" class="service-link">🔗 Link</a></td>`;
+                    }
+                    const value = service[col] || '';
+                    const truncated = value.length > 50 ? value.substring(0, 50) + '...' : value;
+                    return `<td title="${value}">${truncated}</td>`;
+                }).join('')}</tr>`
+            ).join('');
+            
+            document.getElementById('table-head').innerHTML = thead;
+            document.getElementById('table-body').innerHTML = tbody;
+            renderPagination();
+        }
+
+        function renderPagination() {
+            const totalPages = Math.ceil(filteredServices.length / itemsPerPage);
+            let pagination = '';
+            
+            if (totalPages > 1) {
+                pagination += `<button onclick="changePage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>⬅️ Prev</button>`;
+                pagination += `<span>📄 Page ${currentPage} of ${totalPages}</span>`;
+                pagination += `<button onclick="changePage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>Next ➡️</button>`;
+            }
+            
+            document.getElementById('pagination').innerHTML = pagination;
+        }
+
+        function changePage(page) {
+            if (page >= 1 && page <= Math.ceil(filteredServices.length / itemsPerPage)) {
+                currentPage = page;
+                renderTable();
+            }
+        }
+
+        function updateStats() {
+            const total = filteredServices.length;
+            
+            // Count services by vendor
+            const vendorCounts = {};
+            filteredServices.forEach(service => {
+                vendorCounts[service.Vendor] = (vendorCounts[service.Vendor] || 0) + 1;
+            });
+            
+            // Create colored vendor badges
+            const vendorBadges = Object.entries(vendorCounts)
+                .sort(([a], [b]) => a.localeCompare(b))
+                .map(([vendor, count]) => {
+                    const vendorClass = `vendor-${vendor.toLowerCase()}`;
+                    return `<span class="vendor-badge ${vendorClass}">${vendor}: ${count}</span>`;
+                })
+                .join(' ');
+            
+            const categories = [...new Set(filteredServices.map(s => s.Category))].length;
+            
+            document.getElementById('total-stat').textContent = `🌟 ${total} services discovered`;
+            document.getElementById('filter-stat').innerHTML = `🏢 ${vendorBadges} • 📂 ${categories} categories`;
+        }
+
+        function navigateRows(direction) {
+            const rows = document.querySelectorAll('#table-body tr');
+            if (rows.length === 0) return;
+            
+            let currentIndex = -1;
+            rows.forEach((row, index) => {
+                if (row.classList.contains('selected')) currentIndex = index;
+            });
+            
+            rows.forEach(row => row.classList.remove('selected'));
+            
+            if (direction === 'ArrowDown') {
+                currentIndex = currentIndex < rows.length - 1 ? currentIndex + 1 : 0;
+            } else {
+                currentIndex = currentIndex > 0 ? currentIndex - 1 : rows.length - 1;
+            }
+            
+            rows[currentIndex].classList.add('selected');
+            rows[currentIndex].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function toggleTheme() {
+            const theme = document.body.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+            document.body.setAttribute('data-theme', theme);
+            storage.set('theme', theme);
+            showToast(`🎨 Switched to ${theme} theme`, 'success');
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+                showToast('🔍 Entered fullscreen mode', 'success');
+            } else {
+                document.exitFullscreen();
+                showToast('🪟 Exited fullscreen mode', 'success');
+            }
+        }
+
+        function exportCSV() {
+            const headers = ['Category', 'Service/Offering', 'Vendor', 'SLA / Availability', 'Pricing units / SKUs', 'Compliance / Sovereign'];
+            const csvContent = [
+                headers.join(','),
+                ...filteredServices.map(service => 
+                    headers.map(h => `"${service[h] || ''}"`).join(',')
+                )
+            ].join('\n');
+            
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'cloud-services-comparison.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('📊 CSV exported successfully!', 'success');
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            document.getElementById('toast-container').appendChild(toast);
+            setTimeout(() => toast.remove(), 4000);
+        }
+
+        function showServiceModal(index) {
+            const service = filteredServices[index];
+            if (!service) return;
+            
+            const modal = document.getElementById('service-modal');
+            const title = document.getElementById('modal-title');
+            const detail = document.getElementById('service-detail');
+            
+            title.textContent = `${service['Service/Offering']} - ${service.Vendor}`;
+            
+            const details = [
+                ['Capability', service.Capability],
+                ['Category', service.Category],
+                ['Management Model', service['Management model']],
+                ['SLA / Availability', service['SLA / Availability']],
+                ['Durability / HA', service['Durability / HA']],
+                ['Scale / Quotas', service['Scale / Quotas']],
+                ['Regional / Global', service['Regional / Global']],
+                ['Private Connectivity', service['Private connectivity name']],
+                ['Network Isolation', service['Network isolation']],
+                ['Security (IAM/RBAC)', service['Security (IAM/RBAC)']],
+                ['Encryption & CMEK', service['Encryption & CMEK']],
+                ['Compliance / Sovereign', service['Compliance / Sovereign']],
+                ['Pricing Units / SKUs', service['Pricing units / SKUs']],
+                ['Free Tier / Credits', service['Free tier / credits']],
+                ['Key Limits / Constraints', service['Key limits / constraints']],
+                ['Notable Features', service['Notable features']],
+                ['Integration Highlights', service['Integration highlights']],
+                ['FIPS Support', service['FIPS endpoints / FIPS 140-2 support']],
+                ['HIPAA Eligible', service['HIPAA-eligible']],
+                ['FedRAMP Level', service['FedRAMP (level if applicable)']],
+                ['Data Residency Controls', service['Data residency controls (SCC/VPC-SC/Policies)']]
+            ];
+            
+            let html = details.map(([key, value]) => 
+                `<div class="detail-item"><strong>${key}:</strong> ${value || 'N/A'}</div>`
+            ).join('');
+            
+            // Add interoperability section if data exists
+            if (service.Interoperates_With && service.Interoperates_With.length > 0) {
+                html += '<div class="interoperability-section">';
+                html += '<h3>🔗 Interoperates With</h3>';
+                html += '<div class="architecture-diagram">';
+                html += `<div class="service-node main-service">${service['Service/Offering']}</div>`;
+                html += '<div class="connections">';
+                
+                service.Interoperates_With.forEach((related, idx) => {
+                    const relatedService = allServices.find(s => s['Service/Offering'] === related.service);
+                    const vendorClass = relatedService ? `vendor-${relatedService.Vendor.toLowerCase()}` : '';
+                    html += `<div class="connection">`;
+                    html += `<div class="service-node related-service ${vendorClass}" onclick="showServiceModal(${allServices.indexOf(relatedService)})" title="Click to view ${related.service}">${related.service}</div>`;
+                    html += `<div class="relationship">${related.relationship}</div>`;
+                    html += `</div>`;
+                });
+                
+                html += '</div></div></div>';
+            }
+            
+            detail.innerHTML = html;
+            modal.classList.add('show');
+        }
+
+        function closeModal() {
+            document.getElementById('service-modal').classList.remove('show');
+        }
+
+        function toggleFilters() {
+            document.querySelectorAll('.filter-section').forEach(section => {
+                section.classList.toggle('collapsed');
+            });
+        }
+
+        function toggleSection(type) {
+            const section = document.getElementById(`${type}-section`);
+            section.classList.toggle('collapsed');
+        }
+
+        function showHelp() {
+            const helpText = `
+🎯 Welcome to Cloud Services Universe!
+
+🔍 Search: Type anything to find services instantly
+🏢 Vendors: Click chips to filter by cloud provider
+📂 Categories: Filter by service type
+📊 Sort: Click column headers to sort data
+🔗 Links: Click service names or links for details
+🎨 Theme: Toggle between light/dark modes
+📄 Export: Download filtered data as CSV
+⌨️ Shortcuts: / (search), F (fullscreen), E (export), arrows (navigate)
+
+💡 Pro Tips:
+• All filters are active by default for easy comparison
+• Hover over truncated text for full content
+• Click any service row for detailed information
+• Use keyboard navigation for power users
+
+Enjoy exploring the cloud! ☁️
+            `;
+            showServiceModal(-1); // Custom modal for help
+            document.getElementById('modal-title').textContent = '🚀 Help & Tips';
+            document.getElementById('service-detail').innerHTML = `<div class="detail-item" style="grid-column: 1 / -1; white-space: pre-line;">${helpText}</div>`;
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('service-modal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('service-modal')) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
+
